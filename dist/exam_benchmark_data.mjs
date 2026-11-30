@@ -96,7 +96,7 @@ export const BENCH_EXAMS = [
       dialogue: {label: '通勤會話快播', href: '#listening'},
       cloze: {label: '技高職場英語分支', href: 'quest/#learn/b-voc'},
       reading: {label: '技高職場英語：說明書與電郵', href: 'quest/#learn/b-voc'},
-      production: {label: '學測統測：中譯英單元', href: 'quest/#learn/b-gsat'},
+      production: {label: '非選寫作：填充・重組・中譯英', tab: 'write'},
       timed: {label: '學測統測整卷衝刺', href: 'quest/#learn/b-gsat'}
     }
   },
@@ -139,7 +139,7 @@ export const BENCH_EXAMS = [
       structure: {label: '篇章結構 5 選 4 策略', href: 'quest/#learn/b-gsat'},
       reading: {label: '學測統測衝刺分支', href: 'quest/#learn/b-gsat'},
       mixed: {label: '學測統測衝刺分支', href: 'quest/#learn/b-gsat'},
-      production: {label: '英文寫作與中譯英', href: 'quest/#learn/b-gsat'},
+      production: {label: '非選寫作：中譯英與作文自評', tab: 'write'},
       timed: {label: '學測英文擬真模考', href: 'quest/simulation.html'}
     }
   },

@@ -21,7 +21,8 @@ export const STORAGE_KEYS = [
   'english-quest-studio-v1',
   'eq_ultralearning_v1',
   'eq_jh_path_v1',
-  'eq_exam_benchmark_v1'
+  'eq_exam_benchmark_v1',
+  'eq_exam_writing_v1'
 ];
 
 export const ALL_LEVEL_BANDS = [

@@ -360,7 +360,7 @@ test('route, navigation, backup key, stylesheet, branch deep links and cache key
   const app = fs.readFileSync('dist/app.js', 'utf8');
   const index = fs.readFileSync('dist/index.html', 'utf8');
   const start = fs.readFileSync('dist/start.mjs', 'utf8');
-  assert.match(app, /import \{renderExamBenchmark, bindExamBenchmark\} from '\.\/exam_benchmark\.mjs\?v=benchcd20261128'/);
+  assert.match(app, /import \{renderExamBenchmark, bindExamBenchmark\} from '\.\/exam_benchmark\.mjs\?v=write20261130'/);
   assert.match(app, /benchmark: renderExamBenchmark/);
   assert.match(app, /bindExamBenchmark\(root\)/);
   assert.match(app, /\['benchmark', '14', '🧭 考試對標羅盤'\]/);
@@ -368,9 +368,9 @@ test('route, navigation, backup key, stylesheet, branch deep links and cache key
   assert.match(app, /href="#benchmark"/);
   assert.doesNotMatch(app, /命中率提升 40%/);
   assert.doesNotMatch(app, /單選語法 \(15題\)/);
-  assert.match(index, /exam_benchmark\.css\?v=benchcd20261128/);
+  assert.match(index, /exam_benchmark\.css\?v=write20261130/);
   assert.match(start, /href="#benchmark"/);
-  assert.match(start, /app\.js\?v=benchcd20261128/);
+  assert.match(start, /app\.js\?v=write20261130/);
   assert.ok(STORAGE_KEYS.includes(BENCH_KEY));
   const ul = fs.readFileSync('dist/ultralearning_engine.mjs', 'utf8');
   assert.doesNotMatch(ul, /穩拿 85%|總分衝刺 860|考試就緒度/);
@@ -381,6 +381,7 @@ test('route, navigation, backup key, stylesheet, branch deep links and cache key
   const branches = new Set(index2.branches.map(b => b.id));
   for (const exam of BENCH_EXAMS) {
     for (const link of [...Object.values(exam.practice), MIXED_PRACTICE[exam.id]]) {
+      if (link.tab) { assert.equal(link.tab, 'write', `${exam.id} in-page tab link`); assert.ok(['gsat', 'tve'].includes(exam.id), `${exam.id} has no writing tab`); continue; }
       const m = /^quest\/#learn\/(.+)$/.exec(link.href);
       if (m) assert.ok(branches.has(m[1]), `${exam.id} links to missing branch ${m[1]}`);
       else assert.match(link.href, /^(#[a-z]+(\/path)?|quest\/#(exams\/(toeic|sat|gre|gmat)|practice)|quest\/simulation\.html)$/, `${exam.id} link ${link.href}`);

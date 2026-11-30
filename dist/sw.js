@@ -1,5 +1,5 @@
 // Network-first Service Worker for English Quest (caches core HTML/CSS/MJS/JSON shell; never bulk-caches MP3s).
-const CACHE_NAME = 'english-quest-shell-v20261128-benchcd';
+const CACHE_NAME = 'english-quest-shell-v20261130-write';
 
 self.addEventListener('install', () => {
   self.skipWaiting();

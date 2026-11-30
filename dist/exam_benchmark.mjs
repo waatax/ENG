@@ -3,7 +3,8 @@
 import {
   BENCH_EXAMS, BENCH_ITEMS, CEFR_LEVELS, EVIDENCE_KINDS, GEPT_ROW, GUIDED_HOURS, GUIDED_HOURS_SOURCE,
   SKILL_LABELS, CHECKED_AT, EXAM_PACE, MIXED_PRACTICE, FORM_PLAN, itemsFor, examById
-} from './exam_benchmark_data.mjs?v=benchcd20261128';
+} from './exam_benchmark_data.mjs?v=write20261130';
+import {writingPanel, bindWriting, resetWritingUi, WRITING_EXAMS} from './exam_writing.mjs?v=write20261130';
 import {scheduleRecall} from './recall.mjs';
 import {speak, stopAudio} from './audio.mjs';
 
@@ -316,9 +317,11 @@ export function exposureSteps(exam) {
 
 // ───────── 介面 ─────────
 let ui = {tab: 'map', quiz: null, reviewMode: false, message: ''};
-export function resetBenchUi() { stopAudio(); ui = {tab: 'map', quiz: null, reviewMode: false, message: ''}; }
+export function resetBenchUi() { stopAudio(); resetWritingUi(); ui = {tab: 'map', quiz: null, reviewMode: false, message: ''}; }
 
-const TABS = [['map', '對標地圖'], ['check', '快篩與回收'], ['plan', '週計畫'], ['mind', '考前心態']];
+const TABS = [['map', '對標地圖'], ['check', '快篩與回收'], ['write', '非選寫作'], ['plan', '週計畫'], ['mind', '考前心態']];
+const tabsFor = examId => TABS.filter(([id]) => id !== 'write' || WRITING_EXAMS.includes(examId));
+let benchStorage = null;
 const BUCKETS = {
   solid: ['穩固', '答對且有把握'],
   lucky: ['僥倖', '答對但用猜的・明天回收'],
@@ -608,7 +611,10 @@ function mindTab(state) {
 
 function body(state, now = Date.now()) {
   const exam = examById(state.exam);
+  const tabs = tabsFor(exam.id);
+  if (!tabs.some(([id]) => id === ui.tab)) ui.tab = 'map';
   const panel = ui.tab === 'check' ? checkTab(state, now)
+    : ui.tab === 'write' ? writingPanel(exam.id, benchStorage || browserStorage(), now)
     : ui.tab === 'plan' ? planTab(state, now)
       : ui.tab === 'mind' ? mindTab(state)
         : examProfile(exam) + ladder(state);
@@ -619,14 +625,15 @@ function body(state, now = Date.now()) {
     </header>
     ${examPicker(state)}
     ${todayStrip(state, now)}
-    <div class="bench-tabs" role="tablist" aria-label="考試對標內容">${TABS.map(([id, label]) => `<button type="button" role="tab" id="bench-tab-${id}" aria-selected="${ui.tab === id}" aria-controls="bench-panel" data-bench-tab="${id}">${label}</button>`).join('')}</div>
+    <div class="bench-tabs" role="tablist" aria-label="考試對標內容">${tabs.map(([id, label]) => `<button type="button" role="tab" id="bench-tab-${id}" aria-selected="${ui.tab === id}" aria-controls="bench-panel" data-bench-tab="${id}">${label}</button>`).join('')}</div>
     <div id="bench-panel" role="tabpanel" aria-labelledby="bench-tab-${ui.tab}" class="bench-panel">${panel}</div>
     <p class="bench-fine bench-foot">同一考試另有：${linkHtml(MIXED_PRACTICE[exam.id], 'bench-inline')}・<a class="bench-inline" href="quest/simulation.html">擬真模考</a>・<a class="bench-inline" href="#exams">分科題庫快測</a>。快篩紀錄只存在這台裝置，並納入全站備份。</p>`;
 }
 
 export function renderExamBenchmark(storage = browserStorage(), now = Date.now(), tab = null) {
-  if (tab && TABS.some(([id]) => id === tab)) { ui.tab = tab; ui.quiz = null; }
+  benchStorage = storage;
   const state = readBench(storage);
+  if (tab && tabsFor(state.exam).some(([id]) => id === tab)) { ui.tab = tab; ui.quiz = null; }
   return `<section class="bench" data-bench aria-label="考試對標羅盤">${body(state, now)}</section>`;
 }
 
@@ -649,6 +656,8 @@ function speakTurns(text, onDone, onFail) {
 export function bindExamBenchmark(root, storage = browserStorage()) {
   const el = root.querySelector('[data-bench]');
   if (!el) return;
+  benchStorage = storage;
+  bindWriting(el, storage);
   let state = readBench(storage);
   let generation = 0;
   const persist = () => {
@@ -678,7 +687,7 @@ export function bindExamBenchmark(root, storage = browserStorage()) {
 
   el.addEventListener('click', event => {
     const b = event.target.closest('button');
-    if (!b || b.disabled || !el.contains(b)) return;
+    if (!b || b.disabled || !el.contains(b) || b.closest('[data-bw]')) return;
     const d = b.dataset;
     if (d.benchExam && examById(d.benchExam)) {
       stopAudio(); generation++;
