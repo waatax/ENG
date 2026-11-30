@@ -4,7 +4,7 @@ import {
   BENCH_EXAMS, BENCH_ITEMS, CEFR_LEVELS, EVIDENCE_KINDS, GEPT_ROW, GUIDED_HOURS, GUIDED_HOURS_SOURCE,
   SKILL_LABELS, CHECKED_AT, EXAM_PACE, MIXED_PRACTICE, FORM_PLAN, itemsFor, examById
 } from './exam_benchmark_data.mjs?v=write20261130';
-import {writingPanel, bindWriting, resetWritingUi, WRITING_EXAMS} from './exam_writing.mjs?v=write20261130';
+import {writingPanel, bindWriting, resetWritingUi, WRITING_EXAMS} from './exam_writing.mjs?v=mixed20261130';
 import {scheduleRecall} from './recall.mjs';
 import {speak, stopAudio} from './audio.mjs';
 

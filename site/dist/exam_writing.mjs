@@ -3,8 +3,9 @@
 // 這裡的分數是自我評估練習，不是正式成績。
 import {
   WRITING_SOURCES, GSAT_RULES, TVE_RULES, TVE_BANDS, ESSAY_DIMS, DIM_LEVEL, DIM_LEVEL_NAMES, ESSAY_BANDS, ZERO_CASES,
-  GSAT_TRANSLATION, TVE_TRANSLATION, TVE_FILL, TVE_ORDER, CALIBRATION_SETS, ESSAY_PROMPTS, CONNECTORS, WRITING_CHECKED_AT
-} from './exam_writing_data.mjs?v=write20261130';
+  GSAT_TRANSLATION, TVE_TRANSLATION, TVE_FILL, TVE_ORDER, CALIBRATION_SETS, ESSAY_PROMPTS, CONNECTORS, WRITING_CHECKED_AT,
+  GSAT_MIXED, GSAT_MIXED_RULES, MIXED_LEAD, MIXED_MINUTES
+} from './exam_writing_data.mjs?v=mixed20261130';
 import {scheduleRecall} from './recall.mjs';
 
 export const WRITE_KEY = 'eq_exam_writing_v1';
@@ -26,6 +27,7 @@ const half = n => Number.isInteger(n) ? String(n) : n.toFixed(1);
 
 // ───────── 題目索引 ─────────
 const KINDS = {
+  'gsat:mixed': GSAT_MIXED,
   'gsat:trans': GSAT_TRANSLATION,
   'tve:trans': TVE_TRANSLATION,
   'tve:fill': TVE_FILL,
@@ -38,6 +40,76 @@ const PROMPTS = new Map(ESSAY_PROMPTS.map(p => [p.id, p]));
 const shownEssays = set => (set.show || set.essays.map(e => e.id)).map(id => set.essays.find(e => e.id === id)).filter(Boolean);
 
 export function itemsOf(examId, kind) { return KINDS[`${examId}:${kind}`] || []; }
+// 混合題一組 10 分；其他題型 4 分（學測中譯英分數、統測級分）。
+export function maxScore(itemId) { return ITEM_KIND.get(itemId)?.key === 'gsat:mixed' ? 10 : 4; }
+function okScoreFor(itemId, n) {
+  if (!ITEM_KIND.has(itemId) || !Number.isFinite(n) || n < 0) return false;
+  return maxScore(itemId) === 10 ? n <= 10 : n <= 4 && Math.round(n * 2) === n * 2;
+}
+
+// ───────── 學測混合題 ─────────
+export function setText(set) {
+  return [set.intro, ...(set.sections || []).map(s => `${s[1]} ${s[2]}`), ...(set.paragraphs || []), ...(set.posts || []).map(p => p[2]), set.outro].filter(Boolean).join(' ');
+}
+export function passageWords(set) { return new Set(normalizeText(setText(set)).trim().split(' ')); }
+// 學生常把答案加上引號：去掉字詞外圍的引號，但保留 weren't 這類縮寫。
+const unquote = s => s.replace(/ '+|'+ /g, ' ').replace(/ +/g, ' ');
+// right 2 分、form 選對字但字形錯 1 分、spell 拼錯 1 分、other 文中其他單詞 0 分、wrong、empty
+export function checkMixedBlank(blank, value, words) {
+  const raw = String(value ?? '').trim().replace(/^["'“”‘’]+|["'“”‘’.,!?]+$/g, '');
+  if (/\s/.test(raw)) return {result: 'wrong', points: 0};
+  const v = unquote(normalizeText(raw)).trim();
+  if (!v) return {result: 'empty', points: 0};
+  if (v.includes(' ')) return {result: 'wrong', points: 0};
+  if (blank.accept.includes(v)) return {result: 'right', points: 2};
+  if (blank.forms?.includes(v)) return {result: 'form', points: 1};
+  if (blank.wrong?.includes(v) || words?.has(v)) return {result: 'other', points: 0};
+  if ([...blank.accept, ...(blank.forms || [])].some(a => v[0] === a[0] && editDistance(v, a) <= (a.length >= 6 ? 2 : 1))) return {result: 'spell', points: 1};
+  return {result: 'wrong', points: 0};
+}
+// 多選：n 個選項各自判定，答錯 k 個得 (n − 2k)/n；全部未作答 0 分。
+export function multiScore(options, picks, answer, full = 4) {
+  const n = options.length;
+  if (!picks.length) return {points: 0, wrong: n};
+  const k = options.filter(([id]) => picks.includes(id) !== answer.includes(id)).length;
+  return {points: Math.max(0, Math.round(full * (n - 2 * k) / n * 100) / 100), wrong: k};
+}
+// 「The word is …」「The phrase in the passage is …」這類開頭不算多抄的字
+const FRAME = /^ (?:(?:the|my) )?(?:word|phrase|answer)(?: (?:in|from) the (?:passage|discussion|text|article))? is /;
+export function checkShort(short, value) {
+  const norm = unquote(normalizeText(value)).replace(FRAME, ' ');
+  const words = norm.trim() ? norm.trim().split(' ') : [];
+  if (!words.length) return {result: 'empty', points: 0};
+  const hit = short.accept.find(p => compilePattern(p).test(norm));
+  if (hit) {
+    const extra = words.length - hit.split(/\s+/).length;
+    if (short.mode === 'phrase' && extra >= 4) return {result: 'long', points: 1, extra};
+    return {result: 'right', points: 2};
+  }
+  if ((short.forms || []).some(p => compilePattern(p).test(norm))) return {result: 'form', points: 1};
+  // 拼錯：在答案的每一段連續字詞裡找接近原詞的寫法
+  const plain = short.accept.filter(p => !/[()/]|\.\.\./.test(p)).map(p => normalizeText(p).trim());
+  for (const t of plain) {
+    const n = t.split(' ').length;
+    const tol = Math.max(1, Math.floor(t.length / 6));
+    for (let size = Math.max(1, n - 1); size <= n + 1; size++) {
+      for (let i = 0; i + size <= words.length; i++) {
+        if (editDistance(words.slice(i, i + size).join(' '), t) <= tol) return {result: 'spell', points: 1};
+      }
+    }
+  }
+  return {result: 'wrong', points: 0};
+}
+export function scoreMixed(set, {fill = ['', ''], picks = [], short = '', shortCredit = false} = {}) {
+  const words = passageWords(set);
+  const blanks = set.summary.blanks.map((b, i) => checkMixedBlank(b, fill[i], words));
+  const multi = multiScore(set.multi.options, picks, set.multi.answer);
+  let sh = checkShort(set.short, short);
+  // 內容型簡答只比對關鍵詞；意思相同時學生可以自行改計 2 分（官方依意思給分）
+  if (shortCredit && set.short.mode === 'content' && sh.result !== 'right' && sh.result !== 'empty') sh = {result: 'self', points: 2};
+  const total = Math.round((blanks.reduce((n, b) => n + b.points, 0) + multi.points + sh.points) * 100) / 100;
+  return {blanks, multi, short: sh, total};
+}
 
 // ───────── 片段比對 ─────────
 export function normalizeText(text) {
@@ -267,7 +339,6 @@ export function emptyWriting() { return {items: {}, calib: {}, essays: [], draft
 const okScore = s => s && typeof s === 'object' && DIM_IDS.every(id => Number.isInteger(s[id]) && s[id] >= 0 && s[id] <= 5);
 const cleanScores = s => Object.fromEntries(DIM_IDS.map(id => [id, s[id]]));
 const cleanDed = d => ({para: d?.para === true, words: d?.words === true, zero: d?.zero === true});
-const okStep = n => Number.isFinite(n) && n >= 0 && n <= 4 && Math.round(n * 2) === n * 2;
 const okHolistic = h => Number.isInteger(h) && h >= 0 && h <= 20;
 const str = (v, max) => typeof v === 'string' ? v.slice(0, max) : '';
 
@@ -277,7 +348,7 @@ export function readWriting(storage) {
   if (!saved || typeof saved !== 'object') saved = {};
   const state = emptyWriting();
   for (const [id, r] of Object.entries(saved.items || {})) {
-    if (!ITEM_KIND.has(id) || !r || !okStep(r.last) || !okStep(r.best) || !Number.isFinite(r.at)) continue;
+    if (!r || !okScoreFor(id, r.last) || !okScoreFor(id, r.best) || !Number.isFinite(r.at)) continue;
     if (!Number.isFinite(r.due) || !Number.isFinite(r.reviewed) || !Number.isInteger(r.step)) continue;
     state.items[id] = {n: Math.max(1, Math.min(999, Number.parseInt(r.n, 10) || 1)), last: r.last, best: Math.max(r.best, r.last), at: r.at, text: str(r.text, 400),
       step: Math.max(0, Math.min(4, r.step)), days: Number(r.days) || 1, due: r.due, reviewed: r.reviewed, rating: r.rating === 'good' ? 'good' : 'again'};
@@ -303,13 +374,16 @@ export function saveWriting(storage, state) {
   if (typeof storage?.setItem !== 'function') return false;
   try { storage.setItem(WRITE_KEY, JSON.stringify(state)); return true; } catch { return false; }
 }
-// 同一天再寫的分數不提高「最佳」，避免看過答案後重寫墊高紀錄。
+// 上次作答 24 小時內再做（多半看過答案）只算練習：次數加一，分數與排程都不變。
 export function recordItem(state, itemId, score, now = Date.now(), text = '') {
-  if (!ITEM_KIND.has(itemId) || !okStep(score)) return null;
+  if (!okScoreFor(itemId, score)) return null;
   const prev = state.items[itemId];
-  const sameDay = prev && now - prev.at < DAY && now >= prev.at;
-  const sched = scheduleRecall(prev ? {step: prev.step, reviewed: prev.reviewed} : null, score >= 4 ? 'good' : 'again', now);
-  state.items[itemId] = {n: (prev?.n || 0) + 1, last: score, best: sameDay ? prev.best : Math.max(prev?.best ?? 0, score), at: now, text: str(text, 400), ...sched};
+  if (prev && now - prev.at < DAY && now >= prev.at) {
+    state.items[itemId] = {...prev, n: prev.n + 1};
+    return {...state.items[itemId], practiceOnly: true, practiceScore: score};
+  }
+  const sched = scheduleRecall(prev ? {step: prev.step, reviewed: prev.reviewed} : null, score >= maxScore(itemId) ? 'good' : 'again', now);
+  state.items[itemId] = {n: (prev?.n || 0) + 1, last: score, best: Math.max(prev?.best ?? 0, score), at: now, text: str(text, 400), ...sched};
   return state.items[itemId];
 }
 export function nextItem(state, list, now = Date.now(), skip = null) {
@@ -340,7 +414,7 @@ export function rescoreEssay(state, essayId, scores, ded, now = Date.now(), holi
 
 // ───────── 畫面 ─────────
 const VIEWS = {
-  gsat: [['trans', '中譯英'], ['calib', '作文評分練習'], ['essay', '寫作文'], ['log', '紀錄']],
+  gsat: [['mixed', '混合題'], ['trans', '中譯英'], ['calib', '作文評分練習'], ['essay', '寫作文'], ['log', '紀錄']],
   tve: [['fill', '填充'], ['order', '句子重組'], ['trans', '中譯英'], ['log', '紀錄']]
 };
 let wui = null;
@@ -348,6 +422,7 @@ function freshEssay() { return {prompt: null, stage: 'pick', text: '', plan: [''
 function freshUi(exam) {
   return {exam, view: VIEWS[exam][0][0], itemId: null, stage: 'answer', text: '', modes: [], other: 0, band: null, saved: null, correction: false,
     fill: ['', ''], fillResult: null, order: [], punct: '', orderResult: null,
+    mixed: {fill: ['', ''], picks: [], short: '', result: null, startedAt: 0, elapsed: 0, pending: false},
     calibId: null, calib: {s: {}, ded: {para: false, words: false, zero: false}, done: false},
     essay: freshEssay(), msg: ''};
 }
@@ -357,6 +432,7 @@ function rulesCard(examId) {
   if (examId === 'gsat') {
     return `<section class="bench-card bw-rules" aria-labelledby="bw-rules-title">
       <div class="bench-card-head"><h2 id="bw-rules-title">學測英文非選擇題：閱卷怎麼給分</h2><p>${esc(GSAT_RULES.structure)}系統先標出能機械比對的地方，其餘由你依官方規準判斷。${DISCLAIMER}</p></div>
+      <details class="bw-details"><summary>混合題（10 分）怎麼給分</summary><ul class="bw-rule-list">${GSAT_MIXED_RULES.map(r => `<li>${esc(r)}</li>`).join('')}</ul></details>
       <div class="bw-rule-grid"><div><h3>中譯英（每題 4 分）</h3><ul>${GSAT_RULES.translation.map(r => `<li>${esc(r)}</li>`).join('')}</ul></div>
       <div><h3>英文作文（20 分）</h3><ul>${GSAT_RULES.essay.map(r => `<li>${esc(r)}</li>`).join('')}</ul></div></div>
       ${rubricTable()}
@@ -401,14 +477,87 @@ function pickItem(state, examId, kind, now) {
 function itemHead(item, list, state, kindLabel) {
   const pos = list.findIndex(i => i.id === item.id) + 1;
   const rec = state.items[item.id];
-  const unit = wui.exam === 'gsat' && kindLabel === '中譯英' ? ' 分' : ' 級分';
-  return `<div class="bw-item-head"><span class="bench-kicker">${kindLabel}・第 ${pos} / ${list.length} 題${item.theme ? `・${esc(item.theme)}` : ''}</span>${wui.correction ? '<span class="bench-pill">訂正中・不記分</span>' : rec ? `<span class="bench-pill">上次 ${half(rec.last)}${unit}・練過 ${rec.n} 次</span>` : '<span class="bench-pill">新題</span>'}</div>`;
+  const unit = kindLabel === '混合題' ? ' / 10 分' : wui.exam === 'gsat' && kindLabel === '中譯英' ? ' 分' : ' 級分';
+  return `<div class="bw-item-head"><span class="bench-kicker">${kindLabel}・第 ${pos} / ${list.length} ${kindLabel === '混合題' ? '組' : '題'}${item.theme ? `・${esc(item.theme)}` : item.genre ? `・${esc(item.genre)}` : ''}</span>${wui.correction ? '<span class="bench-pill">訂正中・不記分</span>' : rec ? `<span class="bench-pill">上次 ${half(rec.last)}${unit}・練過 ${rec.n} 次</span>` : '<span class="bench-pill">新題</span>'}</div>`;
 }
 function afterSaved(kind) {
   const s = wui.saved;
-  const first = s ? `<p>已記錄。${s.last >= 4 ? `滿分！${s.days} 天後再出現一次。` : '明天會再出現，到時候不看答案重寫一次。'}</p>` : '<p>這次是訂正，不記分。</p>';
+  const full = s && s.last >= maxScore(wui.itemId);
+  const first = s?.practiceOnly ? '<p>距離上次作答不到 24 小時，這次只算練習（分數與排程不變）。</p>'
+    : s ? `<p>已記錄。${full ? `滿分！${s.days} 天後再出現一次。` : '明天會再出現，到時候不看答案重做一次。'}</p>` : '<p>這次是訂正，不記分。</p>';
   return `<div class="bw-saved" role="status">${first}
-    <div class="bw-actions"><button type="button" class="btn primary small" data-bw-next>下一題</button><button type="button" class="btn quiet small" data-bw-correct>${kind === 'trans' ? '訂正（不計分）' : '再做一次（不計分）'}</button></div></div>`;
+    <div class="bw-actions"><button type="button" class="btn primary small" data-bw-next>${kind === 'mixed' ? '下一組' : '下一題'}</button><button type="button" class="btn quiet small" data-bw-correct>${kind === 'trans' ? '訂正（不計分）' : '再做一次（不計分）'}</button></div></div>`;
+}
+
+const MIXED_LABEL = {right: '完全正確', form: '選對字，字形錯', spell: '拼字錯誤', other: '填了文中其他單詞', wrong: '錯誤', empty: '空白', long: '有找到原詞，但多寫了', self: '你判斷意思相同，改計滿分'};
+const pts2 = n => Number.isInteger(n) ? String(n) : n.toFixed(2);
+// 交卷後把證據句標出來（證據必須是文章原文的一段）
+function marked(text, marks) {
+  let html = esc(text);
+  for (const m of marks) { const e = esc(m); if (html.includes(e)) html = html.split(e).join(`<mark>${e}</mark>`); }
+  return html;
+}
+function passageHtml(set, marks = []) {
+  const p = t => `<p>${marked(t, marks)}</p>`;
+  return `<article class="bw-passage" lang="en" aria-label="題組文章"><h3>${esc(set.title)}</h3>
+    ${set.intro ? p(set.intro) : ''}
+    ${(set.sections || []).map(([id, name, text]) => `<div class="bw-sec"><b>${id}. ${esc(name)}</b>${p(text)}</div>`).join('')}
+    ${(set.paragraphs || []).map(p).join('')}
+    ${(set.posts || []).map(([id, who, text]) => `<div class="bw-post"><b><span class="bw-tag">(${id})</span> ${esc(who)}</b>${p(text)}</div>`).join('')}
+    ${set.outro ? p(set.outro) : ''}</article>`;
+}
+function mixedView(state, now) {
+  const list = itemsOf('gsat', 'mixed');
+  const set = pickItem(state, 'gsat', 'mixed', now);
+  if (!set) return emptyDone(list, state, '混合題');
+  const m = wui.mixed;
+  const r = m.result;
+  if (!r && !m.startedAt) m.startedAt = now;
+  const parts = set.summary.text.split(/\{(\d)\}/);
+  const summary = parts.map((s, i) => {
+    if (i % 2 === 0) return esc(s);
+    const k = Number(s);
+    const no = set.summary.blanks[k].no;
+    if (r) return `<span class="bw-filled is-${r.blanks[k].result === 'right' ? 'right' : r.blanks[k].points ? 'partial' : 'wrong'}">${no}. ${esc(m.fill[k] || '＿＿')}</span>`;
+    return `<label class="bw-blank"><span class="sr-only">第 ${no} 題空格</span><span aria-hidden="true">${no}</span><input data-bw-mblank="${k}" value="${esc(m.fill[k])}" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false"></label>`;
+  }).join('');
+  const optLabel = ([id, text]) => `${id}. ${text}`;
+  const mins = m.elapsed ? Math.max(1, Math.round(m.elapsed / 60000)) : 0;
+  const pendingCredit = r && m.pending;
+  const items = r ? `
+    ${mins ? `<p class="bench-fine">這組用了約 ${mins} 分鐘（建議 ${MIXED_MINUTES} 分鐘內，本站建議，不計分）。文章中標色的是答案的證據句。</p>` : '<p class="bench-fine">文章中標色的是答案的證據句。</p>'}
+    <h3>47–48 填充（${r.blanks.reduce((n, b) => n + b.points, 0)} / 4 分）</h3>
+    <p class="bw-sentence" lang="en">${summary}</p>
+    <ol class="bw-units">${set.summary.blanks.map((b, k) => `<li class="${r.blanks[k].result === 'right' ? 'is-found' : 'is-miss'}"><div><b>${b.no}</b><span class="${r.blanks[k].result === 'right' ? 'bw-ok' : 'bw-no'}">${MIXED_LABEL[r.blanks[k].result]}・${r.blanks[k].points} 分</span></div><small>答案：${b.accept.map(a => `<code>${esc(a)}</code>`).join(' ')}（文中原字：${esc(b.from)}）</small><small>${esc(b.why)}</small></li>`).join('')}</ol>
+    <h3>49 多選（${pts2(r.multi.points)} / 4 分）</h3>
+    <p lang="en">${esc(set.multi.stem)}</p>
+    <ul class="bw-opts is-result">${set.multi.options.map(o => { const picked = m.picks.includes(o[0]); const right = set.multi.answer.includes(o[0]); return `<li class="${picked === right ? 'is-ok' : 'is-bad'}"><span aria-hidden="true">${picked ? '☑' : '☐'}</span> <span lang="en">${esc(optLabel(o))}</span> <small>${right ? '應選' : '不選'}${picked === right ? '' : '・判斷錯'}</small></li>`; }).join('')}</ul>
+    <p class="bench-fine">${set.multi.options.length} 個選項中判斷錯 ${r.multi.wrong} 個：(${set.multi.options.length} − 2×${r.multi.wrong}) / ${set.multi.options.length} × 4 ＝ ${pts2(r.multi.points)} 分${m.picks.length ? '' : '（全部未作答以 0 分計）'}。</p>
+    <p class="bw-tip">💡 ${esc(set.multi.why)}</p>
+    <h3>50 簡答（${r.short.points} / 2 分）</h3>
+    <p lang="en">${esc(set.short.stem)}</p>
+    <div class="bw-mine"><span class="bench-kicker">你寫的</span><p lang="en">${esc(m.short || '（空白）')}</p></div>
+    <p><strong>${MIXED_LABEL[r.short.result]}${r.short.result === 'long' ? ` ${r.short.extra} 個單詞（本站以 1 分計：簡答只寫題目要的字詞）` : ''}</strong>・參考答案：<span lang="en">${esc(set.short.answer)}</span></p>
+    <p class="bw-tip">💡 ${esc(set.short.why)}</p>
+    ${pendingCredit ? `<div class="bw-warn"><p>系統只比對關鍵詞；官方依意思給分。你的答案和參考答案意思相同嗎？（選完才會記錄這次分數）</p>
+      <div class="bw-actions"><button type="button" class="btn secondary small" data-bw-credit="yes">意思相同，改計 2 分</button><button type="button" class="btn quiet small" data-bw-credit="no">意思不同，維持 ${r.short.points} 分</button></div></div>` : ''}
+    <p class="bw-score"><b>${pts2(r.total)}</b> / 10 分<small>填充與簡答：完全正確 2、字形或拼字錯誤 1；多選依 (n − 2k)/n 計分（本站自動判分，可能與正式閱卷不同）。</small></p>
+    ${pendingCredit ? '' : afterSaved('mixed')}`
+    : `<p class="bench-fine">建議 ${MIXED_MINUTES} 分鐘內完成（本站建議）。先讀題目再回文章找證據。</p>
+    <h3>47–48 填充（每格 2 分）</h3><p class="bench-fine">${esc(MIXED_LEAD)}</p>
+    <p class="bw-sentence" lang="en">${summary}</p>
+    <h3>49 多選（4 分）</h3><p lang="en">${esc(set.multi.stem)}</p><p class="bench-fine">${esc(set.multi.lead)}</p>
+    <div class="bw-opts" role="group" aria-label="第 49 題選項">${set.multi.options.map(o => `<label class="bw-opt${m.picks.includes(o[0]) ? ' is-on' : ''}"><input type="checkbox" data-bw-pick="${o[0]}"${m.picks.includes(o[0]) ? ' checked' : ''}> <span lang="en">${esc(optLabel(o))}</span></label>`).join('')}</div>
+    <h3>50 簡答（2 分）</h3><label class="bw-label" for="bw-short" lang="en">${esc(set.short.stem)}</label>
+    <input id="bw-short" class="bw-input" data-bw-short value="${esc(m.short)}" maxlength="120" autocomplete="off" spellcheck="false" lang="en">
+    ${wui.msg ? `<p class="bench-message" role="status">${esc(wui.msg)}</p>` : ''}
+    <div class="bw-actions"><button type="button" class="btn primary small" data-bw-mixed-submit>${wui.correction ? '交卷（不計分）' : '交卷對答案'}</button>${!wui.correction && list.length > 1 ? '<button type="button" class="btn quiet small" data-bw-skip>換一組</button>' : ''}</div>
+    ${wui.correction ? '' : '<p class="bench-fine">交卷後這次的答案就固定計分；看過答案再做只算練習。</p>'}`;
+  return `<section class="bench-card bw-task" aria-labelledby="bw-task-title">${itemHead(set, list, state, '混合題')}
+    <h2 id="bw-task-title" class="sr-only">${esc(set.zh)}</h2>
+    ${passageHtml(set, r ? set.evidence || [] : [])}
+    ${items}
+  </section>`;
 }
 
 const MODE_LABELS = {
@@ -685,7 +834,7 @@ function rescoreView(state, now) {
 
 function logView(state, examId, now) {
   const kinds = VIEWS[examId].filter(([id]) => KINDS[`${examId}:${id}`]);
-  const unit = id => examId === 'gsat' && id === 'trans' ? '分' : '級分';
+  const unit = id => id === 'mixed' ? '/ 10 分' : examId === 'gsat' && id === 'trans' ? '分' : '級分';
   const blocks = kinds.map(([id, label]) => {
     const list = itemsOf(examId, id);
     const done = list.filter(i => state.items[i.id]);
@@ -713,7 +862,8 @@ function logView(state, examId, now) {
 
 function inner(state, examId, now) {
   const view = wui.view;
-  const panel = view === 'trans' ? transView(state, examId, now)
+  const panel = view === 'mixed' ? mixedView(state, now)
+    : view === 'trans' ? transView(state, examId, now)
     : view === 'fill' ? fillView(state, now)
       : view === 'order' ? orderView(state, now)
         : view === 'calib' ? calibView(state)
@@ -744,7 +894,7 @@ export function bindWriting(el, storage = browserStorage()) {
       t.focus({preventScroll: true}); t.scrollIntoView({block: 'nearest'});
     } else if (Number.isFinite(y)) globalThis.scrollTo?.(0, y);
   };
-  const resetItem = () => Object.assign(wui, {stage: 'answer', text: '', modes: [], other: 0, band: null, saved: null, correction: false, fill: ['', ''], fillResult: null, order: [], punct: '', orderResult: null, msg: ''});
+  const resetItem = () => Object.assign(wui, {stage: 'answer', text: '', modes: [], other: 0, band: null, saved: null, correction: false, fill: ['', ''], fillResult: null, order: [], punct: '', orderResult: null, mixed: {fill: ['', ''], picks: [], short: '', result: null, startedAt: 0, elapsed: 0, pending: false}, msg: ''});
   const currentItem = () => ITEM_KIND.get(wui.itemId)?.item || null;
   const essayTarget = () => wui.view === 'calib' ? wui.calib : wui.essay;
 
@@ -771,7 +921,31 @@ export function bindWriting(el, storage = browserStorage()) {
       const keep = wui.view === 'trans' ? wui.text : '';
       const id = wui.itemId;
       resetItem(); Object.assign(wui, {itemId: id, correction: true, text: keep});
-      repaint(wui.view === 'trans' ? '#bw-answer' : wui.view === 'fill' ? '[data-bw-blank="0"]' : '.bw-pool .bw-tile'); return;
+      repaint(wui.view === 'trans' ? '#bw-answer' : wui.view === 'fill' ? '[data-bw-blank="0"]' : wui.view === 'mixed' ? '[data-bw-mblank="0"]' : '.bw-pool .bw-tile'); return;
+    }
+    // 混合題
+    if ('bwMixedSubmit' in d) {
+      const set = currentItem();
+      if (!set) return;
+      const m = wui.mixed;
+      m.fill = [0, 1].map(k => (host().querySelector(`[data-bw-mblank="${k}"]`)?.value || '').slice(0, 24));
+      m.short = (host().querySelector('#bw-short')?.value || '').slice(0, 120);
+      m.picks = [...host().querySelectorAll('[data-bw-pick]:checked')].map(x => x.dataset.bwPick);
+      if (!m.fill.some(v => v.trim()) && !m.picks.length && !m.short.trim()) { wui.msg = '先作答再交卷。'; repaint('[data-bw-mblank="0"]'); return; }
+      m.result = scoreMixed(set, m);
+      m.elapsed = m.startedAt ? Date.now() - m.startedAt : 0;
+      m.pending = !wui.correction && set.short.mode === 'content' && !['right', 'empty'].includes(m.result.short.result);
+      if (!wui.correction && !m.pending) { wui.saved = recordItem(state, set.id, m.result.total, Date.now(), `${m.fill.join(' / ')} | ${m.picks.join('')} | ${m.short}`); persist(state); }
+      wui.msg = ''; repaint('.bw-sentence'); return;
+    }
+    if (d.bwCredit) {
+      const set = currentItem();
+      const m = wui.mixed;
+      if (!set || !m.pending) return;
+      m.result = scoreMixed(set, {...m, shortCredit: d.bwCredit === 'yes'});
+      m.pending = false;
+      wui.saved = recordItem(state, set.id, m.result.total, Date.now(), `${m.fill.join(' / ')} | ${m.picks.join('')} | ${m.short}${d.bwCredit === 'yes' ? ' (self-credited)' : ''}`);
+      persist(state); repaint('.bw-saved'); return;
     }
     if ('bwCorrectDone' in d) { wui.stage = 'done'; repaint('.bw-saved'); return; }
     // 中譯英
@@ -899,6 +1073,13 @@ export function bindWriting(el, storage = browserStorage()) {
       repaint(`[data-bw-ded="${d.bwDed}"]`); return;
     }
     if ('bwHolistic' in d) { wui.essay.holistic = t.value === '' ? null : Number(t.value); repaint('[data-bw-holistic]'); return; }
+    if (d.bwPick) {
+      const set = new Set(wui.mixed.picks);
+      if (t.checked) set.add(d.bwPick); else set.delete(d.bwPick);
+      wui.mixed.picks = [...set].sort();
+      t.closest('.bw-opt')?.classList.toggle('is-on', t.checked);
+      return;
+    }
     if (d.bwTask !== undefined) {
       const i = Number(d.bwTask);
       const set = new Set(wui.essay.tasks);
@@ -932,6 +1113,8 @@ export function bindWriting(el, storage = browserStorage()) {
       if (save) save.disabled = altMissing(wui.modes);
       return;
     }
+    if (t.dataset.bwMblank !== undefined) wui.mixed.fill[Number(t.dataset.bwMblank)] = t.value.slice(0, 24);
+    if ('bwShort' in t.dataset) wui.mixed.short = t.value.slice(0, 120);
     if (t.id === 'bw-answer') wui.text = t.value.slice(0, 400);
     if (t.dataset.bwBlank !== undefined) wui.fill[Number(t.dataset.bwBlank)] = t.value.slice(0, 24);
   });

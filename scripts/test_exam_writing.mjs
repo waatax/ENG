@@ -3,13 +3,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
   GSAT_RULES, TVE_RULES, TVE_BANDS, ESSAY_DIMS, ESSAY_BANDS, DIM_LEVEL, GSAT_TRANSLATION, TVE_TRANSLATION,
-  TVE_FILL, TVE_ORDER, CALIBRATION_SETS, ESSAY_PROMPTS, WRITING_SOURCES, ZERO_CASES
+  TVE_FILL, TVE_ORDER, CALIBRATION_SETS, ESSAY_PROMPTS, WRITING_SOURCES, ZERO_CASES, GSAT_MIXED, GSAT_MIXED_RULES
 } from '../dist/exam_writing_data.mjs';
 import {
   WRITE_KEY, WRITING_EXAMS, MAX_ESSAYS, normalizeText, compilePattern, unitFound, checkTranslation, gsatTranslationScore,
   suggestTveBand, checkBlank, fillBand, orderPool, checkOrder, essayStats, essayTotal, bandOf, readWriting, saveWriting,
   recordItem, nextItem, saveEssay, canRescore, rescoreEssay, calibrationStats, writingPanel, resetWritingUi, emptyWriting,
-  unitPoints, defaultModes, findTraps, exampleOf, autoDeductions
+  unitPoints, defaultModes, findTraps, exampleOf, autoDeductions,
+  scoreMixed, checkMixedBlank, multiScore, checkShort, passageWords, maxScore, setText
 } from '../dist/exam_writing.mjs';
 import {renderExamBenchmark, resetBenchUi, BENCH_KEY} from '../dist/exam_benchmark.mjs';
 import {STORAGE_KEYS} from '../dist/mastery_passport.mjs';
@@ -225,7 +226,8 @@ test('records schedule rewrites, storage is validated, essays are capped and can
   const r1 = recordItem(state, 'gt1', 3.5, t0, 'x');
   assert.equal(r1.rating, 'again');
   assert.equal(r1.due, t0 + DAY);
-  assert.equal(recordItem(state, 'gt1', 4, t0 + 2 * HOUR).best, 3.5, 'a same-day rewrite does not raise the best score');
+  const same = recordItem(state, 'gt1', 4, t0 + 2 * HOUR);
+  assert.ok(same.practiceOnly && same.best === 3.5 && same.last === 3.5, 'a rewrite within 24 hours is practice only');
   assert.equal(recordItem(state, 'gt1', 4, t0 + 2 * DAY).rating, 'good');
   assert.equal(state.items.gt1.n, 3);
   assert.equal(state.items.gt1.best, 4);
@@ -283,7 +285,7 @@ test('the writing tab renders for 學測 and 統測 only, with sources and hones
   assert.match(g, /自我評估練習，不是正式成績/);
   assert.match(g, /data-bw-view="calib"/);
   assert.match(g, /ceec\.edu\.tw/);
-  assert.match(g, /bw-answer/);
+  assert.match(g, /data-bw-mblank="0"/, '混合題 is the first 學測 view');
   const v = writingPanel('tve', s, t0);
   assert.match(v, /0–4 級分/);
   assert.match(v, /自我評估練習，不是正式成績/);
@@ -312,12 +314,104 @@ test('the writing tab renders for 學測 and 統測 only, with sources and hones
 test('backup key, stylesheet and cache-busted imports are wired', () => {
   assert.ok(STORAGE_KEYS.includes(WRITE_KEY));
   const bench = fs.readFileSync('dist/exam_benchmark.mjs', 'utf8');
-  assert.match(bench, /from '\.\/exam_writing\.mjs\?v=write20261130'/);
+  assert.match(bench, /from '\.\/exam_writing\.mjs\?v=mixed20261130'/);
   const mod = fs.readFileSync('dist/exam_writing.mjs', 'utf8');
-  assert.match(mod, /from '\.\/exam_writing_data\.mjs\?v=write20261130'/);
+  assert.match(mod, /from '\.\/exam_writing_data\.mjs\?v=mixed20261130'/);
   const css = fs.readFileSync('dist/exam_benchmark.css', 'utf8');
   assert.match(css, /\.bw-num span \{[^}]*width: 44px; height: 44px/);
   const hub = fs.readFileSync('dist/learning_hub.mjs', 'utf8');
   assert.match(hub, /mastery_passport\.mjs\?v=write20261130/);
-  assert.match(fs.readFileSync('dist/sw.js', 'utf8'), /english-quest-shell-v20261130-write/);
+  assert.match(fs.readFileSync('dist/sw.js', 'utf8'), /english-quest-shell-v20261130-mixed/);
+});
+
+test('學測 mixed sets follow the official format and score with the official rules', () => {
+  assert.ok(GSAT_MIXED_RULES.some(r => /111–115 年都是一個題組 10 分/.test(r) && /填充 2 格 4 分、多選 1 題 4 分、簡答 1 題 2 分/.test(r)));
+  assert.ok(GSAT_MIXED_RULES.some(r => /111、115 年評分原則/.test(r) && /完全正確（包括選字及字形變化）2 分/.test(r) && /字形錯誤或拼字錯誤 1 分/.test(r)));
+  assert.ok(GSAT_MIXED_RULES.some(r => /\(n − 2k\)\/n/.test(r)));
+  assert.ok(GSAT_MIXED_RULES.some(r => /^本站自動判分（非官方/.test(r)), 'site-only rules are labelled as such');
+  assert.equal(GSAT_MIXED.length, 3);
+  const ids = new Set();
+  for (const set of GSAT_MIXED) {
+    assert.ok(!ids.has(set.id)); ids.add(set.id);
+    assert.equal(maxScore(set.id), 10);
+    assert.equal((set.summary.text.match(/\{\d\}/g) || []).join(''), '{0}{1}', set.id);
+    const text = setText(set);
+    const count = (text.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g) || []).length;
+    assert.ok(count >= 300 && count <= 450, `${set.id} passage length ${count} is near the real 322–429`);
+    assert.ok(set.evidence.length >= 3 && set.evidence.every(e => text.includes(e)), `${set.id} evidence quotes the passage`);
+    const words = passageWords(set);
+    for (const b of set.summary.blanks) {
+      assert.ok(b.from.split(' / ').every(f => words.has(f)), `${set.id} ${b.no} source word is in the passage`);
+      assert.ok(b.accept.every(a => !/\s/.test(a)), 'one word per blank');
+      assert.ok(!b.forms.some(f => b.accept.includes(f)));
+      assert.ok(b.why.length > 10);
+    }
+    const letters = set.multi.options.map(o => o[0]);
+    assert.ok(set.multi.answer.length >= 2 && set.multi.answer.length < letters.length && set.multi.answer.every(a => letters.includes(a)));
+    if (set.posts) assert.deepEqual(set.posts.map(p => p[0]), letters, 'forum letters label whole posts, one per speaker');
+    assert.ok(['phrase', 'content'].includes(set.short.mode));
+    const full = scoreMixed(set, {fill: set.summary.blanks.map(b => b.accept[0]), picks: set.multi.answer, short: set.short.answer});
+    assert.equal(full.total, 10, `${set.id} reference answers score 10`);
+    assert.equal(scoreMixed(set, {}).total, 0, 'blank sheet scores 0');
+  }
+  const gm1 = GSAT_MIXED[0];
+  const words = passageWords(gm1);
+  const b47 = gm1.summary.blanks[0];
+  assert.deepEqual(checkMixedBlank(b47, 'Consumers', words), {result: 'right', points: 2});
+  assert.deepEqual(checkMixedBlank(b47, "'consumers'", words), {result: 'right', points: 2}, 'quotes around the answer are ignored');
+  assert.deepEqual(checkMixedBlank(b47, 'consume', words), {result: 'form', points: 1}, 'right word, wrong form');
+  assert.deepEqual(checkMixedBlank(b47, 'consumars', words), {result: 'spell', points: 1});
+  assert.deepEqual(checkMixedBlank(b47, 'teenagers', words), {result: 'other', points: 0}, 'another passage word is a wrong choice');
+  assert.equal(checkMixedBlank(b47, 'the consumers', words).points, 0, 'one word per blank');
+  assert.equal(checkMixedBlank(GSAT_MIXED[2].summary.blanks[0], 'supposed', passageWords(GSAT_MIXED[2])).points, 0, 'a different real word is not a typo');
+  // 多選 (n − 2k)/n × 4
+  const opts = gm1.multi.options;
+  assert.equal(multiScore(opts, ['B', 'E', 'F'], ['B', 'E', 'F']).points, 4);
+  assert.equal(multiScore(opts, ['B', 'E'], ['B', 'E', 'F']).points, 2.67);
+  assert.equal(multiScore(opts, ['A', 'B', 'C', 'D', 'E', 'F'], ['B', 'E', 'F']).points, 0, 'below zero counts as zero');
+  assert.equal(multiScore(opts, [], ['B', 'E', 'F']).points, 0, 'nothing picked is zero');
+  // 簡答
+  assert.equal(checkShort(gm1.short, 'hands-on').points, 2);
+  assert.equal(checkShort(gm1.short, '‘Hands on.’').points, 2);
+  assert.equal(checkShort(gm1.short, 'The word is hands-on.').points, 2, 'framing words are not copying');
+  assert.equal(checkShort(gm1.short, 'handson').points, 1, 'spelling slip');
+  assert.deepEqual(checkShort(gm1.short, 'Every workshop is hands-on so you leave with'), {result: 'long', points: 1, extra: 7});
+  assert.equal(checkShort(gm1.short, 'practical').points, 0);
+  const gm2s = GSAT_MIXED[1].short;
+  for (const ok of ["They weren't hungry at lunch.", "They didn't feel hungry.", 'They were not very hungry.', 'They were full.', 'They had no appetite.']) assert.equal(checkShort(gm2s, ok).points, 2, ok);
+  assert.equal(checkShort(gm2s, 'They were not hungery.').points, 1, 'misspelling inside a sentence');
+  assert.equal(checkShort(gm2s, 'They were hungry.').points, 0);
+  const gm3s = GSAT_MIXED[2].short;
+  assert.equal(checkShort(gm3s, "'make the most of'").points, 2);
+  assert.equal(checkShort(gm3s, 'making the most of').points, 1, 'wrong form');
+  assert.equal(checkShort(gm3s, 'make full use of').points, 0);
+  // 內容型簡答：意思相同可自行改計滿分；phrase 型不行
+  const set2 = GSAT_MIXED[1];
+  const answers = {fill: set2.summary.blanks.map(b => b.accept[0]), picks: set2.multi.answer, short: 'The apples were not tasty enough.'};
+  assert.equal(scoreMixed(set2, answers).total, 8);
+  assert.equal(scoreMixed(set2, {...answers, shortCredit: true}).total, 10);
+  assert.equal(scoreMixed(gm1, {fill: ['consumers', 'designed'], picks: ['B', 'E', 'F'], short: 'practical', shortCredit: true}).total, 8);
+  // 紀錄：混合題以 10 分計，滿分才往後推；24 小時內重做只算練習
+  const state = emptyWriting();
+  assert.equal(recordItem(state, 'gm1', 7.67, t0).rating, 'again');
+  const redo = recordItem(state, 'gm1', 10, t0 + 3 * HOUR);
+  assert.ok(redo.practiceOnly);
+  assert.equal(state.items.gm1.last, 7.67);
+  assert.equal(state.items.gm1.n, 2);
+  assert.equal(recordItem(state, 'gm1', 10, t0 + 2 * DAY).rating, 'good');
+  assert.equal(recordItem(state, 'gm1', 11, t0 + 9 * DAY), null);
+  assert.equal(recordItem(state, 'gt1', 7, t0), null, 'translation still caps at 4');
+  const store = memory();
+  saveWriting(store, state);
+  assert.equal(readWriting(store).items.gm1.best, 10);
+  resetWritingUi();
+  const html = writingPanel('gsat', memory(), t0);
+  assert.match(html, /data-bw-view="mixed"/);
+  assert.match(html, /bw-passage/);
+  assert.match(html, /data-bw-mblank="1"/);
+  assert.match(html, /data-bw-pick="F"/);
+  assert.match(html, /id="bw-short"/);
+  assert.match(html, /混合題（10 分）怎麼給分/);
+  assert.match(html, /建議 10 分鐘內完成/);
+  resetWritingUi();
 });

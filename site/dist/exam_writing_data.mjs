@@ -475,3 +475,118 @@ export const ESSAY_PROMPTS = [
 ];
 
 export const CONNECTORS = ['at first', 'first', 'firstly', 'to begin with', 'suddenly', 'later', 'afterwards', 'eventually', 'in the end', 'in my opinion', 'second', 'secondly', 'next', 'finally', 'lastly', 'however', 'therefore', 'moreover', 'furthermore', 'besides', 'in addition', 'for example', 'for instance', 'as a result', 'on the other hand', 'in conclusion', 'to sum up', 'in short', 'after all', 'most importantly', 'more importantly', 'what is more', "what's more", 'in the long run', 'otherwise', 'meanwhile'];
+
+// ── 學測混合題（第貳部分，10 分）：111–115 試題本；111、115 評分原則 ──
+export const GSAT_MIXED_RULES = [
+  '111–115 年都是一個題組 10 分：填充 2 格 4 分、多選 1 題 4 分、簡答 1 題 2 分。112–115 為 47–48 填充、49 多選、50 簡答；111 為 47(A)(B) 填充、48 簡答、49 多選。題型每年可能調整。',
+  '填充：從文章中找字，每格限填一個單詞，並視句型結構需要做字形變化（115 年 innovation 來自 innovative、blended 來自 blend；111 年 cruelty 來自 cruelly）。官方可接受不只一個答案，例如 111 年 47(A) participating、swimming、participation 都滿分。',
+  '填充與簡答（111、115 年評分原則）：完全正確（包括選字及字形變化）2 分；字形錯誤或拼字錯誤 1 分；空白、答案錯誤或與答案無關 0 分。',
+  '多選：n 個選項各自判定，全對得滿分；答錯 k 個選項得 (n − 2k)/n 的分數，低於零或全部未作答以 0 分計。',
+  '本站自動判分（非官方，官方未公布部分給分細目）：拼字只認得相差 1–2 個字母的拼錯；填入文中其他單詞以 0 分計；簡答找到原詞但多寫 3 個單詞以上給 1 分；內容型簡答只比對關鍵詞，意思相同可自行改計滿分。'
+];
+export const MIXED_LEAD = '下列簡短敘述摘記上方文章重點。請從文章中找出兩個單詞，分別填入下列句子空格中，並視句型結構需要做適當的字形變化，使句子語意完整、語法正確，並符合全文文意。每格限填一個單詞（word）。';
+export const MIXED_MINUTES = 10;
+
+// 文章與題目皆為本站原創。summary 的 {0}{1} 是 47、48 兩格；accept 得 2 分，forms 是選對字但字形錯（1 分）。
+// short.mode：phrase＝要寫出文中原詞（多抄 3 個單詞以上本站給 1 分）；content＝答案包含關鍵詞即可，意思相同可自行改計。
+// evidence：交卷後在文章中標示的證據句（必須是文章原文的一段）。
+export const GSAT_MIXED = [
+  {id: 'gm1', zh: '圖書館創客空間工作坊（活動指南）', genre: '活動指南（A–F）',
+    title: 'Maple Street Library Makerspace: Saturday Workshops',
+    intro: 'Since it opened last spring, the makerspace on the second floor of Maple Street Library has become a favorite weekend haven for teenagers and retirees alike. "People come here not to consume things but to create them," says librarian Grace Lin. "Every workshop is hands-on, so you leave with something you made yourself." Here are this season\'s six Saturday workshops.',
+    sections: [
+      ['A', 'Repair Café', 'Bring a broken toaster, desk lamp, or bicycle light, and our volunteers will show you how to repair it instead of throwing it away. Most of our volunteers are retired engineers and electricians who enjoy passing on their skills. Last year, participants rescued more than 300 items from the landfill.'],
+      ['B', 'Second Stitch', 'Old jeans and T-shirts get a second life here. Learners use the library\'s sewing machines to turn worn-out clothes into tote bags, pencil cases, and cushion covers.'],
+      ['C', 'Code & Play', 'Beginners learn to program simple games on tablets. No experience is needed, but participants must be at least ten years old.'],
+      ['D', 'Story Booth', 'Record a podcast episode in our soundproof booth. Staff members help you write a script, set up the microphone, and edit the audio. Many participants interview older family members and share the recordings with relatives overseas.'],
+      ['E', 'Seed Library', 'Borrow seeds, grow vegetables or herbs at home, and return seeds from your harvest at the end of the season. This workshop also teaches you how to collect and dry seeds properly.'],
+      ['F', 'Print Lab', 'Design a keychain, a phone stand, or a replacement part on the computer, and then watch the 3D printer bring it to life. Printing is free for the first two hours.']
+    ],
+    outro: 'All workshops are free to join, but each session is limited to twelve people, so visitors are advised to sign up online at least a week in advance. Children under twelve must be accompanied by an adult. Lin hopes visitors will see the makerspace as more than a room full of tools. "It\'s a place where neighbors teach neighbors," she says. "Here, skills are shared, not sold."',
+    summary: {
+      text: 'The makerspace wants visitors to be creators rather than {0}. In the Print Lab, objects {1} on a computer are turned into real ones by a 3D printer, while other workshops teach people to repair, sew, record, and grow things.',
+      blanks: [
+        {no: 47, from: 'consume', accept: ['consumers'], forms: ['consumer', 'consume', 'consumes', 'consumed', 'consuming', 'consumption'],
+          why: 'Lin 說 People come here not to consume things but to create them。和 creators 對等，要用複數名詞 consumers。'},
+        {no: 48, from: 'design / create', accept: ['designed', 'created'], forms: ['design', 'designs', 'designing', 'designer', 'designers', 'create', 'creates', 'creating'],
+          why: 'Print Lab 是先 Design … on the computer，再由 3D 印表機做出來；objects ___ on a computer 是被設計出來的東西，用過去分詞 designed（文中 create 變成 created 也合語意與語法）。'}
+      ]},
+    multi: {no: 49, stem: 'Ken\'s family wants to (1) have their own fresh basil for cooking next summer, (2) get a custom plastic holder so Grandpa can video-call without holding his phone, and (3) give Ken\'s outgrown school uniform a new use. Which workshops should they join?',
+      lead: '請選出工作坊名稱前的英文大寫字母（多選）。',
+      options: [['A', 'Repair Café'], ['B', 'Second Stitch'], ['C', 'Code & Play'], ['D', 'Story Booth'], ['E', 'Seed Library'], ['F', 'Print Lab']],
+      answer: ['B', 'E', 'F'],
+      why: '自己種羅勒（basil 是香草）→E Seed Library（grow vegetables or herbs）；訂做塑膠手機架→F Print Lab（a phone stand，3D 列印）；舊制服再利用→B Second Stitch（turn worn-out clothes into tote bags）。'},
+    short: {no: 50, stem: 'Which word in the passage means "involving actually doing or making something rather than only watching or listening"?', mode: 'phrase',
+      accept: ['hands on'], answer: 'hands-on',
+      why: 'Lin 說 Every workshop is hands-on：要親手操作，不是只看或只聽。'},
+    evidence: ['not to consume things but to create them', 'Design a keychain, a phone stand, or a replacement part on the computer', 'grow vegetables or herbs at home', 'turn worn-out clothes into tote bags', 'Every workshop is hands-on']},
+
+  {id: 'gm2', zh: '兩所高中的減少廚餘計畫（比較文章）', genre: '兩方案比較',
+    title: 'Two Schools, Two Ways to Cut Food Waste',
+    paragraphs: [
+      'Every school day, cafeterias throw away food that was never eaten. Two high schools have tried different ways to tackle the problem, and both have reported encouraging results.',
+      'At Linwood High, students designed a program called "Taste First." Instead of receiving a full tray, students now take small samples of each dish and come back for more only if they like it. Volunteers from the student council also post a weekly chart showing how many kilograms of food were wasted. "Seeing the numbers go down every Friday motivated everyone," says council member Amy Chen. In one semester, the amount of wasted food fell by about 40 percent.',
+      'Brookfield High took a different approach. Its "Share Shelf" is a small refrigerator with open shelves near the cafeteria exit, where students can leave unopened milk, fruit, and packaged snacks they do not want. Anyone may take items from the shelf for free, and anything left at the end of the day goes to a nearby community kitchen. The idea came from two students who noticed that many of their classmates threw away apples simply because they were not hungry at lunch. Like Linwood\'s program, the shelf is run by student volunteers, who check expiration dates every afternoon. In a typical week, about 150 items are left on the shelf, and nearly all of them are claimed before the community kitchen\'s van arrives. "It\'s reassuring to know that a carton of milk I don\'t drink will still nourish someone," says Leo Park, a tenth grader.',
+      'Neither program was easy to launch. At Linwood, cafeteria workers worried that serving samples would slow down the lunch line, so students tested the idea with only two dishes during the first month. At Brookfield, the school needed approval from the city health department, because perishable food must be stored and handled under strict rules; the process took almost two months.',
+      'Teachers at both schools say the programs have changed the way students think about waste, not just their eating habits. "Students now see waste as a problem they can solve, not something they have to accept," says Brookfield\'s principal, Mark Rivera.'
+    ],
+    summary: {
+      text: 'Linwood students found it {0} to watch the weekly waste numbers go down, while Brookfield\'s shelf passes unwanted food on to classmates and a community kitchen. According to Brookfield\'s principal, students now see themselves as problem {1}.',
+      blanks: [
+        {no: 47, from: 'motivated / encouraging / reassuring', accept: ['motivating', 'encouraging', 'reassuring', 'motivational'], forms: ['motivate', 'motivated', 'motivates', 'motivation', 'encourage', 'encouraged', 'encourages', 'encouragement', 'reassure', 'reassured'],
+          why: 'Amy Chen 說看到數字下降 motivated everyone；found it ___ to V 要形容詞，「令人有動力的」是 motivating 或 motivational（文中 encouraging、reassuring 也合語意與語法）。'},
+        {no: 48, from: 'solve', accept: ['solvers'], forms: ['solver', 'solve', 'solves', 'solved', 'solving', 'solution', 'solutions', 'solvable'],
+          why: '校長說學生把浪費看成 a problem they can solve；problem ___ 要指「人」的名詞，themselves 指複數的 students，用 solvers。'}
+      ]},
+    multi: {no: 49, stem: 'From (A) to (F) below, choose the ONES that are true for both Taste First and the Share Shelf.',
+      lead: '請選出對兩個計畫都正確的選項（多選）。',
+      options: [
+        ['A', 'Students came up with the idea for it.'],
+        ['B', 'It cut the amount of wasted food by about 40 percent in one semester.'],
+        ['C', 'Student volunteers help run it.'],
+        ['D', 'Food that is left over goes to people outside the school.'],
+        ['E', 'It shows students weekly data on wasted food.'],
+        ['F', 'Teachers say it has changed how students think about waste.']
+      ],
+      answer: ['A', 'C', 'F'],
+      why: '(A) students designed…／The idea came from two students；(C) Volunteers from the student council…／Like Linwood\'s program, the shelf is run by student volunteers；(F) Teachers at both schools say the programs have changed the way students think about waste。(B)(E) 只有 Linwood，(D) 只有 Brookfield。'},
+    short: {no: 50, stem: 'Why did many Brookfield students throw away apples?', mode: 'content',
+      accept: ['not hungry', "weren't hungry", "wasn't hungry", 'not (feel/felt/feeling) (very/that/so/really) hungry', "weren't/wasn't/aren't/isn't/didn't/don't/doesn't (feel/felt/feeling) (very/that/so/really) hungry", 'no appetite', 'they (were/felt/are/feel) (already/too/so) full'],
+      forms: ["werent/wasnt/arent/isnt/didnt/dont/were'nt/was'nt/did'nt (feel/felt) (very/that/so/really) hungry", 'not (feel/felt) (very/that/so/really) hunger/hungery/hungrey/hugry/hungy'],
+      answer: 'Because they were not hungry at lunch.',
+      why: '第三段：many classmates threw away apples simply because they were not hungry at lunch。'},
+    evidence: ['Seeing the numbers go down every Friday motivated everyone', 'a problem they can solve', 'students designed a program', 'The idea came from two students', 'Like Linwood\'s program, the shelf is run by student volunteers', 'Teachers at both schools say the programs have changed the way students think about waste', 'because they were not hungry at lunch']},
+
+  {id: 'gm3', zh: '學校該不該改成九點上課（論壇討論）', genre: '論壇討論（A–J）',
+    title: 'Forum: Should our school start at 9:00 instead of 7:50?',
+    intro: 'Moderator: The student council has proposed moving the start of the school day from 7:50 to 9:00 next semester. If nothing else changes, classes would end at 5:00 instead of 3:50. Before the council votes next month, we would like to hear from students, parents, and staff. Please keep your comments polite and to the point.',
+    posts: [
+      ['A', 'Jenny_K', 'I\'m all for a 9:00 start. Most mornings I\'m too drowsy to concentrate in first period, and studies on adolescent sleep say teenagers\' body clocks naturally shift later. One more hour of sleep would help me make the most of my classes.'],
+      ['B', 'WeiTing_L', 'A later start sounds great, but only if the school day doesn\'t end later too. I take a bus home at 5:00, and the next one doesn\'t come until 6:30, so a later finish would mean waiting at the stop for over an hour.'],
+      ['C', 'Mr_Ho (parent)', 'I\'d support the change as long as the school provides a supervised study room for students who arrive early. Many parents, including me, have to be at work by 8:00, so our kids would still be dropped off at 7:30.'],
+      ['D', 'Coach_Lin (teacher)', 'Our basketball team practices outdoors after school. A 5:00 finish would leave us very little daylight in winter, and moving practice to early mornings would defeat the whole purpose of letting students sleep in.'],
+      ['E', 'Priya_S', 'I commute almost an hour each way, so getting up at 6:00 is exhausting. A 9:00 start would be a huge relief, and I\'d happily give up some free time in the afternoon.'],
+      ['F', 'Sam_R', 'Honestly, I doubt a later start would change anything. If school starts later, students will just stay up later playing games, and we\'ll be just as tired as before.'],
+      ['G', 'Ms_Wu (school nurse)', 'Every week I see students who skipped breakfast and feel dizzy by third period. I\'m in favor of 9:00, provided that the cafeteria opens early enough to serve breakfast before class.'],
+      ['H', 'Daniel_T', 'My cousin\'s school switched to a later start two years ago, and attendance in first period rose noticeably. I can\'t see any good reason not to follow their example.'],
+      ['I', 'Kevin_H', 'I have piano lessons at 6:00 three times a week. If classes end at 5:00, I\'ll have to rush across town without dinner. I\'d rather keep things the way they are.'],
+      ['J', 'Amy_C (council secretary)', 'I\'m staying neutral until the vote, but here are some numbers: in our survey, 68 percent of students want a later start, while 70 percent of parents worry about drop-off times.']
+    ],
+    summary: {
+      text: 'The forum showed mixed opinions about a 9:00 start. Some participants, such as Jenny and Priya, were in favor, a few {0} the idea only under certain conditions, and Sam sounded {1} that the change would make any difference.',
+      blanks: [
+        {no: 47, from: 'support / favor', accept: ['supported', 'favored', 'favoured'], forms: ['support', 'supports', 'supporting', 'supportive', 'supporter', 'supporters', 'favor', 'favors', 'favoring'], wrong: ['supposed', 'suppose', 'supposes'],
+          why: 'Mr_Ho 說 I\'d support the change as long as…（WeiTing 是 only if…、Ms_Wu 是 provided that…）；整段摘要用過去式（showed、were、sounded），所以是 supported（Ms_Wu 的 in favor 變成動詞 favored 也可以）。'},
+        {no: 48, from: 'doubt', accept: ['doubtful'], forms: ['doubt', 'doubts', 'doubted', 'doubting'],
+          why: 'Sam 說 I doubt a later start would change anything；sounded ___ that… 要形容詞，doubt 變成 doubtful。'}
+      ]},
+    multi: {no: 49, stem: 'From (A) to (J) in the discussion above, which ONES show support for a later start only under certain conditions?',
+      lead: '請選出發言者姓名前的英文大寫字母（多選）。',
+      options: [['A', 'Jenny_K'], ['B', 'WeiTing_L'], ['C', 'Mr_Ho'], ['D', 'Coach_Lin'], ['E', 'Priya_S'], ['F', 'Sam_R'], ['G', 'Ms_Wu'], ['H', 'Daniel_T'], ['I', 'Kevin_H'], ['J', 'Amy_C']],
+      answer: ['B', 'C', 'G'],
+      why: '(B) but only if the school day doesn\'t end later；(C) as long as the school provides a supervised study room；(G) provided that the cafeteria opens early：都是「有條件」支持。(A)(E)(H) 無條件贊成；(D)(F)(I) 反對或擔心；(J) 保持中立。'},
+    short: {no: 50, stem: 'Which phrase in the discussion means "to use something as well as possible"?', mode: 'phrase',
+      accept: ['make the most of'], forms: ['makes/made/making the most of', 'make the most'], answer: 'make the most of',
+      why: 'Jenny 說 help me make the most of my classes：make the most of＝充分利用。'},
+    evidence: ['I\'d support the change as long as the school provides a supervised study room', 'I doubt a later start would change anything', 'but only if the school day doesn\'t end later too', 'provided that the cafeteria opens early enough', 'make the most of my classes']}
+];
