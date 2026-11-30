@@ -5,7 +5,7 @@ import {
   WRITING_SOURCES, GSAT_RULES, TVE_RULES, TVE_BANDS, ESSAY_DIMS, DIM_LEVEL, DIM_LEVEL_NAMES, ESSAY_BANDS, ZERO_CASES,
   GSAT_TRANSLATION, TVE_TRANSLATION, TVE_FILL, TVE_ORDER, CALIBRATION_SETS, ESSAY_PROMPTS, CONNECTORS, WRITING_CHECKED_AT,
   GSAT_MIXED, GSAT_MIXED_RULES, MIXED_LEAD, MIXED_MINUTES
-} from './exam_writing_data.mjs?v=mixed20261130';
+} from './exam_writing_data.mjs?v=more20261130';
 import {scheduleRecall} from './recall.mjs';
 
 export const WRITE_KEY = 'eq_exam_writing_v1';
@@ -202,6 +202,7 @@ export function editDistance(a, b) {
   for (let j = 1; j <= b.length; j++) dp[0][j] = j;
   for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
     dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) dp[i][j] = Math.min(dp[i][j], dp[i - 2][j - 2] + 1); // 相鄰字母對調算一個錯
   }
   return dp[a.length][b.length];
 }
@@ -390,6 +391,12 @@ export function nextItem(state, list, now = Date.now(), skip = null) {
   const due = list.filter(i => state.items[i.id] && state.items[i.id].due <= now && i.id !== skip).sort((a, b) => state.items[a.id].due - state.items[b.id].due);
   if (due.length) return due[0];
   return list.find(i => !state.items[i.id] && i.id !== skip) || null;
+}
+// 「換一題」往後找：從目前這題的下一題開始，先找沒做過或到期的；都沒有就照順序換下一題。
+export function skipTarget(state, list, currentId, now = Date.now()) {
+  const i = list.findIndex(x => x.id === currentId);
+  const order = [...list.slice(i + 1), ...list.slice(0, Math.max(0, i))].filter(x => x.id !== currentId);
+  return order.find(x => !state.items[x.id] || state.items[x.id].due <= now) || order[0] || null;
 }
 export function dueCount(state, examId, now = Date.now()) {
   return Object.keys(KINDS).filter(k => k.startsWith(`${examId}:`)).flatMap(k => KINDS[k]).filter(i => state.items[i.id]?.due <= now).length;
@@ -906,7 +913,7 @@ export function bindWriting(el, storage = browserStorage()) {
     if (d.bwView) { wui.view = d.bwView; wui.itemId = null; resetItem(); wui.essay = freshEssay(); if (d.bwView === 'calib') wui.calibId = null; repaint(`[data-bw-view="${d.bwView}"]`); return; }
     if ('bwSkip' in d || 'bwNext' in d) {
       const list = itemsOf(wui.exam, wui.view);
-      const next = nextItem(state, list, Date.now(), wui.itemId) || ('bwSkip' in d ? list[(list.findIndex(i => i.id === wui.itemId) + 1) % list.length] : null);
+      const next = 'bwSkip' in d ? skipTarget(state, list, wui.itemId, Date.now()) : nextItem(state, list, Date.now(), wui.itemId);
       resetItem();
       wui.itemId = next?.id || '__none__';
       repaint('#bw-task-title'); return;

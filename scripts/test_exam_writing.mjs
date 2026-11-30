@@ -10,7 +10,7 @@ import {
   suggestTveBand, checkBlank, fillBand, orderPool, checkOrder, essayStats, essayTotal, bandOf, readWriting, saveWriting,
   recordItem, nextItem, saveEssay, canRescore, rescoreEssay, calibrationStats, writingPanel, resetWritingUi, emptyWriting,
   unitPoints, defaultModes, findTraps, exampleOf, autoDeductions,
-  scoreMixed, checkMixedBlank, multiScore, checkShort, passageWords, maxScore, setText
+  scoreMixed, checkMixedBlank, multiScore, checkShort, passageWords, maxScore, setText, skipTarget
 } from '../dist/exam_writing.mjs';
 import {renderExamBenchmark, resetBenchUi, BENCH_KEY} from '../dist/exam_benchmark.mjs';
 import {STORAGE_KEYS} from '../dist/mastery_passport.mjs';
@@ -314,14 +314,14 @@ test('the writing tab renders for 學測 and 統測 only, with sources and hones
 test('backup key, stylesheet and cache-busted imports are wired', () => {
   assert.ok(STORAGE_KEYS.includes(WRITE_KEY));
   const bench = fs.readFileSync('dist/exam_benchmark.mjs', 'utf8');
-  assert.match(bench, /from '\.\/exam_writing\.mjs\?v=mixed20261130'/);
+  assert.match(bench, /from '\.\/exam_writing\.mjs\?v=more20261130'/);
   const mod = fs.readFileSync('dist/exam_writing.mjs', 'utf8');
-  assert.match(mod, /from '\.\/exam_writing_data\.mjs\?v=mixed20261130'/);
+  assert.match(mod, /from '\.\/exam_writing_data\.mjs\?v=more20261130'/);
   const css = fs.readFileSync('dist/exam_benchmark.css', 'utf8');
   assert.match(css, /\.bw-num span \{[^}]*width: 44px; height: 44px/);
   const hub = fs.readFileSync('dist/learning_hub.mjs', 'utf8');
   assert.match(hub, /mastery_passport\.mjs\?v=write20261130/);
-  assert.match(fs.readFileSync('dist/sw.js', 'utf8'), /english-quest-shell-v20261130-mixed/);
+  assert.match(fs.readFileSync('dist/sw.js', 'utf8'), /english-quest-shell-v20261130-more/);
 });
 
 test('學測 mixed sets follow the official format and score with the official rules', () => {
@@ -329,7 +329,7 @@ test('學測 mixed sets follow the official format and score with the official r
   assert.ok(GSAT_MIXED_RULES.some(r => /111、115 年評分原則/.test(r) && /完全正確（包括選字及字形變化）2 分/.test(r) && /字形錯誤或拼字錯誤 1 分/.test(r)));
   assert.ok(GSAT_MIXED_RULES.some(r => /\(n − 2k\)\/n/.test(r)));
   assert.ok(GSAT_MIXED_RULES.some(r => /^本站自動判分（非官方/.test(r)), 'site-only rules are labelled as such');
-  assert.equal(GSAT_MIXED.length, 3);
+  assert.equal(GSAT_MIXED.length, 8);
   const ids = new Set();
   for (const set of GSAT_MIXED) {
     assert.ok(!ids.has(set.id)); ids.add(set.id);
@@ -414,4 +414,16 @@ test('學測 mixed sets follow the official format and score with the official r
   assert.match(html, /混合題（10 分）怎麼給分/);
   assert.match(html, /建議 10 分鐘內完成/);
   resetWritingUi();
+});
+
+test('skipping walks forward through every item instead of bouncing between the first two', () => {
+  const state = emptyWriting();
+  const seen = [];
+  let id = GSAT_MIXED[0].id;
+  for (let i = 0; i < GSAT_MIXED.length; i++) { seen.push(id); id = skipTarget(state, GSAT_MIXED, id, t0).id; }
+  assert.deepEqual(seen, GSAT_MIXED.map(x => x.id));
+  assert.equal(id, GSAT_MIXED[0].id, 'wraps around after the last item');
+  // 做過且未到期的題目會被跳過，優先找沒做過的
+  recordItem(state, 'gt2', 3, t0);
+  assert.equal(skipTarget(state, GSAT_TRANSLATION, 'gt1', t0 + HOUR).id, 'gt3');
 });

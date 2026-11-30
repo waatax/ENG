@@ -588,5 +588,165 @@ export const GSAT_MIXED = [
     short: {no: 50, stem: 'Which phrase in the discussion means "to use something as well as possible"?', mode: 'phrase',
       accept: ['make the most of'], forms: ['makes/made/making the most of', 'make the most'], answer: 'make the most of',
       why: 'Jenny 說 help me make the most of my classes：make the most of＝充分利用。'},
-    evidence: ['I\'d support the change as long as the school provides a supervised study room', 'I doubt a later start would change anything', 'but only if the school day doesn\'t end later too', 'provided that the cafeteria opens early enough', 'make the most of my classes']}
+    evidence: ['I\'d support the change as long as the school provides a supervised study room', 'I doubt a later start would change anything', 'but only if the school day doesn\'t end later too', 'provided that the cafeteria opens early enough', 'make the most of my classes']},
+
+  {id: 'gm4', zh: '兩位青少年發明者（兩則故事）', genre: '兩則人物故事',
+    title: 'Small Ideas, Big Differences',
+    intro: 'Many inventions begin not in laboratories but in everyday life, when someone notices a problem that others have learned to ignore. Here are the stories of two teenagers who did just that.',
+    paragraphs: [
+      'Yu-an\'s Talking Labels — When sixteen-year-old Chen Yu-an visited his grandmother in Tainan, he noticed that she kept a magnifying glass next to her medicine bottles. The labels were printed in tiny characters, and she often mixed up her pills. Yu-an, who had taught himself to code, spent his summer vacation building a free phone app that scans a label and reads the instructions aloud in Mandarin or Taiwanese. His first version frequently misread the characters, so he asked pharmacists at a local clinic to test it and point out mistakes. After six months of revisions, the app was accurate enough to be recommended by the clinic to its older patients. More than 20,000 people have downloaded it, and several pharmacies now print a code on their labels so that the app can read them more reliably. "I didn\'t invent anything complicated," Yu-an says. "I just listened to my grandmother."',
+      'Amara\'s Cool Box — In the hot, crowded market near her home in Kano, seventeen-year-old Amara Obi watched vegetable sellers throw away tomatoes that had spoiled in the afternoon heat. Many of them could not afford electric refrigerators, and power cuts were common anyway. Amara built a cooler from two clay pots, a layer of wet sand, and a small solar-powered fan. As water evaporates from the sand, it draws heat away from the inner pot, a principle people have used for centuries. Her early models cracked, but after testing different kinds of clay with help from her science teacher, she produced a sturdy version that keeps vegetables fresh for up to a week. Today, more than forty sellers use her design, and a local charity has begun teaching other markets how to build it. "The idea was old," Amara admits. "What was new was making it work for the people around me."'
+    ],
+    summary: {
+      text: 'Both teenagers solved everyday problems with simple ideas. In Amara\'s cooler, the {0} of water from wet sand carries heat away from the inner pot, and Yu-an\'s app became reliable enough to earn a {1} from a local clinic.',
+      blanks: [
+        {no: 47, from: 'evaporates', accept: ['evaporation'], forms: ['evaporate', 'evaporates', 'evaporated', 'evaporating'],
+          why: '文中 As water evaporates from the sand, it draws heat away；the ___ of water 要名詞，evaporate 變成 evaporation。'},
+        {no: 48, from: 'recommended', accept: ['recommendation'], forms: ['recommend', 'recommends', 'recommended', 'recommending', 'recommendations'],
+          why: '文中 the app was accurate enough to be recommended by the clinic；earn a ___ 要單數名詞，recommend 變成 recommendation。'}
+      ]},
+    multi: {no: 49, stem: 'From (A) to (F) below, choose the ONES that are true for both Yu-an and Amara.',
+      lead: '請選出對兩人都正確的選項（多選）。',
+      options: [
+        ['A', 'Their inventions run on solar power.'],
+        ['B', 'They got the idea by noticing a problem that people around them had.'],
+        ['C', 'They sell their inventions to make money.'],
+        ['D', 'Their first versions did not work well.'],
+        ['E', 'Professionals now recommend their inventions.'],
+        ['F', 'Adults helped them improve their designs.']
+      ],
+      answer: ['B', 'D', 'F'],
+      why: '(B) 看到奶奶靠放大鏡看藥瓶標籤／看到菜販丟掉熱壞的番茄；(D) frequently misread the characters／Her early models cracked；(F) pharmacists … test it and point out mistakes／with help from her science teacher。(A) 只有 Amara 用太陽能；(C) Yu-an 的 app 免費；(E) 只有 Yu-an 的 app 被診所推薦。'},
+    short: {no: 50, stem: 'Which phrase in Yu-an\'s story means "confused one thing with another"?', mode: 'phrase',
+      accept: ['mixed up'], forms: ['mix up', 'mixes up', 'mixing up'], answer: 'mixed up',
+      why: '第一則故事：she often mixed up her pills（搞混）。'},
+    evidence: ['As water evaporates from the sand', 'recommended by the clinic', 'she kept a magnifying glass next to her medicine bottles', 'watched vegetable sellers throw away tomatoes', 'His first version frequently misread the characters', 'Her early models cracked', 'asked pharmacists at a local clinic to test it', 'with help from her science teacher', 'she often mixed up her pills']},
+
+  {id: 'gm5', zh: '無肉星期一（班級聊天室）', genre: '聊天室討論（A–H）',
+    title: 'Class 2-7 Group Chat: How was the first Meat-Free Monday?',
+    intro: 'Class rep Jason: The cafeteria tried its first Meat-Free Monday today, and the school wants to know whether students support making it a weekly event. Tell me what you honestly think, and please be specific about the food, not just the idea. I\'ll pass our opinions on to the student council on Friday.',
+    posts: [
+      ['A', 'Olivia', 'The mushroom burger was surprisingly juicy. I didn\'t even notice there was no beef until someone told me! If every Monday tastes like this, count me in. I\'d happily eat it once a week.'],
+      ['B', 'Ethan', 'Honestly, I was starving by fourth period. Tofu and vegetables just aren\'t filling enough to sustain me through basketball practice, and I don\'t trust highly processed meat substitutes either. I\'d rather we went back to the old menu.'],
+      ['C', 'Hannah', 'I hope we keep it. Today was the first time I actually finished my vegetables, and the spicy bean soup was the best thing the cafeteria has made all year.'],
+      ['D', 'Marcus', 'My mom read that cutting out meat even once a week can reduce a family\'s carbon footprint. It won\'t solve climate change, but I think it\'s a small step worth taking together.'],
+      ['E', 'Chloe', 'I already eat vegetarian twice a week at home because I choose to. Making it compulsory for everyone at school feels unfair, especially for athletes who need more protein. A choice should stay a choice.'],
+      ['F', 'Daniel', 'I was absent today, so I didn\'t get to try the food. Does anyone know how much money the school saved? I\'d like to see the numbers before I decide either way.'],
+      ['G', 'Priya', 'As a vegetarian, I finally had more than one choice at lunch instead of plain rice and cabbage. Please tell the council not to cancel it!'],
+      ['H', 'Kevin', 'A single meatless day is merely a symbolic gesture; it won\'t save the planet. If the school really cares about the environment, it should start by getting rid of all the plastic packaging in the snack shop.']
+    ],
+    summary: {
+      text: 'Reactions to the first Meat-Free Monday were mixed. To Olivia\'s {0}, the mushroom burger tasted so much like beef that she did not notice the difference, while Chloe complained about the {1} of making the event compulsory for every student.',
+      blanks: [
+        {no: 47, from: 'surprisingly', accept: ['surprise'], forms: ['surprised', 'surprising', 'surprisingly', 'surprises'],
+          why: 'Olivia 說 The mushroom burger was surprisingly juicy；to one\'s surprise 是固定片語「令某人驚訝的是」，要名詞，surprisingly 變成 surprise。'},
+        {no: 48, from: 'unfair', accept: ['unfairness'], forms: ['unfair', 'unfairly'], wrong: ['fair', 'fairness', 'far', 'fail', 'fairy'],
+          why: 'Chloe 說 Making it compulsory for everyone at school feels unfair；the ___ of 要名詞，unfair 變成 unfairness（fair 意思相反）。'}
+      ]},
+    multi: {no: 49, stem: 'From (A) to (H) in the chat above, which ONES are in favor of keeping Meat-Free Monday?',
+      lead: '請選出發言者姓名前的英文大寫字母（多選）。',
+      options: [['A', 'Olivia'], ['B', 'Ethan'], ['C', 'Hannah'], ['D', 'Marcus'], ['E', 'Chloe'], ['F', 'Daniel'], ['G', 'Priya'], ['H', 'Kevin']],
+      answer: ['A', 'C', 'D', 'G'],
+      why: '(A) count me in；(C) I hope we keep it；(D) a small step worth taking；(G) Please tell the council not to cancel it。(B)(E) 反對；(H) 認為這樣救不了地球、應先處理塑膠包裝，沒有支持；(F) 要先看數字才決定，沒有表態。'},
+    short: {no: 50, stem: 'Which phrase in the chat means "the total amount of greenhouse gases that a person\'s or group\'s activities release into the air"?', mode: 'phrase',
+      accept: ['carbon footprint'], forms: ['carbon footprints', 'footprint'], answer: 'carbon footprint',
+      why: 'Marcus 說 cutting out meat … can reduce a family\'s carbon footprint。'},
+    evidence: ['The mushroom burger was surprisingly juicy', 'Making it compulsory for everyone at school feels unfair', 'count me in', 'I hope we keep it', 'a small step worth taking together', 'Please tell the council not to cancel it', 'carbon footprint']},
+
+  {id: 'gm6', zh: '海獺與河狸（動物比較）', genre: '兩種動物比較',
+    title: 'Nature\'s Engineers: Sea Otters and Beavers',
+    paragraphs: [
+      'Some animals shape their surroundings so strongly that their effect is far larger than their numbers would suggest. Scientists often describe beavers as "ecosystem engineers" and sea otters as a "keystone species." In both cases, removing the animal changes the whole system around it. Although one lives in the ocean and the other in fresh water, their stories have a surprising amount in common.',
+      'Sea otters live along the coasts of the North Pacific and spend almost their entire lives in the water, floating on their backs and often using rocks as tools to crack open shellfish. A sea otter may eat about a quarter of its body weight every day. Among its favorite foods are sea urchins, which feed on kelp, a giant seaweed. Where otters are present, urchin numbers stay low and underwater kelp forests can thrive, providing shelter for many other species. Unlike most marine mammals, sea otters have no thick layer of fat; instead, they rely on extremely dense fur to stay warm. That fur was so valuable that hunters killed sea otters in huge numbers during the 1700s and 1800s; by 1911, only about 2,000 were left.',
+      'Beavers, the largest rodents in North America, are famous for cutting down trees with their strong front teeth and building dams across streams. Some beaver dams stretch more than 100 meters. The dams create ponds and wetlands that slow down floods, store water during dry seasons, and become home to fish, frogs, and birds. Beavers are protected from cold water by thick, waterproof fur, which was once in great demand for making felt hats. Trappers caught them by the millions, and by the 1900s beavers had disappeared from much of Europe and North America.',
+      'Where the animals vanished, rivers became drier and coastlines lost much of their kelp. Legal protection and reintroduction programs have since helped both species return to parts of their former range. As they come back, scientists are watching closely to see how rivers and coastlines change.'
+    ],
+    summary: {
+      text: 'Hunting for the fur trade led to the near {0} of both animals. Thanks to legal protection, both species have since been {1} to parts of their former range.',
+      blanks: [
+        {no: 47, from: 'disappeared', accept: ['disappearance', 'vanishing'], forms: ['disappear', 'disappears', 'disappeared', 'disappearing', 'disappearances'],
+          why: '文中 beavers had disappeared from much of Europe，海獺也只剩約 2,000 隻；the near ___ of 要名詞，disappear 變成 disappearance（vanish 變成動名詞 vanishing 也可以）。'},
+        {no: 48, from: 'reintroduction / return', accept: ['reintroduced', 'returned'], forms: ['reintroduce', 'reintroduces', 'reintroducing', 'reintroduction', 'reintroductions', 'return', 'returns', 'returning'],
+          why: '文中 Legal protection and reintroduction programs have since helped both species return；have been ___ 要被動的過去分詞，reintroduction 變成 reintroduced（return 變成 returned 也可以）。'}
+      ]},
+    multi: {no: 49, stem: 'From (A) to (F) below, choose the ONES that are true for both sea otters and beavers.',
+      lead: '請選出對兩種動物都正確的選項（多選）。',
+      options: [
+        ['A', 'They use tools to get food.'],
+        ['B', 'They are kept warm by thick fur.'],
+        ['C', 'They were hunted in large numbers for their fur.'],
+        ['D', 'They build structures that change the flow of water.'],
+        ['E', 'Other species benefit from the way they shape their surroundings.'],
+        ['F', 'Their populations have fully recovered across their former range.']
+      ],
+      answer: ['B', 'C', 'E'],
+      why: '(B) dense fur／thick, waterproof fur；(C) 海獺被大量獵殺到只剩約 2,000 隻／河狸被捕捉數以百萬計；(E) 巨藻森林（海藻林）為許多物種提供遮蔽／池塘成為魚、蛙、鳥的家。(A) 只有海獺用石頭；(D) 只有河狸築壩；(F) 文中只說回到 parts of their former range。'},
+    short: {no: 50, stem: 'According to the passage, which animal\'s numbers would probably rise if sea otters disappeared from an area?', mode: 'content',
+      accept: ['urchin/urchins', 'sea urchin/urchins', 'sea urchins', 'urchins'], answer: 'Sea urchins.',
+      why: '第二段：Where otters are present, urchin numbers stay low；海獺不見了，海膽就會變多（海藻林也跟著減少）。'},
+    evidence: ['beavers had disappeared from much of Europe and North America', 'reintroduction programs have since helped both species return', 'they rely on extremely dense fur to stay warm', 'Beavers are protected from cold water by thick, waterproof fur', 'hunters killed sea otters in huge numbers', 'Trappers caught them by the millions', 'Where otters are present, urchin numbers stay low', 'providing shelter for many other species', 'become home to fish, frogs, and birds']},
+
+  {id: 'gm7', zh: '暑期志工計畫（活動指南）', genre: '活動指南（A–F）',
+    title: 'Riverside Youth Volunteer Programs: Summer Sign-Up',
+    intro: 'Every summer, the Riverside City Volunteer Center matches high school students with local organizations. Volunteers earn service hours for their school records, but organizers say the real reward is something else. "Students discover that they have something valuable to offer," says coordinator Daniel Wu. "That is why so many of them come back year after year." This summer\'s programs are listed below.',
+    sections: [
+      ['A', 'Paws & Claws Shelter', 'Walk dogs, clean cages, and help shy cats get used to people so that they can be adopted. Because volunteers spend hours in rooms full of animals, they must not be allergic to animals. Training on how to handle nervous animals is given on the first day.'],
+      ['B', 'Reading Buddies', 'Read picture books with children aged five to eight at the city library and help them choose books to borrow. Patience matters far more than perfect English or Mandarin.'],
+      ['C', 'Riverbank Clean-Up', 'Collect litter along the Riverside Trail every Saturday and Sunday morning, and record what you find for a city research project on plastic pollution. Gloves and grabbers are provided, and families are welcome to join.'],
+      ['D', 'Tech Helpers', 'Teach senior citizens at community centers how to make video calls, shop online safely, and recognize scam messages. Volunteers should be comfortable explaining the same steps several times.'],
+      ['E', 'Community Kitchen', 'Prepare and serve meals for families in need. Volunteers receive basic food-safety training and must wear closed-toe shoes in the kitchen at all times. Each shift lasts about four hours.'],
+      ['F', 'Museum Guides', 'After a two-week training course, lead short tours of the city history museum for visitors from abroad. Volunteers need good conversational English and a loud, clear voice.']
+    ],
+    outro: 'Applications close on June 10, and students may sign up for more than one program. During the first week, each volunteer is paired with an experienced mentor. "Pick something that makes you a little nervous," Wu advises. "That\'s usually where you grow the most."',
+    summary: {
+      text: 'Wu believes volunteering helps students discover their own {0}, since they find they have something to offer. The shelter, the kitchen, and the museum all make sure volunteers are properly {1} before they start.',
+      blanks: [
+        {no: 47, from: 'valuable', accept: ['value'], forms: ['valuable', 'values', 'valued', 'valuing'],
+          why: 'Wu 說 Students discover that they have something valuable to offer；discover their own ___ 要名詞，valuable 變成 value（自我價值）。'},
+        {no: 48, from: 'training / prepare', accept: ['trained', 'prepared'], forms: ['train', 'trains', 'training', 'trainer', 'trainers', 'prepare', 'preparing'],
+          why: 'A 段 Training … is given on the first day、E 段 basic food-safety training、F 段 a two-week training course；are properly ___ 要被動的過去分詞，training 變成 trained。'}
+      ]},
+    multi: {no: 49, stem: 'Mei wants to (1) practice speaking English with people from other countries, (2) help her grandparents\' generation avoid being cheated online, and (3) spend weekend mornings outdoors. She is also allergic to cats. Which programs should she apply for?',
+      lead: '請選出計畫名稱前的英文大寫字母（多選）。',
+      options: [['A', 'Paws & Claws Shelter'], ['B', 'Reading Buddies'], ['C', 'Riverbank Clean-Up'], ['D', 'Tech Helpers'], ['E', 'Community Kitchen'], ['F', 'Museum Guides']],
+      answer: ['C', 'D', 'F'],
+      why: '和外國人說英文→F Museum Guides（visitors from abroad）；幫長輩避免網路詐騙→D Tech Helpers（recognize scam messages）；週末早上在戶外→C Riverbank Clean-Up（every Saturday and Sunday morning）。她對貓過敏，所以不選 A。'},
+    short: {no: 50, stem: 'Which phrase in the passage means "become comfortable with something or someone new"?', mode: 'phrase',
+      accept: ['get used to'], forms: ['gets used to', 'got used to', 'getting used to'], answer: 'get used to',
+      why: 'A 段：help shy cats get used to people（習慣、適應）。'},
+    evidence: ['something valuable to offer', 'Training on how to handle nervous animals is given on the first day', 'basic food-safety training', 'After a two-week training course', 'help shy cats get used to people', 'visitors from abroad', 'recognize scam messages', 'every Saturday and Sunday morning', 'they must not be allergic to animals']},
+
+  {id: 'gm8', zh: '小鎮的無車星期日（新聞專題）', genre: '新聞專題（延伸題型，111–115 未出現）',
+    title: 'Car-Free Sundays: One Town\'s Experiment',
+    paragraphs: [
+      'Last spring, the small coastal town of Kestrel Bay closed its main street to cars every Sunday from 8 a.m. to 6 p.m. The goal, according to Mayor Grace Tan, was to "give the street back to people." Six months later, the results are more complicated than either supporters or critics predicted.',
+      'Families quickly embraced the idea. Children ride bicycles down the middle of the road, older residents bring folding chairs to chat in the sun, and a weekly farmers\' market now fills the space once used for parking. Air-quality sensors that students from the local high school placed along the street recorded noticeably lower pollution levels on Sundays than on other days of the week. Visitors from nearby cities have started coming too, many of them saying they first saw photos of the car-free street online.',
+      'Business owners are divided. Cafés and ice cream shops report record sales, as people who once drove straight through now stroll and stop for a snack. But stores that sell large items, such as furniture and home appliances, say customers no longer visit on Sundays because they cannot park nearby. "Nobody carries a sofa home on a bicycle," complains one shop owner. A café owner across the street sees it differently: "For the first time in years, people actually linger here."',
+      'Traffic has not simply disappeared, either. Many drivers now cut through the narrow side streets, and residents there say the noise has become unbearable on Sunday afternoons. Some have even started their own petition, which has already collected more than 600 signatures, asking the town to end the experiment. To ease the pressure, the town council is considering free shuttle buses from parking lots on the edge of town.',
+      'Mayor Tan admits the plan needs adjusting. "An experiment is supposed to teach you something," she says. "We have learned a lot, and we are not giving up." The council plans to vote in March on whether the program should continue, and in what form.'
+    ],
+    summary: {
+      text: 'The results did not match anyone\'s {0}: families loved the change, but furniture stores lost customers and side streets grew noisy. The mayor admits the plan needs a few {1}; the council, for example, is considering shuttle buses from parking lots outside the town.',
+      blanks: [
+        {no: 47, from: 'predicted', accept: ['predictions', 'prediction'], forms: ['predict', 'predicts', 'predicted', 'predicting'],
+          why: '文中 more complicated than either supporters or critics predicted；anyone\'s ___ 要名詞，predict 變成 predictions（單數 prediction 也合語法）。'},
+        {no: 48, from: 'adjusting', accept: ['adjustments'], forms: ['adjust', 'adjusts', 'adjusted', 'adjusting', 'adjustment'],
+          why: '市長說 the plan needs adjusting；a few ___ 後面要複數可數名詞，adjusting 變成 adjustments（a few adjusting、a few adjustment 都不合文法）。'}
+      ]},
+    multi: {no: 49, stem: 'From (A) to (F) below, choose the ONES that the article reports as results of Car-Free Sundays.',
+      lead: '請選出文章提到的結果（多選）。',
+      options: [
+        ['A', 'Pollution levels on the main street were lower on Sundays than on other days.'],
+        ['B', 'Every shop on the main street earned more money.'],
+        ['C', 'Some side streets became noisier.'],
+        ['D', 'A weekly market started using the street.'],
+        ['E', 'The town built new parking lots.'],
+        ['F', 'The mayor decided to end the experiment.']
+      ],
+      answer: ['A', 'C', 'D'],
+      why: '(A) recorded noticeably lower pollution levels on Sundays；(C) residents there say the noise has become unbearable；(D) a weekly farmers\' market now fills the space。(B) 家具店生意變差；(E) 只是考慮從鎮外停車場開接駁車；(F) 市長說 we are not giving up。'},
+    short: {no: 50, stem: 'Why do some furniture store owners dislike Car-Free Sundays?', mode: 'content',
+      accept: ["no/not/nowhere/cannot/can't/couldn't/cant/don't/doesn't/didn't/isn't/aren't/wasn't/weren't/won't/unable/hard/difficult/impossible/difficulty/without ... park/parking", 'park far (away)', "no/not/don't/doesn't/didn't/won't/can't/cannot/couldn't/cant/stop/stops/stopped ... visit/visits/visiting/come/comes/coming/shopping/buy/buys/buying", 'lost/lose/loses/losing/fewer/less ... customers/shoppers/buyers/business/sales/money', 'sales/business/profits/income ... drop/dropped/drops/fell/fall/falls/decreased/down/worse/bad/slow', 'carry/carries/carried/carrying/take/takes/took/taking/bring/brings/brought/bringing ... sofa/sofas/couch/couches/furniture/items/appliances/goods/products/them ... home', 'sofa/sofas/couch/couches ... home', 'carry/carries/carried/carrying/take/takes/took/taking/bring/brings/brought/bringing ... home on/by (a) bicycle/bicycles/bike/bikes', "cannot/can't/couldn't/cant/unable/not ... drive"], answer: 'Because customers cannot park nearby, so they no longer visit on Sundays.',
+      why: '第三段：customers no longer visit on Sundays because they cannot park nearby。'},
+    evidence: ['more complicated than either supporters or critics predicted', 'the plan needs adjusting', 'recorded noticeably lower pollution levels on Sundays', 'residents there say the noise has become unbearable', 'a weekly farmers\' market now fills the space once used for parking', 'customers no longer visit on Sundays because they cannot park nearby', 'we are not giving up']}
 ];
