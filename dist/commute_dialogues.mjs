@@ -1661,7 +1661,7 @@ export function renderCommuteQuickPlayStrip() {
     <div class="commute-quick-strip" role="region" aria-label="通勤英語教學會話一鍵即播">
       <div class="commute-quick-strip-head">
         <div>
-          <span class="pill" style="background:#dcfce7;color:#166534;font-weight:700">🎧 通勤會話快播 · ${ALL_COMMUTE_DIALOGUES.length} 組情境教學</span>
+          <span class="pill" style="background:var(--wa-wakatake-1);color:var(--wa-wakatake-7);font-weight:700">🎧 通勤會話快播 · ${ALL_COMMUTE_DIALOGUES.length} 組情境教學</span>
           <strong>走進捷運或公車，點一下就開始「聽會話＋學句型」</strong>
         </div>
         <a class="btn primary small" href="#listening">開啟通勤會話電台 →</a>
@@ -1691,9 +1691,9 @@ export function renderCommuteDialogueStudio() {
       <div class="commute-studio-top">
         <div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
-            <span class="pill" style="background:#059669;color:#ffffff;font-weight:700">📻 通勤英語教學會話電台 · 即點即播</span>
-            <span class="pill" style="background:#e0e7ff;color:#3730a3;font-weight:700">共 ${ALL_COMMUTE_DIALOGUES.length} 組情境會話</span>
-            <span class="pill" style="background:#fef3c7;color:#92400e;font-weight:700">已聽完 ${state.completedIds.length} 組</span>
+            <span class="pill" style="background:var(--wa-wakatake-solid);color:var(--wa-on-solid);font-weight:700">📻 通勤英語教學會話電台 · 即點即播</span>
+            <span class="pill" style="background:var(--wa-line);color:var(--wa-ai-9);font-weight:700">共 ${ALL_COMMUTE_DIALOGUES.length} 組情境會話</span>
+            <span class="pill" style="background:var(--wa-yamabuki-1);color:var(--wa-akane-7);font-weight:700">已聽完 ${state.completedIds.length} 組</span>
           </div>
           <h2 id="commute-studio-heading" style="margin:4px 0 6px;font-size:clamp(1.25rem,3vw,1.6rem)">一鍵連播雙語教學會話：聽英文 ➔ 懂句型 ➔ 開口跟讀回想</h2>
           <p style="margin:0;color:var(--text-muted);font-size:14px">
@@ -1764,10 +1764,10 @@ export function renderCommuteDialogueStudio() {
       <div class="commute-player-stage">
         <div class="commute-stage-meta">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <span class="pill" style="background:#ecfdf5;color:#047857;font-weight:700">${esc(dlg.topicTag)}</span>
-            <span class="pill" style="background:#eff6ff;color:#1d4ed8;font-weight:700">${esc(dlg.level)}</span>
+            <span class="pill" style="background:var(--wa-paper);color:var(--wa-wakatake-7);font-weight:700">${esc(dlg.topicTag)}</span>
+            <span class="pill" style="background:var(--wa-wash);color:var(--wa-ai-7);font-weight:700">${esc(dlg.level)}</span>
             <span style="font-size:13px;color:var(--text-muted)">第 ${Math.max(1, curIdx + 1)} / ${filtered.length} 篇</span>
-            ${isDone ? '<span class="pill" style="background:#dcfce7;color:#15803d;font-weight:700">✓ 已完成聽讀</span>' : ''}
+            ${isDone ? '<span class="pill" style="background:var(--wa-wakatake-1);color:var(--wa-wakatake-7);font-weight:700">✓ 已完成聽讀</span>' : ''}
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button type="button" class="btn quiet small" data-cd-action="toggle-fav" aria-pressed="${isFav}">
@@ -1853,8 +1853,8 @@ export function renderCommuteDialogueStudio() {
                 <div class="commute-line-head">
                   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
                     <span class="speaker-badge ${isSpeakerB ? 'badge-b' : 'badge-a'}">${idx + 1}. ${esc(line.speaker)}</span>
-                    ${state.rolePlay === 'speakerB' && isSpeakerB ? '<span class="pill" style="font-size:11px;background:#fef3c7;color:#92400e">🎤 輪你扮演此角</span>' : ''}
-                    ${state.rolePlay === 'speakerA' && !isSpeakerB ? '<span class="pill" style="font-size:11px;background:#fef3c7;color:#92400e">🎤 輪你扮演此角</span>' : ''}
+                    ${state.rolePlay === 'speakerB' && isSpeakerB ? '<span class="pill" style="font-size:11px;background:var(--wa-yamabuki-1);color:var(--wa-akane-7)">🎤 輪你扮演此角</span>' : ''}
+                    ${state.rolePlay === 'speakerA' && !isSpeakerB ? '<span class="pill" style="font-size:11px;background:var(--wa-yamabuki-1);color:var(--wa-akane-7)">🎤 輪你扮演此角</span>' : ''}
                   </div>
                   <div class="commute-line-actions">
                     <button type="button" class="btn small primary" data-cd-play-line="${idx}" aria-label="單句播放第 ${idx + 1} 句">▶ 聽本句</button>
@@ -1888,7 +1888,7 @@ export function renderCommuteDialogueStudio() {
                 ${dlg.recallAnswer ? `<button type="button" class="btn small primary" data-speak-sentence="${esc(dlg.recallAnswer.split('（')[0])}">🔊 聽英文示範回答</button>` : ''}
               </div>
             </div>
-            <p style="margin:8px 0 0;font-weight:600;color:#0f172a">${esc(dlg.recallPrompt)}</p>
+            <p style="margin:8px 0 0;font-weight:600;color:var(--wa-ink)">${esc(dlg.recallPrompt)}</p>
             ${showRecallAnswer && dlg.recallAnswer ? `
               <div class="commute-recall-answer">
                 <strong>✨ 推薦英文回應：</strong><span lang="en">${esc(dlg.recallAnswer)}</span>
@@ -1904,12 +1904,12 @@ export function renderCommuteDialogueStudio() {
           const isOk = isAnswered && picked === dlg.compCheck.answer;
           const wrongReason = (!isOk && isAnswered && dlg.compCheck.wrong) ? dlg.compCheck.wrong[picked] : '';
           return `
-            <div class="commute-comp-quiz" style="margin-top:14px;padding:16px;border-radius:12px;background:#f8fafc;border:1px solid #cbd5e1">
+            <div class="commute-comp-quiz" style="margin-top:14px;padding:16px;border-radius:12px;background:var(--wa-paper);border:1px solid var(--wa-line-strong)">
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
-                <strong style="color:#0f172a">🎯 聽後理解與情境接話快測（答錯附語境解析）</strong>
-                <span class="pill" style="font-size:11px;background:#e0e7ff;color:#3730a3">+10% 語用實戰</span>
+                <strong style="color:var(--wa-ink)">🎯 聽後理解與情境接話快測（答錯附語境解析）</strong>
+                <span class="pill" style="font-size:11px;background:var(--wa-line);color:var(--wa-ai-9)">+10% 語用實戰</span>
               </div>
-              <p style="margin:0 0 10px;font-weight:600;color:#1e293b">${esc(dlg.compCheck.q)}</p>
+              <p style="margin:0 0 10px;font-weight:600;color:var(--wa-ink)">${esc(dlg.compCheck.q)}</p>
               <div style="display:grid;gap:8px">
                 ${dlg.compCheck.options.map((opt, oIdx) => {
                   const isThisPicked = picked === oIdx;
@@ -1923,12 +1923,12 @@ export function renderCommuteDialogueStudio() {
                 }).join('')}
               </div>
               ${isAnswered ? `
-                <div class="commute-quiz-feedback ${isOk ? 'is-ok' : 'is-wrong'}" style="margin-top:10px;padding:12px 14px;border-radius:10px;border-left:4px solid ${isOk ? '#10b981' : '#ef4444'};background:${isOk ? '#ecfdf5' : '#fef2f2'};font-size:13.5px;line-height:1.6">
-                  <div style="font-weight:800;color:${isOk ? '#065f46' : '#991b1b'};margin-bottom:4px">
+                <div class="commute-quiz-feedback ${isOk ? 'is-ok' : 'is-wrong'}" style="margin-top:10px;padding:12px 14px;border-radius:10px;border-left:4px solid ${isOk ? 'var(--wa-wakatake-5)' : 'var(--wa-akane-5)'};background:${isOk ? 'var(--wa-paper)' : 'var(--wa-wash)'};font-size:13.5px;line-height:1.6">
+                  <div style="font-weight:800;color:${isOk ? 'var(--wa-wakatake-7)' : 'var(--wa-akane-7)'};margin-bottom:4px">
                     ${isOk ? '✅ 接話精準！完全掌握這段會話的語境！' : `❌ 接話有誤！正確回應是 (${String.fromCharCode(65 + dlg.compCheck.answer)}) ${esc(dlg.compCheck.options[dlg.compCheck.answer])}`}
                   </div>
-                  ${!isOk && wrongReason ? `<div class="commute-wrong-diagnosis" style="color:#991b1b;margin-bottom:6px"><strong>🔍 錯在哪裡：</strong>${esc(wrongReason)}</div>` : ''}
-                  <div style="color:#065f46"><strong>💡 語用解析：</strong>${esc(dlg.compCheck.why)}</div>
+                  ${!isOk && wrongReason ? `<div class="commute-wrong-diagnosis" style="color:var(--wa-akane-7);margin-bottom:6px"><strong>🔍 錯在哪裡：</strong>${esc(wrongReason)}</div>` : ''}
+                  <div style="color:var(--wa-wakatake-7)"><strong>💡 語用解析：</strong>${esc(dlg.compCheck.why)}</div>
                 </div>
               ` : ''}
             </div>
@@ -1964,7 +1964,7 @@ export function renderInlineDialoguePlayer(dialogueId, fallbackLines = [], title
     <section class="card inline-commute-dialogue" data-inline-dialogue="${esc(dialogueId)}">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
         <div>
-          <span class="pill" style="background:#ecfdf5;color:#047857;font-weight:700">🎧 通勤會話教學連播</span>
+          <span class="pill" style="background:var(--wa-paper);color:var(--wa-wakatake-7);font-weight:700">🎧 通勤會話教學連播</span>
           <h3 style="margin:4px 0 0">${esc(dlg ? dlg.title : title)}</h3>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -2000,7 +2000,7 @@ export function renderInlineDialoguePlayer(dialogueId, fallbackLines = [], title
       ${dlg?.recallPrompt ? `
         <div class="commute-recall-box" style="margin-top:12px">
           <strong>🧠 口頭回想練習：</strong>${esc(dlg.recallPrompt)}
-          ${dlg.recallAnswer ? `<details style="margin-top:6px"><summary style="cursor:pointer;font-weight:700;color:#047857">查看示範英文回應</summary><p lang="en" style="margin:6px 0 0">${esc(dlg.recallAnswer)}</p></details>` : ''}
+          ${dlg.recallAnswer ? `<details style="margin-top:6px"><summary style="cursor:pointer;font-weight:700;color:var(--wa-wakatake-7)">查看示範英文回應</summary><p lang="en" style="margin:6px 0 0">${esc(dlg.recallAnswer)}</p></details>` : ''}
         </div>
       ` : ''}
     </section>

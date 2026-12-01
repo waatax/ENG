@@ -25,8 +25,8 @@ export function renderListeningDecodingTable() {
   return `
     <div class="lesson-table card" tabindex="0" role="region" aria-label="英語母語者六大連讀弱化現象聽力解碼對照表" style="margin:20px 0;padding:16px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
-        <strong style="color:#0f172a;font-size:15px">🎧 英語母語者六大連讀、弱化與語調起伏解碼速查表</strong>
-        <span class="pill" style="font-size:11px;background:#e0e7ff;color:#3730a3">真實聽力題眼</span>
+        <strong style="color:var(--wa-ink);font-size:15px">🎧 英語母語者六大連讀、弱化與語調起伏解碼速查表</strong>
+        <span class="pill" style="font-size:11px;background:var(--wa-line);color:var(--wa-ai-9)">真實聽力題眼</span>
       </div>
       <table>
         <caption>英語母語者常見語音變化與真實聽力辨析規律</caption>

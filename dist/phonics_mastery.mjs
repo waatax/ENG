@@ -685,8 +685,8 @@ let phonicsQuizSelections = {};
 // 口腔器官圖示 SVG
 function renderMouthDiagramSvg() {
   return `
-    <div style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.04)">
-      <div style="font-weight:700;color:#0f172a;margin-bottom:8px;font-size:14px">👄 自然拼讀口腔發音器官結構圖解 (Articulatory Anatomy)</div>
+    <div style="background:var(--wa-card);border:1px solid var(--wa-line-strong);border-radius:12px;padding:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.04)">
+      <div style="font-weight:700;color:var(--wa-ink);margin-bottom:8px;font-size:14px">👄 自然拼讀口腔發音器官結構圖解 (Articulatory Anatomy)</div>
       <svg viewBox="0 0 420 180" style="max-width:100%;height:auto;margin:0 auto;display:block">
         <defs>
           <linearGradient id="gradLips" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -734,7 +734,7 @@ function renderMouthDiagramSvg() {
         <circle cx="345" cy="155" r="8" fill="#10b981" />
         <text x="280" y="172" font-size="12" fill="#047857" font-weight="700">聲帶 (Vocal Cords 振動發母音/濁音)</text>
       </svg>
-      <div style="font-size:12px;color:#64748b;margin-top:6px">
+      <div style="font-size:12px;color:var(--wa-muted);margin-top:6px">
         💡 <strong>發音秘訣：</strong>只要分清楚「氣流從哪裡阻斷（嘴唇、牙齒、舌頭）」以及「聲帶有沒有振動（清音 vs. 濁音）」，44 個英文音標立刻通曉！
       </div>
     </div>
@@ -747,7 +747,7 @@ export function renderPhonicsMasteryView() {
 
   return `
     <div class="header-block">
-      <div class="pill" style="background:#fef3c7;color:#92400e;font-weight:700">🔤 核心發音與自然拼讀大師課 · 見字能讀 · 聽音能寫</div>
+      <div class="pill" style="background:var(--wa-yamabuki-1);color:var(--wa-akane-7);font-weight:700">🔤 核心發音與自然拼讀大師課 · 見字能讀 · 聽音能寫</div>
       <h1 style="margin:8px 0;font-size:28px">英文自然拼讀 (Phonics) 與發音規則全景大圖鑑</h1>
       <p style="color:var(--text-muted);margin:0;font-size:15px;line-height:1.6">
         徹底告別死記硬背單字字母！掌握 8 大發音黃金法則，看到英文字就能秒讀，聽到發音就能拼出單字。
@@ -756,20 +756,20 @@ export function renderPhonicsMasteryView() {
     </div>
 
     <!-- 頂部功能快捷按鈕條 -->
-    <div class="card" style="margin-bottom:20px;background:linear-gradient(135deg, #0f172a 0%, #1e293b 100%);color:#fff;border-radius:14px;padding:20px">
+    <div class="card" style="margin-bottom:20px;background:linear-gradient(135deg, var(--wa-solid-ink) 0%, var(--wa-solid-ink) 100%);color:var(--wa-on-solid);border-radius:14px;padding:20px">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
         <div>
-          <span class="pill" style="background:#10b981;color:#fff;font-weight:700;font-size:12px">⚡ 終身受用技能</span>
-          <h2 style="margin:6px 0;color:#fff;font-size:20px">學會自然拼讀，單字記憶速度提升 300%！</h2>
-          <div style="font-size:13px;color:#cbd5e1">
+          <span class="pill" style="background:var(--wa-wakatake-5);color:var(--wa-on-solid);font-weight:700;font-size:12px">⚡ 終身受用技能</span>
+          <h2 style="margin:6px 0;color:var(--wa-on-solid);font-size:20px">學會自然拼讀，單字記憶速度提升 300%！</h2>
+          <div style="font-size:13px;color:var(--wa-line-strong)">
             從 26 字母基礎音 ➔ CVC 短母音 ➔ Magic E 變長音 ➔ 母音團隊 ➔ 子音組合 ➔ Bossy R ➔ 軟硬音 ➔ 音節劃分
           </div>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <button class="btn" data-nav="flashcards" style="background:#f59e0b;color:#0f172a;font-weight:700;padding:10px 18px;border-radius:8px;border:none">
+          <button class="btn" data-nav="flashcards" style="background:var(--wa-yamabuki-3);color:var(--wa-ink);font-weight:700;padding:10px 18px;border-radius:8px;border:none">
             🗂️ 前往全階記憶閃卡館
           </button>
-          <button class="btn" data-scroll-to="#phonics-decoder" style="background:#38bdf8;color:#0f172a;font-weight:700;padding:10px 18px;border-radius:8px;border:none">
+          <button class="btn" data-scroll-to="#phonics-decoder" style="background:var(--wa-ai-3);color:var(--wa-ink);font-weight:700;padding:10px 18px;border-radius:8px;border:none">
             🔍 互動式長單字音節解碼器
           </button>
         </div>
@@ -787,7 +787,7 @@ export function renderPhonicsMasteryView() {
         const isActive = m.id === activePhonicsTab;
         return `
           <button class="btn ${isActive ? 'primary' : 'quiet'}" data-phonics-tab="${m.id}"
-            style="white-space:nowrap;padding:10px 16px;border-radius:10px;font-size:14px;font-weight:${isActive ? '700' : '500'};border:${isActive ? '2px solid #047857' : '1px solid #cbd5e1'};display:flex;align-items:center;gap:6px">
+            style="white-space:nowrap;padding:10px 16px;border-radius:10px;font-size:14px;font-weight:${isActive ? '700' : '500'};border:${isActive ? '2px solid var(--wa-wakatake-7)' : '1px solid var(--wa-line-strong)'};display:flex;align-items:center;gap:6px">
             <span>${m.icon}</span>
             <span>${m.title}</span>
           </button>
@@ -796,19 +796,19 @@ export function renderPhonicsMasteryView() {
     </div>
 
     <!-- 模組主卡片 -->
-    <div class="card" style="border-top:4px solid #10b981;margin-bottom:28px">
+    <div class="card" style="border-top:4px solid var(--wa-wakatake-5);margin-bottom:28px">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:12px">
         <div>
-          <span class="pill" style="background:#d1fae5;color:#065f46;font-weight:700;font-size:12px">${currentMod.badge}</span>
-          <h2 style="margin:6px 0;font-size:22px;color:#0f172a">${currentMod.title}</h2>
-          <div style="font-size:14px;color:#64748b">${currentMod.subtitle}</div>
+          <span class="pill" style="background:var(--wa-wakatake-1);color:var(--wa-wakatake-7);font-weight:700;font-size:12px">${currentMod.badge}</span>
+          <h2 style="margin:6px 0;font-size:22px;color:var(--wa-ink)">${currentMod.title}</h2>
+          <div style="font-size:14px;color:var(--wa-muted)">${currentMod.subtitle}</div>
         </div>
-        <div style="background:#f1f5f9;border:1px solid #cbd5e1;padding:8px 14px;border-radius:8px;font-size:13px;max-width:320px;color:#334155">
+        <div style="background:var(--wa-wash);border:1px solid var(--wa-line-strong);padding:8px 14px;border-radius:8px;font-size:13px;max-width:320px;color:var(--wa-ink)">
           <strong>💡 核心黃金定律：</strong><br>${currentMod.summaryRule}
         </div>
       </div>
 
-      <p style="font-size:15px;line-height:1.7;color:#334155;margin-bottom:20px">
+      <p style="font-size:15px;line-height:1.7;color:var(--wa-ink);margin-bottom:20px">
         ${currentMod.description}
       </p>
 
@@ -818,21 +818,21 @@ export function renderPhonicsMasteryView() {
     </div>
 
     <!-- 🔍 互動式長單字音節解碼器 (Interactive Multisyllable Phonics Decoder) -->
-    <div class="card" id="phonics-decoder" style="background:linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);border:2px solid #86efac;margin-bottom:28px">
+    <div class="card" id="phonics-decoder" style="background:linear-gradient(135deg, var(--wa-paper) 0%, var(--wa-wakatake-1) 100%);border:2px solid var(--wa-wakatake-2);margin-bottom:28px">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px">
         <div>
-          <h3 style="margin:0;font-size:18px;color:#166534">🔍 互動式自然拼讀與音節解碼器 (Phonics Syllable Decoder)</h3>
-          <p style="margin:4px 0 0;font-size:13px;color:#15803d">
+          <h3 style="margin:0;font-size:18px;color:var(--wa-wakatake-7)">🔍 互動式自然拼讀與音節解碼器 (Phonics Syllable Decoder)</h3>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--wa-wakatake-7)">
             隨手輸入任何英文字，立即看懂如何切音節、套用哪條拼讀規則，並直接聽美式真人發音！
           </p>
         </div>
-        <span class="pill" style="background:#15803d;color:#fff">看字即唸神器</span>
+        <span class="pill" style="background:var(--wa-wakatake-solid);color:var(--wa-on-solid)">看字即唸神器</span>
       </div>
 
       <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap">
         <input type="text" id="phonics-decoder-input" placeholder="輸入任一英文字，如 sunshine, fantastic, elephant..."
           value="${esc(customDecoderInput)}"
-          style="flex:1;min-width:240px;padding:12px 16px;border-radius:8px;border:1px solid #86efac;font-size:16px;background:#fff" />
+          style="flex:1;min-width:240px;padding:12px 16px;border-radius:8px;border:1px solid var(--wa-wakatake-2);font-size:16px;background:var(--wa-card)" />
         <button class="btn primary" data-phonics-decode="true" style="padding:12px 24px;font-weight:700">
           ⚡ 立即智能拆解音節
         </button>
@@ -840,10 +840,10 @@ export function renderPhonicsMasteryView() {
 
       <!-- 快速範例點選按鈕 -->
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px">
-        <span style="font-size:12px;color:#166534;font-weight:600">經典試驗字：</span>
+        <span style="font-size:12px;color:var(--wa-wakatake-7);font-weight:600">經典試驗字：</span>
         ${PHONICS_DECODER_SAMPLES.map(s => `
           <button class="btn small quiet" data-phonics-try-sample="${esc(s.word)}"
-            style="background:#fff;border:1px solid #bbf7d0;font-size:12px;padding:4px 10px;border-radius:6px">
+            style="background:var(--wa-card);border:1px solid var(--wa-wakatake-2);font-size:12px;padding:4px 10px;border-radius:6px">
             ${s.word}
           </button>
         `).join('')}
@@ -861,26 +861,26 @@ function renderModuleSpecificContent(mod) {
     return `
       <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(210px, 1fr));gap:12px">
         ${mod.items.map(item => `
-          <div style="border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;background:#fff;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 3px rgba(0,0,0,0.03);transition:all 0.15s ease">
+          <div style="border:1px solid var(--wa-line);border-radius:10px;padding:12px 14px;background:var(--wa-card);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 3px rgba(0,0,0,0.03);transition:all 0.15s ease">
             <div>
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-                <span style="font-size:24px;font-weight:800;color:#0f172a">${item.letter}</span>
+                <span style="font-size:24px;font-weight:800;color:var(--wa-ink)">${item.letter}</span>
                 <button class="btn small primary" data-phonics-speak="${esc(item.keyWord)}" style="padding:4px 8px;font-size:11px">
                   🔊 聽發音
                 </button>
               </div>
               <div style="display:flex;gap:6px;font-size:12px;margin-bottom:6px">
-                <span class="pill" style="background:#eff6ff;color:#1e40af">名: ${item.name}</span>
-                <span class="pill" style="background:#fef3c7;color:#92400e">音: ${item.sound}</span>
+                <span class="pill" style="background:var(--wa-wash);color:var(--wa-ai-7)">名: ${item.name}</span>
+                <span class="pill" style="background:var(--wa-yamabuki-1);color:var(--wa-akane-7)">音: ${item.sound}</span>
               </div>
-              <div style="font-size:13px;font-weight:700;color:#047857;margin-bottom:4px">
+              <div style="font-size:13px;font-weight:700;color:var(--wa-wakatake-7);margin-bottom:4px">
                 代表字: ${item.keyWord}
               </div>
-              <div style="font-size:12px;color:#64748b;margin-bottom:6px">
+              <div style="font-size:12px;color:var(--wa-muted);margin-bottom:6px">
                 例: ${item.example}
               </div>
             </div>
-            <div style="font-size:11px;color:#475569;background:#f8fafc;padding:6px 8px;border-radius:6px;border-left:3px solid #3b82f6">
+            <div style="font-size:11px;color:var(--wa-text);background:var(--wa-paper);padding:6px 8px;border-radius:6px;border-left:3px solid var(--wa-ai-5)">
               👄 ${item.mouth}
             </div>
           </div>
@@ -893,11 +893,11 @@ function renderModuleSpecificContent(mod) {
     return `
       <div style="display:grid;gap:18px">
         ${mod.families.map(fam => `
-          <div style="border:1px solid #cbd5e1;background:#fff;border-radius:12px;padding:16px">
+          <div style="border:1px solid var(--wa-line-strong);background:var(--wa-card);border-radius:12px;padding:16px">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
               <div>
-                <span class="pill" style="background:#ecfdf5;color:#047857;font-weight:800;font-size:15px">${fam.vowel} 短母音家族</span>
-                <span style="font-size:13px;color:#64748b;margin-left:8px">常見字尾家族: <strong>${fam.pattern}</strong></span>
+                <span class="pill" style="background:var(--wa-paper);color:var(--wa-wakatake-7);font-weight:800;font-size:15px">${fam.vowel} 短母音家族</span>
+                <span style="font-size:13px;color:var(--wa-muted);margin-left:8px">常見字尾家族: <strong>${fam.pattern}</strong></span>
               </div>
               <button class="btn small quiet" data-phonics-speak="${esc(fam.sentence)}" style="font-size:12px">
                 🔊 朗讀押韻繞口令
@@ -907,10 +907,10 @@ function renderModuleSpecificContent(mod) {
             <!-- 單字拼讀方塊卡 (C-V-C 拆解點擊) -->
             <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(130px, 1fr));gap:10px;margin-bottom:12px">
               ${fam.words.map(w => `
-                <div style="border:1px solid #e2e8f0;border-radius:8px;padding:10px;text-align:center;background:#f8fafc">
-                  <div style="font-size:18px;font-weight:800;color:#0f172a">${w.w}</div>
-                  <div style="font-size:12px;color:#0284c7;font-weight:600">${w.chunk}</div>
-                  <div style="font-size:11px;color:#64748b">${w.ipa} · ${w.zh}</div>
+                <div style="border:1px solid var(--wa-line);border-radius:8px;padding:10px;text-align:center;background:var(--wa-paper)">
+                  <div style="font-size:18px;font-weight:800;color:var(--wa-ink)">${w.w}</div>
+                  <div style="font-size:12px;color:var(--wa-ai-5);font-weight:600">${w.chunk}</div>
+                  <div style="font-size:11px;color:var(--wa-muted)">${w.ipa} · ${w.zh}</div>
                   <button class="btn small" data-phonics-speak="${esc(w.w)}" style="margin-top:6px;width:100%;padding:3px;font-size:11px">
                     🔊 發音
                   </button>
@@ -918,7 +918,7 @@ function renderModuleSpecificContent(mod) {
               `).join('')}
             </div>
 
-            <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:8px 12px;font-size:13px;color:#92400e">
+            <div style="background:var(--wa-paper);border:1px solid var(--wa-yamabuki-2);border-radius:6px;padding:8px 12px;font-size:13px;color:var(--wa-akane-7)">
               <strong>🎵 經典情境韻文：</strong><em>"${fam.sentence}"</em>
             </div>
           </div>
@@ -929,38 +929,38 @@ function renderModuleSpecificContent(mod) {
 
   if (mod.id === 'magic_e') {
     return `
-      <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:14px;margin-bottom:16px;font-size:14px;color:#1e40af">
+      <div style="background:var(--wa-wash);border:1px solid var(--wa-ai-2);border-radius:10px;padding:14px;margin-bottom:16px;font-size:14px;color:var(--wa-ai-7)">
         🪄 <strong>魔法咒語：</strong>看到結尾帶 e 的單字，千萬別把 e 唸出來！請將手指指向中間的母音，直接大聲說出它的字母名！
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:14px">
         ${mod.pairs.map(p => `
-          <div style="border:1px solid #cbd5e1;background:#fff;border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:space-between">
+          <div style="border:1px solid var(--wa-line-strong);background:var(--wa-card);border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:space-between">
             <div>
-              <div class="pill" style="font-size:11px;background:#fef3c7;color:#92400e;margin-bottom:10px">${p.vowel}</div>
+              <div class="pill" style="font-size:11px;background:var(--wa-yamabuki-1);color:var(--wa-akane-7);margin-bottom:10px">${p.vowel}</div>
               <div style="display:flex;align-items:center;justify-content:space-around;margin-bottom:12px">
                 <!-- 短音 CVC -->
-                <div style="text-align:center;background:#f1f5f9;padding:10px 14px;border-radius:8px;border:1px solid #cbd5e1">
-                  <div style="font-size:13px;color:#64748b">CVC 短母音</div>
-                  <div style="font-size:22px;font-weight:800;color:#0f172a">${p.before.w}</div>
-                  <div style="font-size:11px;color:#0284c7">${p.before.ipa}</div>
-                  <div style="font-size:12px;color:#334155">${p.before.zh}</div>
+                <div style="text-align:center;background:var(--wa-wash);padding:10px 14px;border-radius:8px;border:1px solid var(--wa-line-strong)">
+                  <div style="font-size:13px;color:var(--wa-muted)">CVC 短母音</div>
+                  <div style="font-size:22px;font-weight:800;color:var(--wa-ink)">${p.before.w}</div>
+                  <div style="font-size:11px;color:var(--wa-ai-5)">${p.before.ipa}</div>
+                  <div style="font-size:12px;color:var(--wa-ink)">${p.before.zh}</div>
                   <button class="btn small" data-phonics-speak="${esc(p.before.w)}" style="margin-top:4px;font-size:11px;padding:2px 8px">🔊</button>
                 </div>
 
-                <div style="font-size:24px;color:#f59e0b;font-weight:800">➔</div>
+                <div style="font-size:24px;color:var(--wa-yamabuki-3);font-weight:800">➔</div>
 
                 <!-- 長音 CVCe -->
-                <div style="text-align:center;background:#ecfdf5;padding:10px 14px;border-radius:8px;border:2px solid #10b981">
-                  <div style="font-size:13px;color:#047857;font-weight:700">🪄 Magic E 長母音</div>
-                  <div style="font-size:22px;font-weight:800;color:#065f46">${p.after.w}</div>
-                  <div style="font-size:11px;color:#047857">${p.after.ipa}</div>
-                  <div style="font-size:12px;color:#065f46">${p.after.zh}</div>
+                <div style="text-align:center;background:var(--wa-paper);padding:10px 14px;border-radius:8px;border:2px solid var(--wa-wakatake-5)">
+                  <div style="font-size:13px;color:var(--wa-wakatake-7);font-weight:700">🪄 Magic E 長母音</div>
+                  <div style="font-size:22px;font-weight:800;color:var(--wa-wakatake-7)">${p.after.w}</div>
+                  <div style="font-size:11px;color:var(--wa-wakatake-7)">${p.after.ipa}</div>
+                  <div style="font-size:12px;color:var(--wa-wakatake-7)">${p.after.zh}</div>
                   <button class="btn small primary" data-phonics-speak="${esc(p.after.w)}" style="margin-top:4px;font-size:11px;padding:2px 8px">🔊</button>
                 </div>
               </div>
             </div>
-            <div style="font-size:12px;color:#475569;background:#f8fafc;padding:6px 10px;border-radius:6px">
+            <div style="font-size:12px;color:var(--wa-text);background:var(--wa-paper);padding:6px 10px;border-radius:6px">
               💡 ${p.tip}
             </div>
           </div>
@@ -973,18 +973,18 @@ function renderModuleSpecificContent(mod) {
     return `
       <div style="display:grid;gap:16px">
         ${mod.groups.map(grp => `
-          <div style="border:1px solid #cbd5e1;background:#fff;border-radius:12px;padding:16px">
+          <div style="border:1px solid var(--wa-line-strong);background:var(--wa-card);border-radius:12px;padding:16px">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
-              <strong style="font-size:16px;color:#0f172a">${grp.name}</strong>
-              <span style="font-size:12px;color:#64748b">${grp.rule}</span>
+              <strong style="font-size:16px;color:var(--wa-ink)">${grp.name}</strong>
+              <span style="font-size:12px;color:var(--wa-muted)">${grp.rule}</span>
             </div>
             <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(130px, 1fr));gap:8px">
               ${grp.words.map(w => `
-                <div style="border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;background:#f8fafc;display:flex;justify-content:space-between;align-items:center">
+                <div style="border:1px solid var(--wa-line);border-radius:8px;padding:8px 10px;background:var(--wa-paper);display:flex;justify-content:space-between;align-items:center">
                   <div>
-                    <strong style="color:#1e293b;font-size:15px">${w.w}</strong>
-                    <div style="font-size:11px;color:#0284c7">${w.ipa}</div>
-                    <div style="font-size:11px;color:#64748b">${w.zh}</div>
+                    <strong style="color:var(--wa-ink);font-size:15px">${w.w}</strong>
+                    <div style="font-size:11px;color:var(--wa-ai-5)">${w.ipa}</div>
+                    <div style="font-size:11px;color:var(--wa-muted)">${w.zh}</div>
                   </div>
                   <button class="btn small" data-phonics-speak="${esc(w.w)}" style="padding:4px 8px;font-size:11px">
                     🔊
@@ -1002,22 +1002,22 @@ function renderModuleSpecificContent(mod) {
     return `
       <div style="display:grid;gap:20px">
         ${mod.sections.map(sec => `
-          <div style="border:1px solid #cbd5e1;background:#fff;border-radius:12px;padding:16px">
-            <h3 style="margin:0 0 12px;font-size:16px;color:#0f172a">${sec.title}</h3>
+          <div style="border:1px solid var(--wa-line-strong);background:var(--wa-card);border-radius:12px;padding:16px">
+            <h3 style="margin:0 0 12px;font-size:16px;color:var(--wa-ink)">${sec.title}</h3>
             <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:12px">
               ${sec.items.map(it => `
-                <div style="border:1px solid #e2e8f0;background:#f8fafc;padding:12px;border-radius:8px">
+                <div style="border:1px solid var(--wa-line);background:var(--wa-paper);padding:12px;border-radius:8px">
                   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-                    <span style="font-size:20px;font-weight:800;color:#2563eb">${it.combo}</span>
-                    ${it.sound ? `<span class="pill" style="font-size:11px;background:#eff6ff;color:#1e40af">${it.sound}</span>` : ''}
+                    <span style="font-size:20px;font-weight:800;color:var(--wa-ai-7)">${it.combo}</span>
+                    ${it.sound ? `<span class="pill" style="font-size:11px;background:var(--wa-wash);color:var(--wa-ai-7)">${it.sound}</span>` : ''}
                   </div>
-                  <div style="font-size:12px;color:#475569;margin-bottom:8px">💡 ${it.tip}</div>
+                  <div style="font-size:12px;color:var(--wa-text);margin-bottom:8px">💡 ${it.tip}</div>
                   <div style="display:flex;flex-wrap:wrap;gap:6px">
                     ${it.words.map(w => {
                       const wordOnly = w.split(' ')[0];
                       return `
                         <button class="btn small quiet" data-phonics-speak="${esc(wordOnly)}"
-                          style="background:#fff;border:1px solid #cbd5e1;font-size:12px;padding:3px 8px">
+                          style="background:var(--wa-card);border:1px solid var(--wa-line-strong);font-size:12px;padding:3px 8px">
                           🔊 ${w}
                         </button>
                       `;
@@ -1036,27 +1036,27 @@ function renderModuleSpecificContent(mod) {
     return `
       <div style="display:grid;gap:16px">
         ${mod.groups.map(grp => `
-          <div style="border:1px solid #cbd5e1;background:#fff;border-radius:12px;padding:16px">
+          <div style="border:1px solid var(--wa-line-strong);background:var(--wa-card);border-radius:12px;padding:16px">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
-              <strong style="font-size:18px;color:#7c3aed">${grp.rSound}</strong>
+              <strong style="font-size:18px;color:var(--wa-fuji-7)">${grp.rSound}</strong>
               <button class="btn small quiet" data-phonics-speak="${esc(grp.sentence)}" style="font-size:12px">
                 🔊 聽情境例句
               </button>
             </div>
-            <p style="font-size:13px;color:#475569;margin-bottom:12px">${grp.tip}</p>
+            <p style="font-size:13px;color:var(--wa-text);margin-bottom:12px">${grp.tip}</p>
             <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(130px, 1fr));gap:8px;margin-bottom:10px">
               ${grp.words.map(w => `
-                <div style="border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;background:#f8fafc;text-align:center">
-                  <div style="font-size:16px;font-weight:700;color:#0f172a">${w.w}</div>
-                  <div style="font-size:11px;color:#0284c7">${w.ipa}</div>
-                  <div style="font-size:11px;color:#64748b">${w.zh}</div>
+                <div style="border:1px solid var(--wa-line);border-radius:8px;padding:8px 10px;background:var(--wa-paper);text-align:center">
+                  <div style="font-size:16px;font-weight:700;color:var(--wa-ink)">${w.w}</div>
+                  <div style="font-size:11px;color:var(--wa-ai-5)">${w.ipa}</div>
+                  <div style="font-size:11px;color:var(--wa-muted)">${w.zh}</div>
                   <button class="btn small" data-phonics-speak="${esc(w.w)}" style="margin-top:4px;font-size:11px;padding:2px 8px">
                     🔊
                   </button>
                 </div>
               `).join('')}
             </div>
-            <div style="background:#f5f3ff;border:1px solid #ddd6fe;border-radius:6px;padding:8px 12px;font-size:13px;color:#5b21b6">
+            <div style="background:var(--wa-wash);border:1px solid var(--wa-fuji-2);border-radius:6px;padding:8px 12px;font-size:13px;color:var(--wa-fuji-7)">
               💬 <em>"${grp.sentence}"</em>
             </div>
           </div>
@@ -1069,17 +1069,17 @@ function renderModuleSpecificContent(mod) {
     return `
       <div style="display:grid;gap:18px">
         ${mod.contrasts.map(c => `
-          <div style="border:1px solid #cbd5e1;background:#fff;border-radius:12px;padding:16px">
-            <h3 style="margin:0 0 12px;font-size:18px;color:#0f172a">${c.letter} 的雙面性格：軟音 vs. 硬音</h3>
+          <div style="border:1px solid var(--wa-line-strong);background:var(--wa-card);border-radius:12px;padding:16px">
+            <h3 style="margin:0 0 12px;font-size:18px;color:var(--wa-ink)">${c.letter} 的雙面性格：軟音 vs. 硬音</h3>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
               <!-- 軟音 -->
-              <div style="background:#f0fdf4;border:2px solid #86efac;border-radius:10px;padding:12px">
-                <div style="font-weight:800;color:#166534;font-size:16px;margin-bottom:4px">🍦 ${c.soft.sound}</div>
-                <div style="font-size:12px;color:#15803d;margin-bottom:10px">條件: <strong>${c.soft.rule}</strong></div>
+              <div style="background:var(--wa-paper);border:2px solid var(--wa-wakatake-2);border-radius:10px;padding:12px">
+                <div style="font-weight:800;color:var(--wa-wakatake-7);font-size:16px;margin-bottom:4px">🍦 ${c.soft.sound}</div>
+                <div style="font-size:12px;color:var(--wa-wakatake-7);margin-bottom:10px">條件: <strong>${c.soft.rule}</strong></div>
                 <div style="display:grid;gap:6px">
                   ${c.soft.examples.map(ex => `
-                    <div style="background:#fff;padding:6px 10px;border-radius:6px;border:1px solid #bbf7d0;display:flex;justify-content:space-between;align-items:center">
-                      <div><strong>${ex.w}</strong> <span style="font-size:11px;color:#64748b">(${ex.zh})</span></div>
+                    <div style="background:var(--wa-card);padding:6px 10px;border-radius:6px;border:1px solid var(--wa-wakatake-2);display:flex;justify-content:space-between;align-items:center">
+                      <div><strong>${ex.w}</strong> <span style="font-size:11px;color:var(--wa-muted)">(${ex.zh})</span></div>
                       <button class="btn small quiet" data-phonics-speak="${esc(ex.w)}" style="padding:2px 6px;font-size:11px">🔊</button>
                     </div>
                   `).join('')}
@@ -1087,13 +1087,13 @@ function renderModuleSpecificContent(mod) {
               </div>
 
               <!-- 硬音 -->
-              <div style="background:#fef2f2;border:2px solid #fca5a5;border-radius:10px;padding:12px">
-                <div style="font-weight:800;color:#991b1b;font-size:16px;margin-bottom:4px">🥊 ${c.hard.sound}</div>
-                <div style="font-size:12px;color:#b91c1c;margin-bottom:10px">條件: <strong>${c.hard.rule}</strong></div>
+              <div style="background:var(--wa-wash);border:2px solid var(--wa-akane-3);border-radius:10px;padding:12px">
+                <div style="font-weight:800;color:var(--wa-akane-7);font-size:16px;margin-bottom:4px">🥊 ${c.hard.sound}</div>
+                <div style="font-size:12px;color:var(--wa-akane-7);margin-bottom:10px">條件: <strong>${c.hard.rule}</strong></div>
                 <div style="display:grid;gap:6px">
                   ${c.hard.examples.map(ex => `
-                    <div style="background:#fff;padding:6px 10px;border-radius:6px;border:1px solid #fecaca;display:flex;justify-content:space-between;align-items:center">
-                      <div><strong>${ex.w}</strong> <span style="font-size:11px;color:#64748b">(${ex.zh})</span></div>
+                    <div style="background:var(--wa-card);padding:6px 10px;border-radius:6px;border:1px solid var(--wa-akane-2);display:flex;justify-content:space-between;align-items:center">
+                      <div><strong>${ex.w}</strong> <span style="font-size:11px;color:var(--wa-muted)">(${ex.zh})</span></div>
                       <button class="btn small quiet" data-phonics-speak="${esc(ex.w)}" style="padding:2px 6px;font-size:11px">🔊</button>
                     </div>
                   `).join('')}
@@ -1110,18 +1110,18 @@ function renderModuleSpecificContent(mod) {
     return `
       <div style="display:grid;gap:16px">
         ${mod.patterns.map(pat => `
-          <div style="border:1px solid #cbd5e1;background:#fff;border-radius:12px;padding:16px">
+          <div style="border:1px solid var(--wa-line-strong);background:var(--wa-card);border-radius:12px;padding:16px">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px">
-              <strong style="font-size:16px;color:#0f172a">${pat.pattern}</strong>
-              <span class="pill" style="background:#e0e7ff;color:#3730a3;font-size:11px">${pat.formula}</span>
+              <strong style="font-size:16px;color:var(--wa-ink)">${pat.pattern}</strong>
+              <span class="pill" style="background:var(--wa-line);color:var(--wa-ai-9);font-size:11px">${pat.formula}</span>
             </div>
-            <p style="font-size:13px;color:#475569;margin-bottom:12px">${pat.tip}</p>
+            <p style="font-size:13px;color:var(--wa-text);margin-bottom:12px">${pat.tip}</p>
             <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));gap:10px">
               ${pat.examples.map(ex => `
-                <div style="border:1px solid #e2e8f0;background:#f8fafc;padding:10px;border-radius:8px;text-align:center">
-                  <div style="font-size:17px;font-weight:800;color:#0f172a">${ex.w}</div>
-                  <div style="font-size:14px;font-weight:700;color:#2563eb;letter-spacing:1px;margin:2px 0">${ex.chunk}</div>
-                  <div style="font-size:11px;color:#64748b">${ex.ipa} · ${ex.zh}</div>
+                <div style="border:1px solid var(--wa-line);background:var(--wa-paper);padding:10px;border-radius:8px;text-align:center">
+                  <div style="font-size:17px;font-weight:800;color:var(--wa-ink)">${ex.w}</div>
+                  <div style="font-size:14px;font-weight:700;color:var(--wa-ai-7);letter-spacing:1px;margin:2px 0">${ex.chunk}</div>
+                  <div style="font-size:11px;color:var(--wa-muted)">${ex.ipa} · ${ex.zh}</div>
                   <button class="btn small" data-phonics-speak="${esc(ex.w)}" style="margin-top:6px;width:100%;font-size:11px;padding:3px">
                     🔊 聽音節拼讀
                   </button>
@@ -1141,11 +1141,11 @@ function renderPhonicsModuleQuiz(mod) {
   const items = PHONICS_MODULE_QUIZZES[mod.id] || [];
   if (!items.length) return '';
   return `
-    <section class="phonics-quiz-box" style="margin-top:22px;padding:18px;border-radius:14px;background:linear-gradient(180deg,#f0fdf4 0%,#ffffff 100%);border:2px solid #86efac">
+    <section class="phonics-quiz-box" style="margin-top:22px;padding:18px;border-radius:14px;background:linear-gradient(180deg,var(--wa-paper) 0%,var(--wa-card) 100%);border:2px solid var(--wa-wakatake-2)">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
         <div>
-          <span class="pill" style="background:#047857;color:#fff;font-weight:700;font-size:11px">⚡ 聽音辨字＆拼讀即測即診斷</span>
-          <h3 style="margin:4px 0 0;font-size:17px;color:#065f46">動手驗證「${esc(mod.title)}」拼讀規律（答錯附發音盲點解析）</h3>
+          <span class="pill" style="background:var(--wa-wakatake-solid);color:var(--wa-on-solid);font-weight:700;font-size:11px">⚡ 聽音辨字＆拼讀即測即診斷</span>
+          <h3 style="margin:4px 0 0;font-size:17px;color:var(--wa-wakatake-7)">動手驗證「${esc(mod.title)}」拼讀規律（答錯附發音盲點解析）</h3>
         </div>
       </div>
       <div style="display:grid;gap:14px">
@@ -1155,9 +1155,9 @@ function renderPhonicsModuleQuiz(mod) {
           const isOk = isAnswered && picked === item.answer;
           const wrongReason = (!isOk && isAnswered && item.wrong) ? item.wrong[picked] : '';
           return `
-            <article style="background:#fff;border:1px solid #bbf7d0;border-radius:12px;padding:14px">
+            <article style="background:var(--wa-card);border:1px solid var(--wa-wakatake-2);border-radius:12px;padding:14px">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-                <strong style="color:#0f172a;font-size:15px">Q${idx + 1}. ${esc(item.q)}</strong>
+                <strong style="color:var(--wa-ink);font-size:15px">Q${idx + 1}. ${esc(item.q)}</strong>
                 ${item.audioWord ? `<button type="button" class="btn small primary" data-phonics-speak="${esc(item.audioWord)}">🔊 聽示範字 (${esc(item.audioWord)})</button>` : ''}
               </div>
               <div style="display:grid;gap:8px">
@@ -1173,12 +1173,12 @@ function renderPhonicsModuleQuiz(mod) {
                 }).join('')}
               </div>
               ${isAnswered ? `
-                <div class="phonics-quiz-feedback ${isOk ? 'is-ok' : 'is-wrong'}" style="margin-top:10px;padding:12px 14px;border-radius:10px;border-left:4px solid ${isOk ? '#10b981' : '#ef4444'};background:${isOk ? '#ecfdf5' : '#fef2f2'};font-size:13.5px;line-height:1.6">
-                  <div style="font-weight:800;color:${isOk ? '#065f46' : '#991b1b'};margin-bottom:4px">
+                <div class="phonics-quiz-feedback ${isOk ? 'is-ok' : 'is-wrong'}" style="margin-top:10px;padding:12px 14px;border-radius:10px;border-left:4px solid ${isOk ? 'var(--wa-wakatake-5)' : 'var(--wa-akane-5)'};background:${isOk ? 'var(--wa-paper)' : 'var(--wa-wash)'};font-size:13.5px;line-height:1.6">
+                  <div style="font-weight:800;color:${isOk ? 'var(--wa-wakatake-7)' : 'var(--wa-akane-7)'};margin-bottom:4px">
                     ${isOk ? '✅ 答對了！發音與拼字規律完全掌握！' : `❌ 答錯了！正確答案是 (${String.fromCharCode(65 + item.answer)}) ${esc(item.options[item.answer])}`}
                   </div>
-                  ${!isOk && wrongReason ? `<div class="phonics-wrong-diagnosis" style="color:#991b1b;margin-bottom:6px"><strong>🔍 錯在哪裡：</strong>${esc(wrongReason)}</div>` : ''}
-                  <div style="color:#065f46"><strong>💡 自然拼讀規律：</strong>${esc(item.why)}</div>
+                  ${!isOk && wrongReason ? `<div class="phonics-wrong-diagnosis" style="color:var(--wa-akane-7);margin-bottom:6px"><strong>🔍 錯在哪裡：</strong>${esc(wrongReason)}</div>` : ''}
+                  <div style="color:var(--wa-wakatake-7)"><strong>💡 自然拼讀規律：</strong>${esc(item.why)}</div>
                 </div>
               ` : ''}
             </article>
@@ -1194,12 +1194,12 @@ function renderDecoderResultCard(item) {
   if (!item) return '';
 
   return `
-    <div style="background:#fff;border:1px solid #86efac;border-radius:10px;padding:16px;box-shadow:0 2px 6px rgba(0,0,0,0.04)">
+    <div style="background:var(--wa-card);border:1px solid var(--wa-wakatake-2);border-radius:10px;padding:16px;box-shadow:0 2px 6px rgba(0,0,0,0.04)">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
         <div>
-          <span style="font-size:26px;font-weight:800;color:#0f172a;letter-spacing:0.5px">${item.word}</span>
-          <span style="font-size:15px;color:#0284c7;font-weight:600;margin-left:8px">${item.ipa}</span>
-          <span style="font-size:14px;color:#64748b;margin-left:8px">${item.zh || ''}</span>
+          <span style="font-size:26px;font-weight:800;color:var(--wa-ink);letter-spacing:0.5px">${item.word}</span>
+          <span style="font-size:15px;color:var(--wa-ai-5);font-weight:600;margin-left:8px">${item.ipa}</span>
+          <span style="font-size:14px;color:var(--wa-muted);margin-left:8px">${item.zh || ''}</span>
         </div>
         <div style="display:flex;gap:8px">
           <button class="btn primary" data-phonics-speak="${esc(item.word)}" style="font-size:13px;padding:6px 14px">
@@ -1213,23 +1213,23 @@ function renderDecoderResultCard(item) {
 
       <!-- 音節切塊視覺展示 -->
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">
-        <span style="font-size:13px;color:#475569;font-weight:600">自然拼讀切塊 (Chunking)：</span>
+        <span style="font-size:13px;color:var(--wa-text);font-weight:600">自然拼讀切塊 (Chunking)：</span>
         <div style="display:flex;gap:6px;align-items:center">
           ${item.chunks.map((ch, ci) => `
-            <span style="background:#eff6ff;border:2px solid #3b82f6;color:#1e40af;font-size:18px;font-weight:800;padding:6px 14px;border-radius:8px;box-shadow:0 2px 4px rgba(59,130,246,0.15)">
+            <span style="background:var(--wa-wash);border:2px solid var(--wa-ai-5);color:var(--wa-ai-7);font-size:18px;font-weight:800;padding:6px 14px;border-radius:8px;box-shadow:0 2px 4px rgba(59,130,246,0.15)">
               ${ch}
             </span>
-            ${ci < item.chunks.length - 1 ? '<span style="font-size:16px;color:#94a3b8;font-weight:bold">•</span>' : ''}
+            ${ci < item.chunks.length - 1 ? '<span style="font-size:16px;color:var(--wa-faint);font-weight:bold">•</span>' : ''}
           `).join('')}
         </div>
       </div>
 
       <!-- 套用的拼讀規則清單 -->
-      <div style="background:#f8fafc;border-radius:8px;padding:12px 14px;border:1px solid #e2e8f0">
-        <strong style="color:#0f172a;font-size:13px;display:block;margin-bottom:6px">📐 本字套用之自然拼讀與音韻規則：</strong>
+      <div style="background:var(--wa-paper);border-radius:8px;padding:12px 14px;border:1px solid var(--wa-line)">
+        <strong style="color:var(--wa-ink);font-size:13px;display:block;margin-bottom:6px">📐 本字套用之自然拼讀與音韻規則：</strong>
         <div style="display:flex;flex-wrap:wrap;gap:8px">
           ${item.rules.map(r => `
-            <span style="background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:4px 10px;border-radius:6px;font-size:12px">
+            <span style="background:var(--wa-paper);border:1px solid var(--wa-wakatake-2);color:var(--wa-wakatake-7);padding:4px 10px;border-radius:6px;font-size:12px">
               ✔ ${r}
             </span>
           `).join('')}

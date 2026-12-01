@@ -189,8 +189,8 @@ export function renderAffixMatrixTable() {
   return `
     <div class="lesson-table card" tabindex="0" role="region" aria-label="大考高頻核心字首字尾構詞黃金矩陣表" style="margin:20px 0;padding:16px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
-        <strong style="color:#0f172a;font-size:15px">📊 大考高頻核心字首字尾構詞黃金矩陣表</strong>
-        <span class="pill" style="font-size:11px;background:#ecfdf5;color:#047857">單字倍增利器</span>
+        <strong style="color:var(--wa-ink);font-size:15px">📊 大考高頻核心字首字尾構詞黃金矩陣表</strong>
+        <span class="pill" style="font-size:11px;background:var(--wa-paper);color:var(--wa-wakatake-7)">單字倍增利器</span>
       </div>
       <table>
         <caption>英語構詞核心前綴後綴分類、詞性轉換與高頻詞族速查</caption>
@@ -264,7 +264,7 @@ export function renderAffixGuide(){
  return `<article class="lesson-page affix-guide"><header class="affix-hero"><p class="pill">WORD BUILDING · 構詞學習</p><h1>拆開理解，串起一整組單字</h1><p>從常見字首、字尾的代表意思開始，用 ${AFFIX_LESSONS.length} 組規則、${count} 個範例練習推測詞義，再回到句子確認。</p><div class="lesson-links"><a class="btn primary" href="#affix-prefixes">先學字首 ↓</a><a class="btn" href="#affix-suffixes">再學字尾 ↓</a><a class="btn quiet" href="#wordpractice">回字卡練習 →</a></div></header>
  <section class="card"><h2>先分清楚：位置、意思與詞性</h2><div class="affix-basics"><div><h3>字首 Prefix</h3><p>加在基底前面，常調整意思。</p><strong>un + happy → unhappy</strong><p>不 + 快樂 → 不快樂的</p></div><div><h3>基底詞與字根</h3><p>基底是加字首或字尾的起點。字根承載核心意思，有時不能單獨使用，例如 spect（看）。</p><strong>inspect → 檢查</strong></div><div><h3>字尾 Suffix</h3><p>接在後面，常提示詞性，也可能標示文法變化。</p><strong>teach + er → teacher</strong><p>教導 + 做事的人 → 教師</p></div></div><p class="structure-note">「+」表示構詞關係；「→」表示詞形轉換，可能需要刪字、改字或雙寫。構詞不是發音音節切分。</p></section>
  ${renderWordFormationMorphologyDiagram()}${renderAffixMatrixTable()}<section class="card"><h2>一個詞族，分四步記</h2><ol><li><strong>讀基底：</strong>care 關心／小心。</li><li><strong>加字尾：</strong>careful 小心的；careless 粗心的。</li><li><strong>換詞性：</strong>carefully 小心地；carelessness 粗心（名詞）。</li><li><strong>放進句子：</strong><span lang="en">Please read the instructions carefully.</span> 請仔細閱讀說明。</li></ol><p>每天選 3 組，先遮住中文猜意思，再說一個自己的句子；隔天從英文回想一次。</p></section>
- ${['字首','字尾'].map((type,i)=>`<section id="affix-${i?'suffixes':'prefixes'}" class="affix-section"><h2>${i?'02 字尾：看詞性與狀態':'01 字首：看方向與意思'}</h2><p>${i?'先學名詞、形容詞、副詞與動詞字尾，再比較文法結尾。':'把否定、時間、程度、位置與數量連成有意義的家族。'}</p><div class="affix-grid">${AFFIX_LESSONS.filter(l=>l.type===type).map(l=>`<section class="card affix-card"><p class="pill">${e(l.type)}</p><h3 lang="en">${e(l.affix)}</h3><p class="affix-meaning">${e(l.meaning)}</p><p>${e(l.memory)}</p><ul class="affix-examples">${l.examples.map(x=>`<li><span class="affix-formula" lang="en">${e(x.split)}</span><div><strong lang="en">${e(x.word)}</strong><span>${e(x.zh)}</span><button class="btn quiet small" data-speak-word="${e(x.word)}" aria-label="朗讀 ${e(x.word)}">聽發音</button></div></li>`).join('')}</ul>${l.contextSentence?`<div class="affix-context-box" style="margin-top:10px;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:13px"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><strong style="color:#047857">📖 真實語境應用句</strong><button class="btn quiet small" data-speak-sentence="${e(l.contextSentence)}">🔊 聽例句</button></div><p lang="en" style="margin:4px 0 2px;font-weight:600;color:#0f172a">${e(l.contextSentence)}</p><p style="margin:0;color:#64748b">${e(l.contextZh)}</p></div>`:''}<details><summary>易混淆提醒</summary><p>${e(l.trap)}</p></details></section>`).join('')}</div></section>`).join('')}
+ ${['字首','字尾'].map((type,i)=>`<section id="affix-${i?'suffixes':'prefixes'}" class="affix-section"><h2>${i?'02 字尾：看詞性與狀態':'01 字首：看方向與意思'}</h2><p>${i?'先學名詞、形容詞、副詞與動詞字尾，再比較文法結尾。':'把否定、時間、程度、位置與數量連成有意義的家族。'}</p><div class="affix-grid">${AFFIX_LESSONS.filter(l=>l.type===type).map(l=>`<section class="card affix-card"><p class="pill">${e(l.type)}</p><h3 lang="en">${e(l.affix)}</h3><p class="affix-meaning">${e(l.meaning)}</p><p>${e(l.memory)}</p><ul class="affix-examples">${l.examples.map(x=>`<li><span class="affix-formula" lang="en">${e(x.split)}</span><div><strong lang="en">${e(x.word)}</strong><span>${e(x.zh)}</span><button class="btn quiet small" data-speak-word="${e(x.word)}" aria-label="朗讀 ${e(x.word)}">聽發音</button></div></li>`).join('')}</ul>${l.contextSentence?`<div class="affix-context-box" style="margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--wa-paper);border:1px solid var(--wa-line);font-size:13px"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><strong style="color:var(--wa-wakatake-7)">📖 真實語境應用句</strong><button class="btn quiet small" data-speak-sentence="${e(l.contextSentence)}">🔊 聽例句</button></div><p lang="en" style="margin:4px 0 2px;font-weight:600;color:var(--wa-ink)">${e(l.contextSentence)}</p><p style="margin:0;color:var(--wa-muted)">${e(l.contextZh)}</p></div>`:''}<details><summary>易混淆提醒</summary><p>${e(l.trap)}</p></details></section>`).join('')}</div></section>`).join('')}
  <section class="card affix-quiz-section" id="affix-diagnostic-quiz">
    <p class="pill">🧩 構詞拆解與詞性轉換即測即診斷</p>
    <h2>動手檢測：字首方向、字尾詞性與「假字根」避雷（答錯附解說）</h2>
@@ -275,8 +275,8 @@ export function renderAffixGuide(){
        const isOk = isAnswered && picked === item.answer;
        const wrongReason = (!isOk && isAnswered && item.wrong) ? item.wrong[picked] : '';
        return `
-         <article style="border:1px solid #cbd5e1;border-radius:12px;padding:14px;background:#fff">
-           <strong style="display:block;margin-bottom:10px;color:#0f172a">Q${idx + 1}. ${e(item.q)}</strong>
+         <article style="border:1px solid var(--wa-line-strong);border-radius:12px;padding:14px;background:var(--wa-card)">
+           <strong style="display:block;margin-bottom:10px;color:var(--wa-ink)">Q${idx + 1}. ${e(item.q)}</strong>
            <div style="display:grid;gap:8px">
              ${item.options.map((opt, oIdx) => {
                const isThisPicked = picked === oIdx;
@@ -288,10 +288,10 @@ export function renderAffixGuide(){
              }).join('')}
            </div>
            ${isAnswered ? `
-             <div class="affix-quiz-feedback ${isOk ? 'is-ok' : 'is-wrong'}" style="margin-top:10px;padding:12px 14px;border-radius:10px;border-left:4px solid ${isOk ? '#10b981' : '#ef4444'};background:${isOk ? '#ecfdf5' : '#fef2f2'}">
-               <p style="margin:0 0 6px;font-weight:800;color:${isOk ? '#065f46' : '#991b1b'}">${isOk ? '✅ 構詞判斷完全正確！' : `❌ 答錯了！正確答案是 (${String.fromCharCode(65 + item.answer)}) ${e(item.options[item.answer])}`}</p>
-               ${!isOk && wrongReason ? `<p class="affix-wrong-diagnosis" style="margin:0 0 6px;color:#991b1b"><strong>🔍 錯在哪裡：</strong>${e(wrongReason)}</p>` : ''}
-               <p style="margin:0;color:#065f46"><strong>💡 科學構詞解析：</strong>${e(item.why)}</p>
+             <div class="affix-quiz-feedback ${isOk ? 'is-ok' : 'is-wrong'}" style="margin-top:10px;padding:12px 14px;border-radius:10px;border-left:4px solid ${isOk ? 'var(--wa-wakatake-5)' : 'var(--wa-akane-5)'};background:${isOk ? 'var(--wa-paper)' : 'var(--wa-wash)'}">
+               <p style="margin:0 0 6px;font-weight:800;color:${isOk ? 'var(--wa-wakatake-7)' : 'var(--wa-akane-7)'}">${isOk ? '✅ 構詞判斷完全正確！' : `❌ 答錯了！正確答案是 (${String.fromCharCode(65 + item.answer)}) ${e(item.options[item.answer])}`}</p>
+               ${!isOk && wrongReason ? `<p class="affix-wrong-diagnosis" style="margin:0 0 6px;color:var(--wa-akane-7)"><strong>🔍 錯在哪裡：</strong>${e(wrongReason)}</p>` : ''}
+               <p style="margin:0;color:var(--wa-wakatake-7)"><strong>💡 科學構詞解析：</strong>${e(item.why)}</p>
              </div>
            ` : ''}
          </article>

@@ -1,0 +1,147 @@
+/* English Quest — 清新日系「和紙白 / 墨黑」語意色票。
+   scripts/apply_wa_theme.mjs maps every hard-coded colour in the site to these tokens,
+   so switching html[data-theme] restyles every page. Loaded last on every page. */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700&display=swap');
+
+:root, :root[data-theme="light"], :root[data-theme="warm"], :root[data-theme="sage"] {
+  color-scheme: light;
+  /* 中性：白磁・和紙・墨 */
+  --wa-card:#ffffff; --wa-paper:#fbfaf7; --wa-wash:#f4f2ed; --wa-line:#e8e5de; --wa-line-strong:#d5d1c8;
+  --wa-faint:#a29d94; --wa-muted:#6d6962; --wa-text:#3a3935; --wa-ink:#23221f;
+  /* 若竹 */ --wa-wakatake-1:#eef5f0; --wa-wakatake-2:#d4e7db; --wa-wakatake-3:#9dc9b0; --wa-wakatake-5:#387f63; --wa-wakatake-7:#2a6550; --wa-wakatake-9:#1b4536;
+  /* 浅葱 */ --wa-asagi-1:#ecf5f7; --wa-asagi-2:#d0e6eb; --wa-asagi-3:#94c6d1; --wa-asagi-5:#2c7d90; --wa-asagi-7:#216272; --wa-asagi-9:#16434e;
+  /* 藍   */ --wa-ai-1:#eef2f8; --wa-ai-2:#d6e0ed; --wa-ai-3:#a3b7d3; --wa-ai-5:#4a6a9a; --wa-ai-7:#34507a; --wa-ai-9:#223654;
+  /* 山吹 */ --wa-yamabuki-1:#fbf5e5; --wa-yamabuki-2:#f2e2b8; --wa-yamabuki-3:#e2c37f; --wa-yamabuki-5:#b47d1d; --wa-yamabuki-7:#83580f; --wa-yamabuki-9:#5a3d0b;
+  /* 茜   */ --wa-akane-1:#fbefed; --wa-akane-2:#f2d5d0; --wa-akane-3:#e1a59c; --wa-akane-5:#bb5145; --wa-akane-7:#923b32; --wa-akane-9:#632722;
+  /* 桜   */ --wa-sakura-1:#fcf1f4; --wa-sakura-2:#f5d9e1; --wa-sakura-3:#e8abbb; --wa-sakura-5:#bf5878; --wa-sakura-7:#92405b; --wa-sakura-9:#63293c;
+  /* 藤   */ --wa-fuji-1:#f4f1f9; --wa-fuji-2:#e1daef; --wa-fuji-3:#c0b2dc; --wa-fuji-5:#7865ad; --wa-fuji-7:#5c4b88; --wa-fuji-9:#3d315c;
+
+
+  /* 實色區塊（白字底）、按鈕立體陰影、白字 */
+  --wa-on-solid:#ffffff; --wa-on-accent:#ffffff; --wa-solid-ink:#34332f; --wa-shade-ink:#1f1e1c;
+  --wa-wakatake-solid:#3f8468; --wa-asagi-solid:#2f7f92; --wa-ai-solid:#4d6c9b; --wa-yamabuki-solid:#a8741a; --wa-akane-solid:#b8564a; --wa-sakura-solid:#b65a77; --wa-fuji-solid:#7766aa;
+  --wa-wakatake-shade:#2c6550; --wa-asagi-shade:#216272; --wa-ai-shade:#34507a; --wa-yamabuki-shade:#7d560f; --wa-akane-shade:#8a3a31; --wa-sakura-shade:#8a3d57; --wa-fuji-shade:#584883;
+  --wa-accent: var(--wa-wakatake-5);
+  --wa-accent-ink: #ffffff;
+  --wa-focus: #c98a2c;
+  --wa-shadow: 0 1px 2px rgb(35 34 31 / .04), 0 4px 14px rgb(35 34 31 / .05);
+  --wa-shadow-lift: 0 2px 4px rgb(35 34 31 / .05), 0 10px 28px rgb(35 34 31 / .08);
+  --wa-radius: 14px;
+  --wa-serif: 'Noto Serif TC', 'Noto Serif JP', 'Songti TC', serif;
+  --wa-sans: 'Plus Jakarta Sans', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+}
+
+/* 生成り：暖白變體 */
+:root[data-theme="warm"] { --wa-paper:#f9f5ec; --wa-wash:#f1ebdf; --wa-card:#fffdf8; --wa-line:#e7dfd0; --wa-line-strong:#d6cbb8; }
+/* 若竹：淡綠變體 */
+:root[data-theme="sage"] { --wa-paper:#f3f6f2; --wa-wash:#e9efe8; --wa-line:#dbe4da; --wa-line-strong:#c4d1c3; }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  /* 墨・炭・灰 */
+  --wa-card:#1b1c1e; --wa-paper:#121314; --wa-wash:#222326; --wa-line:#2d2f32; --wa-line-strong:#3d4044;
+  --wa-faint:#73767b; --wa-muted:#a4a6aa; --wa-text:#d9d7d2; --wa-ink:#efede8;
+  --wa-wakatake-1:#17231e; --wa-wakatake-2:#22372e; --wa-wakatake-3:#355749; --wa-wakatake-5:#479176; --wa-wakatake-7:#a9d8c2; --wa-wakatake-9:#ddf0e6;
+  --wa-asagi-1:#152329; --wa-asagi-2:#203940; --wa-asagi-3:#335f6a; --wa-asagi-5:#408e9f; --wa-asagi-7:#a7d8e3; --wa-asagi-9:#dcf0f4;
+  --wa-ai-1:#171c26; --wa-ai-2:#252f44; --wa-ai-3:#3b4c6c; --wa-ai-5:#7690c4; --wa-ai-7:#b9cbe8; --wa-ai-9:#e1e8f5;
+  --wa-yamabuki-1:#272216; --wa-yamabuki-2:#413720; --wa-yamabuki-3:#6a5a30; --wa-yamabuki-5:#c2953a; --wa-yamabuki-7:#eed39b; --wa-yamabuki-9:#f8ecd1;
+  --wa-akane-1:#281a18; --wa-akane-2:#432925; --wa-akane-3:#6c413a; --wa-akane-5:#d0756a; --wa-akane-7:#f0b9b0; --wa-akane-9:#f9e2de;
+  --wa-sakura-1:#281a1f; --wa-sakura-2:#432a33; --wa-sakura-3:#6c4252; --wa-sakura-5:#cc7a95; --wa-sakura-7:#f2c3d1; --wa-sakura-9:#fae4eb;
+  --wa-fuji-1:#1f1c29; --wa-fuji-2:#332e45; --wa-fuji-3:#4f476e; --wa-fuji-5:#9787c9; --wa-fuji-7:#cfc4ec; --wa-fuji-9:#ece7f8;
+
+  --wa-on-solid:#f6f4ef; --wa-on-accent:#121314; --wa-solid-ink:#3a3c40; --wa-shade-ink:#08090a;
+  --wa-wakatake-solid:#2f6b55; --wa-asagi-solid:#28667a; --wa-ai-solid:#3e5785; --wa-yamabuki-solid:#85611c; --wa-akane-solid:#8e4038; --wa-sakura-solid:#8a4560; --wa-fuji-solid:#5e4f8c;
+  --wa-wakatake-shade:#0d1d16; --wa-asagi-shade:#0c1b20; --wa-ai-shade:#0e1320; --wa-yamabuki-shade:#1d1709; --wa-akane-shade:#1f0f0d; --wa-sakura-shade:#1f0e14; --wa-fuji-shade:#15111f;
+  --wa-accent-ink: #ffffff;
+  --wa-focus: #e3b765;
+  --wa-shadow: 0 1px 2px rgb(0 0 0 / .35), 0 4px 14px rgb(0 0 0 / .25);
+  --wa-shadow-lift: 0 2px 6px rgb(0 0 0 / .4), 0 12px 30px rgb(0 0 0 / .35);
+}
+
+/* ---------- 全站基礎：留白、細線、柔和 ---------- */
+html { background: var(--wa-paper); }
+body { background: var(--wa-paper); color: var(--wa-text); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; transition: background-color .25s ease, color .25s ease; }
+::selection { background: var(--wa-wakatake-2); color: var(--wa-ink); }
+:focus-visible { outline: 2px solid var(--wa-focus) !important; outline-offset: 3px; }
+* { scrollbar-color: var(--wa-line-strong) transparent; }
+:is(input, select, textarea) { accent-color: var(--wa-accent); }
+:is(input, textarea, select):not([type=checkbox]):not([type=radio]):not([type=range]) { background-color: var(--wa-card); color: var(--wa-ink); border-color: var(--wa-line-strong); }
+::placeholder { color: var(--wa-faint); }
+hr { border-color: var(--wa-line); }
+
+/* 大標題：明朝體的端正與呼吸感 */
+:is(.home-experience, .learning-hub, .masterclass) h1,
+.home-section-heading h2 { font-family: var(--wa-serif); font-weight: 600; letter-spacing: .01em; }
+.home-serif { font-family: var(--wa-serif) !important; color: var(--wa-wakatake-5) !important; }
+
+/* ---------- 左側欄：和紙＋細線（取代深綠色塊） ---------- */
+body:has(#app) .shell > .side { background: var(--wa-card) !important; border-right: 1px solid var(--wa-line); box-shadow: none !important; }
+body:has(#app) .shell .side .brand, body:has(#app) .shell .side .brand[style] { color: var(--wa-ink) !important; font-family: var(--wa-serif); letter-spacing: .01em; }
+body:has(#app) .shell .side .brand span { color: var(--wa-wakatake-5) !important; }
+body:has(#app) .shell .side .nav a { color: var(--wa-text) !important; border-radius: 10px; transition: background-color .15s ease, color .15s ease; }
+body:has(#app) .shell .side .nav a:hover { background: var(--wa-wash) !important; color: var(--wa-ink) !important; }
+body:has(#app) .shell .side .nav a[aria-current], body:has(#app) .shell .side .nav a.active { background: var(--wa-wakatake-1) !important; color: var(--wa-wakatake-7) !important; box-shadow: inset 3px 0 0 var(--wa-wakatake-5); }
+body:has(#app) .shell .side :is(summary, .edition, details) { color: var(--wa-muted) !important; }
+body:has(#app) .shell .site-menu > summary { color: var(--wa-ink) !important; }
+@media (max-width:768px) {
+  body:has(#app) .shell > .side { border-right: 0; border-bottom: 1px solid var(--wa-line); }
+  body:has(#app) .shell .site-menu[open] > .nav { background: var(--wa-card) !important; border: 1px solid var(--wa-line); box-shadow: var(--wa-shadow-lift) !important; }
+}
+
+/* 頂部「檢測程度」：從深綠橫條改為淡雅提示列 */
+.level-top-entry { background: var(--wa-wakatake-1) !important; color: var(--wa-wakatake-7) !important; border-bottom: 1px solid var(--wa-wakatake-2) !important; font-weight: 600 !important; letter-spacing: .04em; }
+.level-top-entry:hover { background: var(--wa-wakatake-2) !important; }
+
+/* 底部導覽 */
+.platform-nav { background: color-mix(in srgb, var(--wa-card) 88%, transparent) !important; backdrop-filter: saturate(1.2) blur(12px); -webkit-backdrop-filter: saturate(1.2) blur(12px); border-top: 1px solid var(--wa-line) !important; box-shadow: none !important; }
+.platform-nav a { color: var(--wa-muted) !important; }
+.platform-nav a[aria-current] { background: var(--wa-wakatake-1) !important; color: var(--wa-wakatake-7) !important; }
+
+/* ---------- 首頁 ---------- */
+.home-experience { --home-paper: var(--wa-paper); --home-card: var(--wa-card); --home-ink: var(--wa-ink); --home-muted: var(--wa-muted); --home-green: var(--wa-wakatake-5); --home-line: var(--wa-line); --home-sage: var(--wa-wakatake-1); --home-gold: var(--wa-yamabuki-3); }
+:root[data-theme] .home-experience { --home-paper: var(--wa-paper) !important; --home-card: var(--wa-card) !important; --home-ink: var(--wa-ink) !important; --home-muted: var(--wa-muted) !important; --home-green: var(--wa-wakatake-5) !important; --home-line: var(--wa-line) !important; --home-sage: var(--wa-wakatake-1) !important; }
+:root[data-theme] body:has(.home-experience) { background: var(--wa-paper) !important; }
+.home-btn { border-radius: 999px !important; letter-spacing: .03em; transition: background-color .15s ease, transform .15s ease, box-shadow .15s ease; }
+:root[data-theme] .home-experience .home-btn.primary { background: var(--wa-accent); color: var(--wa-accent-ink); border-color: var(--wa-accent); box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--wa-accent) 55%, transparent); }
+:root[data-theme] .home-experience .home-btn.primary:hover { background: var(--wa-wakatake-7); border-color: var(--wa-wakatake-7); }
+:root[data-theme] .home-experience .home-btn.secondary { background: transparent; color: var(--wa-wakatake-7); border-color: var(--wa-line-strong); }
+:root[data-theme] .home-experience .home-btn.secondary:hover { background: var(--wa-wakatake-1); }
+:root[data-theme] .home-experience .home-warmup { background: var(--wa-card); border-color: var(--wa-line); box-shadow: var(--wa-shadow); }
+:root[data-theme] .home-experience .home-route { background: var(--wa-card); border-color: var(--wa-line); box-shadow: none; }
+:root[data-theme] .home-experience .route-1 { background: linear-gradient(180deg, var(--wa-asagi-1), var(--wa-card) 70%); }
+:root[data-theme] .home-experience .route-2 { background: linear-gradient(180deg, var(--wa-yamabuki-1), var(--wa-card) 70%); }
+:root[data-theme] .home-experience .route-3 { background: linear-gradient(180deg, var(--wa-fuji-1), var(--wa-card) 70%); }
+:root[data-theme] .home-experience .home-route:not(.route-1):not(.route-2):not(.route-3) { background: linear-gradient(180deg, var(--wa-wakatake-1), var(--wa-card) 70%); }
+:root[data-theme] .home-experience .home-route:hover { box-shadow: var(--wa-shadow-lift); border-color: var(--wa-wakatake-3); }
+:root[data-theme] .home-experience :is(.home-loop, .concept-figure, .home-resume) { background: var(--wa-wash); border-color: var(--wa-line); }
+:root[data-theme] .home-experience :is(.warmup-bands button, .warmup-options button) { background: var(--wa-card); border-color: var(--wa-line-strong); color: var(--wa-ink); box-shadow: none; }
+:root[data-theme] .home-experience .warmup-bands [aria-pressed=true] { background: var(--wa-accent); border-color: var(--wa-accent); color: var(--wa-accent-ink); }
+:root[data-theme] .home-experience .warmup-emblem { background: var(--wa-wakatake-1); color: var(--wa-wakatake-5); }
+
+/* ---------- 共用元件 ---------- */
+:is(.card, .hub-picker, .hub-band-panel, .hub-passport, .home-tool, .concept-layout) { box-shadow: var(--wa-shadow); }
+.hub-next-banner { background: linear-gradient(135deg, var(--wa-wakatake-1), var(--wa-card)) !important; }
+table { border-color: var(--wa-line); }
+
+/* ---------- 白／黑切換鈕 ---------- */
+.wa-theme-toggle { position: fixed; z-index: 120; top: 10px; right: 12px; display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px 0 11px; border-radius: 999px; border: 1px solid var(--wa-line); background: color-mix(in srgb, var(--wa-card) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--wa-ink); font: 600 12px/1 var(--wa-sans); letter-spacing: .06em; cursor: pointer; box-shadow: var(--wa-shadow); transition: background-color .2s ease, border-color .2s ease, transform .15s ease; }
+.wa-theme-toggle:hover { border-color: var(--wa-line-strong); transform: translateY(-1px); }
+.wa-theme-toggle svg { width: 17px; height: 17px; flex: none; }
+.wa-theme-toggle .wa-sun { color: var(--wa-yamabuki-5); }
+.wa-theme-toggle .wa-moon { color: var(--wa-ai-5); }
+:root[data-theme="dark"] .wa-theme-toggle .wa-sun, :root:not([data-theme="dark"]) .wa-theme-toggle .wa-moon { display: none; }
+@media (max-width:768px) { .wa-theme-toggle { top: auto; bottom: calc(var(--platform-bottom, 0px) + env(safe-area-inset-bottom) + 14px); right: 12px; height: 42px; padding: 0 12px; } .wa-theme-toggle span { display: none; } }
+@media print { .wa-theme-toggle { display: none; } }
+@media (prefers-reduced-motion: reduce) { body, .wa-theme-toggle { transition: none; } }
+
+/* 子站頂部連結列：為右上角切換鈕留位置 */
+@media (min-width:769px) {
+  body > header:first-of-type, .top { padding-right: 132px !important; }
+}
+body > header:first-of-type { border-bottom: 1px solid var(--wa-line); }
+body > header:first-of-type a, .top a { text-underline-offset: 4px; }
+
+/* 原深色側欄內的淺色字：改用一般層級色 */
+body:has(#app) .shell .side :is(button, small, p, .edition, .side-foot) { color: var(--wa-muted) !important; }
+body:has(#app) .shell .side button { background: transparent !important; border-color: var(--wa-line) !important; }
+body:has(#app) .shell .side button:hover { color: var(--wa-ink) !important; background: var(--wa-wash) !important; }

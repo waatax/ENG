@@ -75,8 +75,8 @@ export function renderCoreCompetenciesTable() {
   return `
     <div class="lesson-table card" tabindex="0" role="region" aria-label="教育部 108 課綱三面九項素養與 CEFR 評量階梯總體對照表" style="margin-bottom:24px;padding:16px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
-        <strong style="color:#0f172a;font-size:15px">🏛️ 教育部 108 課綱英語文三面九項核心素養與 CEFR 評量階梯總體對照表</strong>
-        <span class="pill" style="font-size:11px;background:#e0e7ff;color:#3730a3">課綱指標全貫通</span>
+        <strong style="color:var(--wa-ink);font-size:15px">🏛️ 教育部 108 課綱英語文三面九項核心素養與 CEFR 評量階梯總體對照表</strong>
+        <span class="pill" style="font-size:11px;background:var(--wa-line);color:var(--wa-ai-9)">課綱指標全貫通</span>
       </div>
       <table>
         <caption>三面九項核心素養構面、英語文學習表現指標與 CEFR 階梯對標</caption>
@@ -186,28 +186,28 @@ export function renderCurriculumMatrixView() {
 
       <!-- 四項指標覆蓋率統計卡片 -->
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:14px;margin-bottom:24px">
-        <div class="card" style="padding:16px;border-left:4px solid #10b981;background:#ffffff">
-          <div style="font-size:12px;color:#64748b;font-weight:600">108 課綱指標覆蓋率</div>
-          <div style="font-size:22px;font-weight:800;color:#059669;margin:4px 0">${getAllCurriculumMaterials().length} 門</div>
-          <div style="font-size:12px;color:#94a3b8">教材模組皆標示官方條文代碼（對應由本站編排）</div>
+        <div class="card" style="padding:16px;border-left:4px solid var(--wa-wakatake-5);background:var(--wa-card)">
+          <div style="font-size:12px;color:var(--wa-muted);font-weight:600">108 課綱指標覆蓋率</div>
+          <div style="font-size:22px;font-weight:800;color:var(--wa-wakatake-5);margin:4px 0">${getAllCurriculumMaterials().length} 門</div>
+          <div style="font-size:12px;color:var(--wa-faint)">教材模組皆標示官方條文代碼（對應由本站編排）</div>
         </div>
 
-        <div class="card" style="padding:16px;border-left:4px solid #2563eb;background:#ffffff">
-          <div style="font-size:12px;color:#64748b;font-weight:600">CEFR 歐洲語言能力階梯</div>
-          <div style="font-size:22px;font-weight:800;color:#2563eb;margin:4px 0">A1 至 C2 全覆蓋</div>
-          <div style="font-size:12px;color:#94a3b8">從小學 Pre-A1 奠基至 GRE/GMAT C2 巔峰</div>
+        <div class="card" style="padding:16px;border-left:4px solid var(--wa-ai-7);background:var(--wa-card)">
+          <div style="font-size:12px;color:var(--wa-muted);font-weight:600">CEFR 歐洲語言能力階梯</div>
+          <div style="font-size:22px;font-weight:800;color:var(--wa-ai-7);margin:4px 0">A1 至 C2 全覆蓋</div>
+          <div style="font-size:12px;color:var(--wa-faint)">從小學 Pre-A1 奠基至 GRE/GMAT C2 巔峰</div>
         </div>
 
-        <div class="card" style="padding:16px;border-left:4px solid #f59e0b;background:#ffffff">
-          <div style="font-size:12px;color:#64748b;font-weight:600">三面九項核心素養對標</div>
-          <div style="font-size:22px;font-weight:800;color:#d97706;margin:4px 0">A / B / C 全覆蓋</div>
-          <div style="font-size:12px;color:#94a3b8">自主行動、符號溝通、社會參與全面貫徹</div>
+        <div class="card" style="padding:16px;border-left:4px solid var(--wa-yamabuki-3);background:var(--wa-card)">
+          <div style="font-size:12px;color:var(--wa-muted);font-weight:600">三面九項核心素養對標</div>
+          <div style="font-size:22px;font-weight:800;color:var(--wa-yamabuki-5);margin:4px 0">A / B / C 全覆蓋</div>
+          <div style="font-size:12px;color:var(--wa-faint)">自主行動、符號溝通、社會參與全面貫徹</div>
         </div>
 
-        <div class="card" style="padding:16px;border-left:4px solid #8b5cf6;background:#ffffff">
-          <div style="font-size:12px;color:#64748b;font-weight:600">官方評量與雙向細目</div>
-          <div style="font-size:22px;font-weight:800;color:#7c3aed;margin:4px 0">4 大命題體系</div>
-          <div style="font-size:12px;color:#94a3b8">心測會考 · 大考學測 · 技專統測 · 國際認證</div>
+        <div class="card" style="padding:16px;border-left:4px solid var(--wa-fuji-5);background:var(--wa-card)">
+          <div style="font-size:12px;color:var(--wa-muted);font-weight:600">官方評量與雙向細目</div>
+          <div style="font-size:22px;font-weight:800;color:var(--wa-fuji-7);margin:4px 0">4 大命題體系</div>
+          <div style="font-size:12px;color:var(--wa-faint)">心測會考 · 大考學測 · 技專統測 · 國際認證</div>
         </div>
       </div>
 
@@ -243,15 +243,15 @@ export function renderCurriculumMatrixView() {
 
       <!-- 檢核矩陣清單表格 -->
       <div class="card" style="padding:0;overflow:hidden">
-        <div style="padding:14px 20px;background:#f8fafc;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center">
-          <strong style="color:#0f172a;font-size:15px">📋 教材課綱與指引細目表 (共符合 ${filtered.length} 項教材模組)</strong>
-          <span style="font-size:12px;color:#64748b">點擊操作欄可直接跳轉至該教材學習</span>
+        <div style="padding:14px 20px;background:var(--wa-paper);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center">
+          <strong style="color:var(--wa-ink);font-size:15px">📋 教材課綱與指引細目表 (共符合 ${filtered.length} 項教材模組)</strong>
+          <span style="font-size:12px;color:var(--wa-muted)">點擊操作欄可直接跳轉至該教材學習</span>
         </div>
 
         <div style="overflow-x:auto">
           <table class="matrix-table" style="width:100%;border-collapse:collapse;font-size:13px;text-align:left">
             <thead>
-              <tr style="background:#f1f5f9;color:#334155;border-bottom:1px solid #cbd5e1">
+              <tr style="background:var(--wa-wash);color:var(--wa-ink);border-bottom:1px solid var(--wa-line-strong)">
                 <th style="padding:12px 14px;white-space:nowrap">教材編號 / 類型</th>
                 <th style="padding:12px 14px;min-width:180px">教材主題與學期範疇</th>
                 <th style="padding:12px 14px;white-space:nowrap">108 課綱指標</th>
@@ -263,31 +263,31 @@ export function renderCurriculumMatrixView() {
             </thead>
             <tbody>
               ${filtered.map((item, idx) => `
-                <tr style="border-bottom:1px solid #e2e8f0;background:${idx % 2 === 0 ? '#ffffff' : '#f8fafc'}">
+                <tr style="border-bottom:1px solid var(--wa-line);background:${idx % 2 === 0 ? 'var(--wa-card)' : 'var(--wa-paper)'}">
                   <td style="padding:12px 14px;vertical-align:top">
-                    <span class="chip" style="font-weight:700;background:#e0e7ff;color:#3730a3">${item.unitNo}</span>
-                    <div style="font-size:11px;color:#64748b;margin-top:4px">${item.type === 'academic_unit' ? '全學年單元' : '大考核心章節'}</div>
+                    <span class="chip" style="font-weight:700;background:var(--wa-line);color:var(--wa-ai-9)">${item.unitNo}</span>
+                    <div style="font-size:11px;color:var(--wa-muted);margin-top:4px">${item.type === 'academic_unit' ? '全學年單元' : '大考核心章節'}</div>
                   </td>
                   <td style="padding:12px 14px;vertical-align:top">
-                    <strong style="color:#0f172a;font-size:14px">${item.title}</strong>
-                    <div style="font-size:12px;color:#64748b;margin-top:2px">${item.gradeTitle} · ${item.semTitle}</div>
-                    <div style="font-size:11px;color:#047857;margin-top:2px">🎯 ${item.examFocus || ''}</div>
+                    <strong style="color:var(--wa-ink);font-size:14px">${item.title}</strong>
+                    <div style="font-size:12px;color:var(--wa-muted);margin-top:2px">${item.gradeTitle} · ${item.semTitle}</div>
+                    <div style="font-size:11px;color:var(--wa-wakatake-7);margin-top:2px">🎯 ${item.examFocus || ''}</div>
                   </td>
                   <td style="padding:12px 14px;vertical-align:top">
-                    <span class="chip" style="background:#f1f5f9;color:#0f172a;font-family:monospace;font-weight:700;font-size:11px">
+                    <span class="chip" style="background:var(--wa-wash);color:var(--wa-ink);font-family:monospace;font-weight:700;font-size:11px">
                       ${item.indicator}
                     </span>
-                    <div style="font-size:11px;color:#64748b;margin-top:4px">${item.stage}</div>
+                    <div style="font-size:11px;color:var(--wa-muted);margin-top:4px">${item.stage}</div>
                   </td>
                   <td style="padding:12px 14px;vertical-align:top">
-                    <span class="chip" style="background:#eff6ff;color:#1e40af;font-weight:700;font-size:11px">
+                    <span class="chip" style="background:var(--wa-wash);color:var(--wa-ai-7);font-weight:700;font-size:11px">
                       ${item.cefr}
                     </span>
                   </td>
-                  <td style="padding:12px 14px;vertical-align:top;font-size:12px;color:#334155">
+                  <td style="padding:12px 14px;vertical-align:top;font-size:12px;color:var(--wa-ink)">
                     ${item.competency}
                   </td>
-                  <td style="padding:12px 14px;vertical-align:top;font-size:12px;color:#475569;line-height:1.5">
+                  <td style="padding:12px 14px;vertical-align:top;font-size:12px;color:var(--wa-text);line-height:1.5">
                     ${item.guideline}
                   </td>
                   <td style="padding:12px 14px;vertical-align:top;text-align:center">

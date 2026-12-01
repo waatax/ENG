@@ -1,21 +1,21 @@
 /* 考試對標羅盤 — light / warm / dark 三主題，手機優先 */
 .bench {
-  --bn-surface: #f3f7f5;
-  --bn-card: #ffffff;
-  --bn-ink: #142b26;
-  --bn-muted: #4b625c;
-  --bn-line: #cddcd5;
-  --bn-accent: #146149;
-  --bn-on-accent: #ffffff;
-  --bn-soft: #e7f2ec;
-  --bn-good-bg: #e9f8ef;
-  --bn-good-line: #8fd3ad;
-  --bn-good-ink: #135c35;
-  --bn-bad-bg: #fff1ee;
-  --bn-bad-line: #f1b3a5;
-  --bn-bad-ink: #8c2a17;
-  --bn-warn-bg: #fff7e0;
-  --bn-warn-ink: #6b4a05;
+  --bn-surface: var(--wa-wash);
+  --bn-card: var(--wa-card);
+  --bn-ink: var(--wa-ink);
+  --bn-muted: var(--wa-text);
+  --bn-line: var(--wa-line-strong);
+  --bn-accent: var(--wa-wakatake-7);
+  --bn-on-accent: var(--wa-card);
+  --bn-soft: var(--wa-wash);
+  --bn-good-bg: var(--wa-wash);
+  --bn-good-line: var(--wa-wakatake-3);
+  --bn-good-ink: var(--wa-wakatake-7);
+  --bn-bad-bg: var(--wa-wash);
+  --bn-bad-line: var(--wa-akane-3);
+  --bn-bad-ink: var(--wa-akane-7);
+  --bn-warn-bg: var(--wa-paper);
+  --bn-warn-ink: var(--wa-yamabuki-7);
   --bn-shadow: 0 10px 28px rgba(20, 43, 38, .07);
   display: grid;
   gap: 1rem;
@@ -24,53 +24,53 @@
   max-width: 1120px;
 }
 :root[data-theme="warm"] .bench, :root[data-theme="sepia"] .bench {
-  --bn-surface: #f6eedf;
-  --bn-card: #fffaf0;
-  --bn-ink: #3b2f21;
-  --bn-muted: #645440;
-  --bn-line: #dccbb0;
-  --bn-accent: #6f4c1f;
-  --bn-on-accent: #fffaf1;
-  --bn-soft: #f1e5d0;
+  --bn-surface: var(--wa-wash);
+  --bn-card: var(--wa-paper);
+  --bn-ink: var(--wa-ink);
+  --bn-muted: var(--wa-text);
+  --bn-line: var(--wa-line-strong);
+  --bn-accent: var(--wa-yamabuki-7);
+  --bn-on-accent: var(--wa-paper);
+  --bn-soft: var(--wa-line);
   --bn-shadow: 0 10px 28px rgba(59, 47, 33, .08);
 }
 :root[data-theme="dark"] .bench {
-  --bn-surface: #15211f;
-  --bn-card: #1b2a27;
-  --bn-ink: #ecf6f2;
-  --bn-muted: #b3c8c1;
-  --bn-line: #3c544e;
-  --bn-accent: #8fdcc0;
-  --bn-on-accent: #10261f;
-  --bn-soft: #22362f;
-  --bn-good-bg: #173527;
-  --bn-good-line: #3f8a62;
-  --bn-good-ink: #b6efcf;
-  --bn-bad-bg: #3a201b;
-  --bn-bad-line: #9a5546;
-  --bn-bad-ink: #ffc9bc;
-  --bn-warn-bg: #3a3017;
-  --bn-warn-ink: #f6dd9b;
+  --bn-surface: var(--wa-card);
+  --bn-card: var(--wa-wash);
+  --bn-ink: var(--wa-ink);
+  --bn-muted: var(--wa-text);
+  --bn-line: var(--wa-line-strong);
+  --bn-accent: var(--wa-wakatake-7);
+  --bn-on-accent: var(--wa-card);
+  --bn-soft: var(--wa-wash);
+  --bn-good-bg: var(--wa-wash);
+  --bn-good-line: var(--wa-wakatake-5);
+  --bn-good-ink: var(--wa-wakatake-9);
+  --bn-bad-bg: var(--wa-wash);
+  --bn-bad-line: var(--wa-akane-3);
+  --bn-bad-ink: var(--wa-akane-7);
+  --bn-warn-bg: var(--wa-wash);
+  --bn-warn-ink: var(--wa-yamabuki-9);
   --bn-shadow: none;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not([data-theme="warm"]):not([data-theme="sepia"]) .bench {
-    --bn-surface: #15211f;
-    --bn-card: #1b2a27;
-    --bn-ink: #ecf6f2;
-    --bn-muted: #b3c8c1;
-    --bn-line: #3c544e;
-    --bn-accent: #8fdcc0;
-    --bn-on-accent: #10261f;
-    --bn-soft: #22362f;
-    --bn-good-bg: #173527;
-    --bn-good-line: #3f8a62;
-    --bn-good-ink: #b6efcf;
-    --bn-bad-bg: #3a201b;
-    --bn-bad-line: #9a5546;
-    --bn-bad-ink: #ffc9bc;
-    --bn-warn-bg: #3a3017;
-    --bn-warn-ink: #f6dd9b;
+    --bn-surface: var(--wa-card);
+    --bn-card: var(--wa-wash);
+    --bn-ink: var(--wa-ink);
+    --bn-muted: var(--wa-text);
+    --bn-line: var(--wa-line-strong);
+    --bn-accent: var(--wa-wakatake-7);
+    --bn-on-accent: var(--wa-card);
+    --bn-soft: var(--wa-wash);
+    --bn-good-bg: var(--wa-wash);
+    --bn-good-line: var(--wa-wakatake-5);
+    --bn-good-ink: var(--wa-wakatake-9);
+    --bn-bad-bg: var(--wa-wash);
+    --bn-bad-line: var(--wa-akane-3);
+    --bn-bad-ink: var(--wa-akane-7);
+    --bn-warn-bg: var(--wa-wash);
+    --bn-warn-ink: var(--wa-yamabuki-9);
     --bn-shadow: none;
   }
 }

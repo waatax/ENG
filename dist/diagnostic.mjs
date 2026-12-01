@@ -177,7 +177,7 @@ function renderIntroView() {
 
   return `
     <div class="header-block">
-      <div class="pill" style="background:#e0e7ff;color:#3730a3;font-weight:700">🎯 分層英語練習 · 作答後逐題回顧</div>
+      <div class="pill" style="background:var(--wa-line);color:var(--wa-ai-9);font-weight:700">🎯 分層英語練習 · 作答後逐題回顧</div>
       <h1 style="margin:8px 0;font-size:28px">🎯 英語練習檢核</h1>
       <p style="color:var(--text-muted);margin:0;font-size:15px;line-height:1.6">
         可選 10、20、30 或 40 題。完成後檢查答案與解析，依答錯題目選擇複習單元。
@@ -198,7 +198,7 @@ function renderIntroView() {
             支援 10 題極速、20 題快速、30 題標準與 40 題深度精準檢定，自由切換滿足不同衝刺與診斷需求：
           </div>
         </div>
-        <div class="pill" style="background:#4338ca;color:#fff;font-weight:700">目前選擇：${diagQuestionCount} 題 (${durationMin} 分鐘)</div>
+        <div class="pill" style="background:var(--wa-ai-solid);color:var(--wa-on-solid);font-weight:700">目前選擇：${diagQuestionCount} 題 (${durationMin} 分鐘)</div>
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:14px">
@@ -207,7 +207,7 @@ function renderIntroView() {
           style="text-align:left;padding:16px 18px;border-radius:12px;border:${diagQuestionCount === 10 ? '2px solid var(--green-core)' : '1px solid var(--line)'};background:${diagQuestionCount === 10 ? 'var(--mint-light)' : 'var(--card-bg)'};box-shadow:${diagQuestionCount === 10 ? '0 4px 12px rgba(4,120,87,0.15)' : 'none'}">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
             <strong style="font-size:16px;color:var(--text-primary)">⚡ 10 題 · 極速快測</strong>
-            <span class="pill" style="font-size:11px;background:#fef3c7;color:#92400e;font-weight:700">新登場 · 約 8 分鐘</span>
+            <span class="pill" style="font-size:11px;background:var(--wa-yamabuki-1);color:var(--wa-akane-7);font-weight:700">新登場 · 約 8 分鐘</span>
           </div>
           <div style="font-size:12px;color:var(--text-muted);line-height:1.5">
             零碎時間首選！每階 1~2 題迅速摸底，超高效率掃描個人實力分布。
@@ -219,7 +219,7 @@ function renderIntroView() {
           style="text-align:left;padding:16px 18px;border-radius:12px;border:${diagQuestionCount === 20 ? '2px solid var(--green-core)' : '1px solid var(--line)'};background:${diagQuestionCount === 20 ? 'var(--mint-light)' : 'var(--card-bg)'};box-shadow:${diagQuestionCount === 20 ? '0 4px 12px rgba(4,120,87,0.15)' : 'none'}">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
             <strong style="font-size:16px;color:var(--text-primary)">⚡ 20 題 · 快速檢定</strong>
-            <span class="pill" style="font-size:11px;background:#e0e7ff;color:#3730a3">約 15 分鐘</span>
+            <span class="pill" style="font-size:11px;background:var(--wa-line);color:var(--wa-ai-9)">約 15 分鐘</span>
           </div>
           <div style="font-size:12px;color:var(--text-muted);line-height:1.5">
             適合通勤、課間或考前快速自測，快速掌握全階能力輪廓與當前落點區間。
@@ -231,7 +231,7 @@ function renderIntroView() {
           style="text-align:left;padding:16px 18px;border-radius:12px;border:${diagQuestionCount === 30 ? '2px solid var(--green-core)' : '1px solid var(--line)'};background:${diagQuestionCount === 30 ? 'var(--mint-light)' : 'var(--card-bg)'};box-shadow:${diagQuestionCount === 30 ? '0 4px 12px rgba(4,120,87,0.15)' : 'none'}">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
             <strong style="font-size:16px;color:var(--text-primary)">🎯 30 題 · 標準檢定</strong>
-            <span class="pill" style="font-size:11px;background:#10b981;color:#fff;font-weight:700">推薦 · 約 25 分鐘</span>
+            <span class="pill" style="font-size:11px;background:var(--wa-wakatake-5);color:var(--wa-on-solid);font-weight:700">推薦 · 約 25 分鐘</span>
           </div>
           <div style="font-size:12px;color:var(--text-muted);line-height:1.5">
             從八個站內題庫層級抽題，作答後查看各主題表現與錯題。
@@ -243,7 +243,7 @@ function renderIntroView() {
           style="text-align:left;padding:16px 18px;border-radius:12px;border:${diagQuestionCount === 40 ? '2px solid var(--green-core)' : '1px solid var(--line)'};background:${diagQuestionCount === 40 ? 'var(--mint-light)' : 'var(--card-bg)'};box-shadow:${diagQuestionCount === 40 ? '0 4px 12px rgba(4,120,87,0.15)' : 'none'}">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
             <strong style="font-size:16px;color:var(--text-primary)">🔬 40 題 · 深度精準檢定</strong>
-            <span class="pill" style="font-size:11px;background:#fae8ff;color:#86198f">約 35 分鐘</span>
+            <span class="pill" style="font-size:11px;background:var(--wa-fuji-1);color:var(--wa-fuji-7)">約 35 分鐘</span>
           </div>
           <div style="font-size:12px;color:var(--text-muted);line-height:1.5">
             全維度最大樣本抽樣，深入探查 GRE 邏輯語意、GMAT 批判推理與學術篇章精細盲點。
@@ -254,14 +254,14 @@ function renderIntroView() {
 
     <!-- 上次作答快速回顧 (若有) -->
     ${latestHistory ? `
-      <div class="card" style="border:2px solid #a7f3d0;background:#f0fdf4;margin-bottom:24px">
+      <div class="card" style="border:2px solid var(--wa-wakatake-2);background:var(--wa-paper);margin-bottom:24px">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
           <div>
-            <span class="pill" style="background:#10b981;color:#fff;font-size:12px">📋 最近一次測驗紀錄</span>
-            <div style="font-size:16px;font-weight:700;color:#065f46;margin-top:6px">
+            <span class="pill" style="background:var(--wa-wakatake-5);color:var(--wa-on-solid);font-size:12px">📋 最近一次測驗紀錄</span>
+            <div style="font-size:16px;font-weight:700;color:var(--wa-wakatake-7);margin-top:6px">
               上次作答紀錄
             </div>
-            <div style="font-size:13px;color:#047857;margin-top:2px">
+            <div style="font-size:13px;color:var(--wa-wakatake-7);margin-top:2px">
               本站加權練習分數：<strong>${latestHistory.scaledScore} / 100 分</strong> (答對 ${latestHistory.rawCorrect} 題) · 測驗時間：${latestHistory.date} · 建議回顧：${esc(latestHistory.stallTier)}
             </div>
           </div>
@@ -283,58 +283,58 @@ function renderIntroView() {
         <span>🪜 ${diagQuestionCount} 題全階難度天梯與題數配比 (8-Tier Ladder Architecture)</span>
       </h3>
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:12px">
-        <div style="border:1px solid var(--line);border-left:4px solid #10b981;padding:12px 14px;border-radius:8px;background:var(--paper)">
+        <div style="border:1px solid var(--line);border-left:4px solid var(--wa-wakatake-5);padding:12px 14px;border-radius:8px;background:var(--paper)">
           <div style="display:flex;justify-content:space-between;align-items:center">
-            <strong style="color:#047857">Tier 1: 國小基礎生活英語</strong>
+            <strong style="color:var(--wa-wakatake-7)">Tier 1: 國小基礎生活英語</strong>
             <span class="pill" style="font-size:11px">${tierQuotasDisplay[1]} 題</span>
           </div>
           <div style="font-size:12px;color:var(--text-muted);margin-top:4px">be動詞、名詞單複數、自然發音、日常時間與生活對話</div>
         </div>
-        <div style="border:1px solid var(--line);border-left:4px solid #059669;padding:12px 14px;border-radius:8px;background:var(--paper)">
+        <div style="border:1px solid var(--line);border-left:4px solid var(--wa-wakatake-5);padding:12px 14px;border-radius:8px;background:var(--paper)">
           <div style="display:flex;justify-content:space-between;align-items:center">
-            <strong style="color:#059669">Tier 2: 國中會考基礎實踐</strong>
+            <strong style="color:var(--wa-wakatake-5)">Tier 2: 國中會考基礎實踐</strong>
             <span class="pill" style="font-size:11px">${tierQuotasDisplay[2]} 題</span>
           </div>
           <div style="font-size:12px;color:var(--text-muted);margin-top:4px">過去簡單式、未來式、頻率副詞、比較級、情境會話</div>
         </div>
-        <div style="border:1px solid var(--line);border-left:4px solid #0284c7;padding:12px 14px;border-radius:8px;background:var(--paper)">
+        <div style="border:1px solid var(--line);border-left:4px solid var(--wa-ai-5);padding:12px 14px;border-radius:8px;background:var(--paper)">
           <div style="display:flex;justify-content:space-between;align-items:center">
-            <strong style="color:#0284c7">Tier 3: 國中會考精熟躍升</strong>
+            <strong style="color:var(--wa-ai-5)">Tier 3: 國中會考精熟躍升</strong>
             <span class="pill" style="font-size:11px">${tierQuotasDisplay[3]} 題</span>
           </div>
           <div style="font-size:12px;color:var(--text-muted);margin-top:4px">現在完成式、被動語態、感官使役動詞、關係代名詞</div>
         </div>
-        <div style="border:1px solid var(--line);border-left:4px solid #6366f1;padding:12px 14px;border-radius:8px;background:var(--paper)">
+        <div style="border:1px solid var(--line);border-left:4px solid var(--wa-ai-5);padding:12px 14px;border-radius:8px;background:var(--paper)">
           <div style="display:flex;justify-content:space-between;align-items:center">
-            <strong style="color:#4f46e5">Tier 4: 高中學測核心素養</strong>
+            <strong style="color:var(--wa-ai-7)">Tier 4: 高中學測核心素養</strong>
             <span class="pill" style="font-size:11px">${tierQuotasDisplay[4]} 題</span>
           </div>
           <div style="font-size:12px;color:var(--text-muted);margin-top:4px">分詞構句、倒裝句、複合關係代名詞、篇章結構與高級詞彙</div>
         </div>
-        <div style="border:1px solid var(--line);border-left:4px solid #d97706;padding:12px 14px;border-radius:8px;background:var(--paper)">
+        <div style="border:1px solid var(--line);border-left:4px solid var(--wa-yamabuki-5);padding:12px 14px;border-radius:8px;background:var(--paper)">
           <div style="display:flex;justify-content:space-between;align-items:center">
-            <strong style="color:#d97706">Tier 5: TOEIC 國際商務實戰</strong>
+            <strong style="color:var(--wa-yamabuki-5)">Tier 5: TOEIC 國際商務實戰</strong>
             <span class="pill" style="font-size:11px">${tierQuotasDisplay[5]} 題</span>
           </div>
           <div style="font-size:12px;color:var(--text-muted);margin-top:4px">Part 5 詞性辨析、商務書信、行程合約、職場語法一致性</div>
         </div>
-        <div style="border:1px solid var(--line);border-left:4px solid #8b5cf6;padding:12px 14px;border-radius:8px;background:var(--paper)">
+        <div style="border:1px solid var(--line);border-left:4px solid var(--wa-fuji-5);padding:12px 14px;border-radius:8px;background:var(--paper)">
           <div style="display:flex;justify-content:space-between;align-items:center">
-            <strong style="color:#7c3aed">Tier 6: Digital SAT 學術思維</strong>
+            <strong style="color:var(--wa-fuji-7)">Tier 6: Digital SAT 學術思維</strong>
             <span class="pill" style="font-size:11px">${tierQuotasDisplay[6]} 題</span>
           </div>
           <div style="font-size:12px;color:var(--text-muted);margin-top:4px">Words in Context 語境詞義、學術長難句、論點支撐與修辭</div>
         </div>
-        <div style="border:1px solid var(--line);border-left:4px solid #e11d48;padding:12px 14px;border-radius:8px;background:var(--paper)">
+        <div style="border:1px solid var(--line);border-left:4px solid var(--wa-akane-5);padding:12px 14px;border-radius:8px;background:var(--paper)">
           <div style="display:flex;justify-content:space-between;align-items:center">
-            <strong style="color:#e11d48">Tier 7: GRE Verbal 語意邏輯</strong>
+            <strong style="color:var(--wa-akane-5)">Tier 7: GRE Verbal 語意邏輯</strong>
             <span class="pill" style="font-size:11px">${tierQuotasDisplay[7]} 題</span>
           </div>
           <div style="font-size:12px;color:var(--text-muted);margin-top:4px">語意極性、反向對稱、雙重填空、哲學社科精微論述</div>
         </div>
-        <div style="border:1px solid var(--line);border-left:4px solid #0891b2;padding:12px 14px;border-radius:8px;background:var(--paper)">
+        <div style="border:1px solid var(--line);border-left:4px solid var(--wa-asagi-5);padding:12px 14px;border-radius:8px;background:var(--paper)">
           <div style="display:flex;justify-content:space-between;align-items:center">
-            <strong style="color:#0891b2">Tier 8: GMAT Focus 批判推理</strong>
+            <strong style="color:var(--wa-asagi-5)">Tier 8: GMAT Focus 批判推理</strong>
             <span class="pill" style="font-size:11px">${tierQuotasDisplay[8]} 題</span>
           </div>
           <div style="font-size:12px;color:var(--text-muted);margin-top:4px">Assumption 否定測試法、Weaken/Strengthen 商業決策論證</div>
@@ -370,7 +370,7 @@ function renderIntroView() {
     </div>
 
     <!-- 開始測驗按鈕 -->
-    <div class="card" style="text-align:center;padding:36px 20px;background:linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%);border:2px dashed #94a3b8">
+    <div class="card" style="text-align:center;padding:36px 20px;background:linear-gradient(135deg, var(--wa-paper) 0%, var(--wa-wash) 100%);border:2px dashed var(--wa-faint)">
       <h2 style="margin:0 0 10px;font-size:22px">準備開始這次檢定了嗎？</h2>
       <p style="color:var(--text-muted);max-width:540px;margin:0 auto 20px;font-size:14px">
         點擊下方按鈕將從 本站練習題庫隨機抽取 ${diagQuestionCount} 道題目，計時 ${durationMin} 分鐘。答題過程可隨時跳題、修改選擇。
@@ -379,7 +379,7 @@ function renderIntroView() {
         🚀 立即開始 ${diagQuestionCount} 題分層檢定
       </button>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px">
-        <span style="font-size:13px;color:#64748b;align-self:center">或直接選擇題數開始：</span>
+        <span style="font-size:13px;color:var(--wa-muted);align-self:center">或直接選擇題數開始：</span>
         <button class="btn ${diagQuestionCount === 10 ? 'secondary' : 'quiet'}" data-start-diag="10" style="font-size:13px;padding:6px 14px">⚡ 10 題極速 (8分)</button>
         <button class="btn ${diagQuestionCount === 20 ? 'secondary' : 'quiet'}" data-start-diag="20" style="font-size:13px;padding:6px 14px">⚡ 20 題快速 (15分)</button>
         <button class="btn ${diagQuestionCount === 30 ? 'secondary' : 'quiet'}" data-start-diag="30" style="font-size:13px;padding:6px 14px">🎯 30 題標準 (25分)</button>
@@ -411,8 +411,8 @@ function renderTestingView() {
     <div class="header-block" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
       <div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px">
-          <span class="pill" style="font-weight:700;background:#091e32;color:#34d399">🎯 ${levelName(diagSessionTier)} · ${totalQ} 題</span>
-          <span class="pill" style="background:#e0e7ff;color:#3730a3;font-size:12px">${esc(q.tierLabel)}</span>
+          <span class="pill" style="font-weight:700;background:var(--wa-solid-ink);color:var(--wa-wakatake-3)">🎯 ${levelName(diagSessionTier)} · ${totalQ} 題</span>
+          <span class="pill" style="background:var(--wa-line);color:var(--wa-ai-9);font-size:12px">${esc(q.tierLabel)}</span>
           <span style="font-size:12px;color:var(--text-muted);background:var(--paper);padding:3px 8px;border-radius:6px;border:1px solid var(--line)">
             維度：${esc(q.dimension)}
           </span>
@@ -421,9 +421,9 @@ function renderTestingView() {
       </div>
 
       <div style="display:flex;gap:12px;align-items:center">
-        <div style="background:#fef3c7;border:1px solid #fde68a;padding:6px 14px;border-radius:8px;display:flex;align-items:center;gap:6px">
+        <div style="background:var(--wa-yamabuki-1);border:1px solid var(--wa-yamabuki-2);padding:6px 14px;border-radius:8px;display:flex;align-items:center;gap:6px">
           <span>⏱️</span>
-          <strong id="diag-timer-display" style="font-size:16px;color:#92400e;font-family:monospace">${timeStr}</strong>
+          <strong id="diag-timer-display" style="font-size:16px;color:var(--wa-akane-7);font-family:monospace">${timeStr}</strong>
           <button class="btn secondary" data-toggle-diag-timer="true" style="padding:2px 6px;font-size:11px;margin-left:4px">
             ${diagTimerPaused ? '▶ 繼續' : '⏸ 暫停'}
           </button>
@@ -436,27 +436,27 @@ function renderTestingView() {
 
     <!-- 進度條 -->
     <div style="width:100%;height:8px;background:var(--line);border-radius:4px;margin:14px 0;overflow:hidden">
-      <div style="width:${((diagCurrentIdx + 1) / totalQ) * 100}%;height:100%;background:linear-gradient(90deg, #10b981 0%, #34d399 100%);transition:width 0.3s ease"></div>
+      <div style="width:${((diagCurrentIdx + 1) / totalQ) * 100}%;height:100%;background:linear-gradient(90deg, var(--wa-wakatake-5) 0%, var(--wa-wakatake-3) 100%);transition:width 0.3s ease"></div>
     </div>
 
     <!-- 題目主卡片 -->
-    <div class="card" style="margin-top:16px;border-top:4px solid #10b981">
+    <div class="card" style="margin-top:16px;border-top:4px solid var(--wa-wakatake-5)">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
         <span style="font-size:13px;color:var(--text-muted)">
           題庫考科方向：<strong>${esc(q.targetExam)}</strong> · 題庫標示難度：⭐ ${q.difficulty}/5
         </span>
-        <span style="font-size:13px;color:${isAnswered ? '#059669' : '#d97706'}">
+        <span style="font-size:13px;color:${isAnswered ? 'var(--wa-wakatake-5)' : 'var(--wa-yamabuki-5)'}">
           ${isAnswered ? '● 本題已選擇' : '○ 尚未作答'}
         </span>
       </div>
 
       ${q.passage ? `
-        <div style="background:#f8fafc;border-left:5px solid #3b82f6;padding:18px 22px;border-radius:0 10px 10px 0;margin-bottom:20px;font-size:15px;line-height:1.8;white-space:pre-line;color:#1e293b">
+        <div style="background:var(--wa-paper);border-left:5px solid var(--wa-ai-5);padding:18px 22px;border-radius:0 10px 10px 0;margin-bottom:20px;font-size:15px;line-height:1.8;white-space:pre-line;color:var(--wa-ink)">
           ${esc(q.passage)}
         </div>
       ` : ''}
 
-      <div style="font-size:21px;font-weight:700;line-height:1.6;margin-bottom:26px;color:#0f172a;letter-spacing:-0.2px">
+      <div style="font-size:21px;font-weight:700;line-height:1.6;margin-bottom:26px;color:var(--wa-ink);letter-spacing:-0.2px">
         ${esc(q.prompt)}
       </div>
 
@@ -473,10 +473,10 @@ function renderTestingView() {
             <button class="btn diag-option-btn" data-diag-choice="${oIdx}"
               style="text-align:left;padding:16px 22px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;font-size:16px;line-height:1.5;transition:all 0.18s ease;${optStyle}">
               <div>
-                <strong style="margin-right:14px;display:inline-block;width:24px;font-size:17px;color:${isSelected ? '#047857' : '#64748b'}">${optLetter}.</strong>
+                <strong style="margin-right:14px;display:inline-block;width:24px;font-size:17px;color:${isSelected ? 'var(--wa-wakatake-7)' : 'var(--wa-muted)'}">${optLetter}.</strong>
                 <span>${esc(opt)}</span>
               </div>
-              <span style="font-weight:700;color:#047857">${isSelected ? '✔ 已選擇' : ''}</span>
+              <span style="font-weight:700;color:var(--wa-wakatake-7)">${isSelected ? '✔ 已選擇' : ''}</span>
             </button>
           `;
         }).join('')}
@@ -501,9 +501,9 @@ function renderTestingView() {
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
         <h4 style="margin:0;font-size:14px;color:var(--text-muted)">📝 ${diagQuestions.length} 題作答導航卡 (點選可直接跳題)</h4>
         <div style="font-size:12px;display:flex;gap:12px">
-          <span><span style="display:inline-block;width:10px;height:10px;background:#10b981;border-radius:2px"></span> 已答</span>
-          <span><span style="display:inline-block;width:10px;height:10px;background:#e2e8f0;border-radius:2px"></span> 未答</span>
-          <span><span style="display:inline-block;width:10px;height:10px;border:2px solid #2563eb;border-radius:2px"></span> 當前題</span>
+          <span><span style="display:inline-block;width:10px;height:10px;background:var(--wa-wakatake-5);border-radius:2px"></span> 已答</span>
+          <span><span style="display:inline-block;width:10px;height:10px;background:var(--wa-line);border-radius:2px"></span> 未答</span>
+          <span><span style="display:inline-block;width:10px;height:10px;border:2px solid var(--wa-ai-7);border-radius:2px"></span> 當前題</span>
         </div>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(46px, 1fr));gap:8px">
@@ -553,7 +553,7 @@ function renderReportView() {
 
   return `
     <div class="header-block">
-      <div class="pill" style="background:#ecfdf5;color:#065f46;font-weight:700">${diagQuestions.length} 題${levelName(diagSessionTier)}練習檢核 · 作答回顧</div>
+      <div class="pill" style="background:var(--wa-paper);color:var(--wa-wakatake-7);font-weight:700">${diagQuestions.length} 題${levelName(diagSessionTier)}練習檢核 · 作答回顧</div>
       <h1 style="margin:8px 0;font-size:28px">${diagSessionTier === null ? '英語能力全面體檢成就報告與微課學習地圖' : levelName(diagSessionTier) + ' · 測驗結果與解析'}</h1>
       <p style="color:var(--text-muted);margin:0;font-size:15px">
         以下依本站規則整理本次作答，協助選擇複習主題；不是標準化能力評定。
@@ -602,14 +602,14 @@ function renderReportView() {
     </div>
 
     <!-- 專家諮詢評語：能力失速臨界點 (Stall Point) 剖析 -->
-    <div class="card" style="border-left:6px solid #e11d48;margin-bottom:24px;background:#fff1f2">
+    <div class="card" style="border-left:6px solid var(--wa-akane-5);margin-bottom:24px;background:var(--wa-wash)">
       <div style="display:flex;gap:12px;align-items:flex-start">
         <span style="font-size:32px">💡</span>
         <div>
-          <h3 style="margin:0 0 6px;color:#9f1239;font-size:17px">
+          <h3 style="margin:0 0 6px;color:var(--wa-sakura-7);font-size:17px">
             本次答題回顧與練習建議
           </h3>
-          <p style="margin:0;font-size:14px;color:#881337;line-height:1.6">
+          <p style="margin:0;font-size:14px;color:var(--wa-sakura-9);line-height:1.6">
             根據本次作答，建議回顧 <strong>${esc(diagSessionTier === null ? ev.stallTierLabel : levelName(diagSessionTier))}</strong> 的相關題型。
             先回看相關例句，解釋自己為何選錯，再用不同情境練習。
           </p>
@@ -619,23 +619,23 @@ function renderReportView() {
 
     <!-- 推薦微課學習地圖 (English Quest Remedial Curriculum Hooks) -->
     ${ev.remedialHooks && ev.remedialHooks.length ? `
-      <div class="card" style="margin-bottom:24px;border-top:4px solid #3b82f6">
+      <div class="card" style="margin-bottom:24px;border-top:4px solid var(--wa-ai-5)">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
           <div>
-            <h3 style="margin:0;font-size:17px;color:#1e3a8a">🎯 專屬客製化升級微課推薦 (English Quest 直通車)</h3>
+            <h3 style="margin:0;font-size:17px;color:var(--wa-ai-9)">🎯 專屬客製化升級微課推薦 (English Quest 直通車)</h3>
             <div style="font-size:13px;color:var(--text-muted);margin-top:2px">
               依據您本次測驗失速考點，系統自動對標 English Quest 最迫切需要強化的微課講義：
             </div>
           </div>
-          <span class="pill" style="background:#dbeafe;color:#1e40af;font-size:12px">${ev.remedialHooks.length} 個複習單元</span>
+          <span class="pill" style="background:var(--wa-line);color:var(--wa-ai-7);font-size:12px">${ev.remedialHooks.length} 個複習單元</span>
         </div>
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:12px">
           ${ev.remedialHooks.map(h => `
-            <div style="border:1px solid #bfdbfe;background:#eff6ff;padding:14px;border-radius:10px;display:flex;flex-direction:column;justify-content:space-between">
+            <div style="border:1px solid var(--wa-ai-2);background:var(--wa-wash);padding:14px;border-radius:10px;display:flex;flex-direction:column;justify-content:space-between">
               <div>
-                <span class="pill" style="font-size:11px;background:#3b82f6;color:#fff;margin-bottom:6px">建議攻讀模組</span>
-                <h4 style="margin:6px 0;font-size:15px;color:#1e40af">${esc(h.unitTitle)}</h4>
+                <span class="pill" style="font-size:11px;background:var(--wa-ai-solid);color:var(--wa-on-solid);margin-bottom:6px">建議攻讀模組</span>
+                <h4 style="margin:6px 0;font-size:15px;color:var(--wa-ai-7)">${esc(h.unitTitle)}</h4>
               </div>
               <button class="btn primary" data-open-remedial-module="${esc(h.module)}" data-open-remedial-unit="${esc(h.unitId)}"
                 style="margin-top:12px;font-size:13px;padding:6px 12px;text-align:center;width:100%">
@@ -682,14 +682,14 @@ function renderReportView() {
           const showExp = diagExpandedExplains[q.id] !== false; // 預設展開
 
           return `
-            <div style="border:1px solid ${isCorrect ? '#bbf7d0' : '#fecaca'};border-radius:12px;padding:18px;background:${isCorrect ? '#f0fdf4' : '#fff5f5'}">
+            <div style="border:1px solid ${isCorrect ? 'var(--wa-wakatake-2)' : 'var(--wa-akane-2)'};border-radius:12px;padding:18px;background:${isCorrect ? 'var(--wa-paper)' : 'var(--wa-paper)'}">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:10px">
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                  <span class="pill" style="font-weight:700;background:${isCorrect ? '#10b981' : '#ef4444'};color:#fff">
+                  <span class="pill" style="font-weight:700;background:${isCorrect ? 'var(--wa-wakatake-5)' : 'var(--wa-akane-solid)'};color:var(--wa-on-solid)">
                     第 ${origIdx + 1} 題 · ${isCorrect ? '✅ 答對' : '❌ 答錯'}
                   </span>
-                  <span class="pill" style="background:#e0e7ff;color:#3730a3;font-size:11px">${esc(q.tierLabel)}</span>
-                  <span style="font-size:12px;color:var(--text-muted);background:#fff;padding:2px 6px;border-radius:4px;border:1px solid var(--line)">
+                  <span class="pill" style="background:var(--wa-line);color:var(--wa-ai-9);font-size:11px">${esc(q.tierLabel)}</span>
+                  <span style="font-size:12px;color:var(--text-muted);background:var(--wa-card);padding:2px 6px;border-radius:4px;border:1px solid var(--line)">
                     🎯 ${esc(q.subtopic)}
                   </span>
                 </div>
@@ -704,7 +704,7 @@ function renderReportView() {
               </div>
 
               ${q.passage ? `
-                <div style="background:#fff;border-left:3px solid #3b82f6;padding:12px 14px;border-radius:0 6px 6px 0;margin-bottom:12px;font-size:13px;line-height:1.6;white-space:pre-line">
+                <div style="background:var(--wa-card);border-left:3px solid var(--wa-ai-5);padding:12px 14px;border-radius:0 6px 6px 0;margin-bottom:12px;font-size:13px;line-height:1.6;white-space:pre-line">
                   ${esc(q.passage)}
                 </div>
               ` : ''}
@@ -725,10 +725,10 @@ function renderReportView() {
 
                   if (isAns) {
                     borderStyle = 'border:2px solid #10b981;background:#ecfdf5;font-weight:700;color:#065f46;';
-                    tag = ' <span style="color:#10b981;font-weight:700">✅ 正確答案</span>';
+                    tag = ' <span style="color:var(--wa-wakatake-5);font-weight:700">✅ 正確答案</span>';
                   } else if (isUser && !isAns) {
                     borderStyle = 'border:2px solid #ef4444;background:#fef2f2;color:#991b1b;';
-                    tag = ' <span style="color:#ef4444;font-weight:700">❌ 您的選擇</span>';
+                    tag = ' <span style="color:var(--wa-akane-5);font-weight:700">❌ 您的選擇</span>';
                   }
 
                   return `
@@ -750,7 +750,7 @@ function renderReportView() {
                   ? q.answer.map(idx => `${String.fromCharCode(65 + idx)}. ${q.options[idx] || ''}`).join(' / ')
                   : `${String.fromCharCode(65 + q.answer)}. ${q.options[q.answer] || ''}`;
                 return `
-                  <div class="diag-user-wrong-box" style="background:#fff1f2;border:1px solid #fecdd3;border-left:4px solid #e11d48;border-radius:8px;padding:10px 14px;margin-bottom:12px;color:#881337;font-size:13.5px;line-height:1.6">
+                  <div class="diag-user-wrong-box" style="background:var(--wa-wash);border:1px solid var(--wa-sakura-2);border-left:4px solid var(--wa-akane-5);border-radius:8px;padding:10px 14px;margin-bottom:12px;color:var(--wa-sakura-9);font-size:13.5px;line-height:1.6">
                     <strong>🔍 錯在哪裡（您的選擇：${esc(pickedLabel)}）：</strong>
                     本題考點為「${esc(q.subtopic)}」。您所選的「${esc(pickedLabel)}」掉入了常見誘答陷阱（${esc(q.trapExplanation)}）；此處正確應選「<strong>${esc(rightLabel)}</strong>」，因為：${esc(q.coreConcept)}
                   </div>
@@ -759,46 +759,46 @@ function renderReportView() {
 
               <!-- 展開的名師黃金五維詳解區塊 -->
               ${showExp ? `
-                <div style="background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:16px;margin-top:14px;display:grid;gap:12px;font-size:14px;line-height:1.65">
-                  <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:10px 14px;color:#0369a1;font-size:13px;line-height:1.5">
+                <div style="background:var(--wa-card);border:1px solid var(--wa-line-strong);border-radius:10px;padding:16px;margin-top:14px;display:grid;gap:12px;font-size:14px;line-height:1.65">
+                  <div style="background:var(--wa-paper);border:1px solid var(--wa-ai-2);border-radius:8px;padding:10px 14px;color:var(--wa-ai-7);font-size:13px;line-height:1.5">
                     <strong>🎯 解題思維三部曲：</strong>
                     <span>1. 圈題眼【${esc(q.subtopic)}】 ➔ 2. 套語法【${esc(q.coreConcept)}】 ➔ 3. 排除干擾【${esc(q.trapExplanation.replace(/^【[^】]+】/,'').slice(0, 45))}...】</span>
                   </div>
 
-                  <div style="color:#0f766e">
-                    <strong style="color:#047857">🎯 【核心考點剖析】</strong><br>
+                  <div style="color:var(--wa-asagi-7)">
+                    <strong style="color:var(--wa-wakatake-7)">🎯 【核心考點剖析】</strong><br>
                     ${esc(q.coreConcept)}
                   </div>
 
-                  <div style="color:#1e3a8a">
-                    <strong style="color:#1d4ed8">📐 【句子語法結構拆解】</strong><br>
+                  <div style="color:var(--wa-ai-9)">
+                    <strong style="color:var(--wa-ai-7)">📐 【句子語法結構拆解】</strong><br>
                     ${esc(q.sentenceAnalysis)}
                   </div>
 
-                  <div style="color:#334155;background:#f8fafc;padding:10px 12px;border-radius:6px;white-space:pre-line">
-                    <strong style="color:#475569">🌐 【題目與選項雙語對照精譯】</strong><br>
+                  <div style="color:var(--wa-ink);background:var(--wa-paper);padding:10px 12px;border-radius:6px;white-space:pre-line">
+                    <strong style="color:var(--wa-text)">🌐 【題目與選項雙語對照精譯】</strong><br>
                     ${esc(q.translation)}
                   </div>
 
                   ${q.vocabulary && q.vocabulary.length ? `
-                    <div style="color:#7c2d12;background:#fffbeb;padding:10px 12px;border-radius:6px">
-                      <strong style="color:#b45309">📚 【重點考點字彙與搭配詞速查】</strong><br>
+                    <div style="color:var(--wa-akane-9);background:var(--wa-paper);padding:10px 12px;border-radius:6px">
+                      <strong style="color:var(--wa-akane-7)">📚 【重點考點字彙與搭配詞速查】</strong><br>
                       ${q.vocabulary.map(v => `
                         <div style="margin-top:4px">
-                          • <strong>${esc(v.word)}</strong> <span style="color:#92400e;font-size:12px">${esc(v.phonetic)}</span> — ${esc(v.meaning)}
+                          • <strong>${esc(v.word)}</strong> <span style="color:var(--wa-akane-7);font-size:12px">${esc(v.phonetic)}</span> — ${esc(v.meaning)}
                         </div>
                       `).join('')}
                     </div>
                   ` : ''}
 
-                  <div style="color:#991b1b;background:#fef2f2;padding:10px 12px;border-radius:6px">
-                    <strong style="color:#b91c1c">⚠️ 【致命陷阱與干擾項排除剖析】</strong><br>
+                  <div style="color:var(--wa-akane-7);background:var(--wa-wash);padding:10px 12px;border-radius:6px">
+                    <strong style="color:var(--wa-akane-7)">⚠️ 【致命陷阱與干擾項排除剖析】</strong><br>
                     ${esc(q.trapExplanation)}
                   </div>
 
                   ${q.courseHook ? `
-                    <div style="display:flex;justify-content:space-between;align-items:center;background:#eff6ff;padding:8px 12px;border-radius:6px;margin-top:4px;flex-wrap:wrap;gap:8px">
-                      <span style="font-size:13px;color:#1e40af">
+                    <div style="display:flex;justify-content:space-between;align-items:center;background:var(--wa-wash);padding:8px 12px;border-radius:6px;margin-top:4px;flex-wrap:wrap;gap:8px">
+                      <span style="font-size:13px;color:var(--wa-ai-7)">
                         🔗 平台對應微課：<strong>${esc(q.courseHook.unitTitle)}</strong>
                       </span>
                       <button class="btn secondary" data-open-remedial-module="${esc(q.courseHook.module)}" data-open-remedial-unit="${esc(q.courseHook.unitId)}" style="font-size:12px;padding:4px 10px">
@@ -821,7 +821,7 @@ function renderReportView() {
           🔄 抽取全新 ${diagQuestions.length || 30} 題再次挑戰
         </button>
         ${diagQuestions.length - ev.rawCorrect > 0 ? `
-          <button class="btn primary" data-retry-wrong-diag="true" style="padding:10px 20px;font-size:15px;background:#dc2626;border-color:#dc2626">
+          <button class="btn primary" data-retry-wrong-diag="true" style="padding:10px 20px;font-size:15px;background:var(--wa-akane-solid);border-color:var(--wa-akane-7)">
             🎯 僅重測本次 ${diagQuestions.length - ev.rawCorrect} 題錯題 (靶向精練)
           </button>
         ` : ''}

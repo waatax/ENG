@@ -1,9 +1,9 @@
 .extra-practice {
-  --practice-ink: #203b35;
-  --practice-paper: #f4faf6;
-  --practice-card: #fff;
-  --practice-line: #bed9cb;
-  --practice-accent: #17664e;
+  --practice-ink: var(--wa-ink);
+  --practice-paper: var(--wa-paper);
+  --practice-card: var(--wa-card);
+  --practice-line: var(--wa-line-strong);
+  --practice-accent: var(--wa-wakatake-7);
   margin-block: 1.4rem;
   padding: clamp(0.9rem, 3vw, 1.5rem);
   border: 1px solid var(--practice-line);
@@ -14,19 +14,19 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .extra-practice {
-    --practice-ink: #edf9f3;
-    --practice-paper: #192e27;
-    --practice-card: #213b32;
-    --practice-line: #4e7464;
-    --practice-accent: #a6e6ca;
+    --practice-ink: var(--wa-ink);
+    --practice-paper: var(--wa-wash);
+    --practice-card: var(--wa-line);
+    --practice-line: var(--wa-wakatake-5);
+    --practice-accent: var(--wa-wakatake-7);
   }
 }
 :root[data-theme="dark"] .extra-practice {
-  --practice-ink: #edf9f3;
-  --practice-paper: #192e27;
-  --practice-card: #213b32;
-  --practice-line: #4e7464;
-  --practice-accent: #a6e6ca;
+  --practice-ink: var(--wa-ink);
+  --practice-paper: var(--wa-wash);
+  --practice-card: var(--wa-line);
+  --practice-line: var(--wa-wakatake-5);
+  --practice-accent: var(--wa-wakatake-7);
 }
 .extra-practice-head {
   display: flex;

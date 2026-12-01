@@ -154,10 +154,10 @@ function navigate(p) {
 // 1. 108 課綱三大學習階段里程碑與素養進階全景圖 (SVG Diagram)
 function render108ProgressionDiagram() {
   return `
-    <div class="lesson-visual-diagram card" style="background:#f8fafc;border:1px solid #cbd5e1;padding:18px;margin:20px 0;border-radius:12px">
+    <div class="lesson-visual-diagram card" style="background:var(--wa-paper);border:1px solid var(--wa-line-strong);padding:18px;margin:20px 0;border-radius:12px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
-        <strong style="color:#0f172a;font-size:15px">🏫 108 課綱英語文三大學習階段里程碑與素養進階全景圖</strong>
-        <span class="pill" style="font-size:11px;background:#e0e7ff;color:#3730a3">學段無縫銜接</span>
+        <strong style="color:var(--wa-ink);font-size:15px">🏫 108 課綱英語文三大學習階段里程碑與素養進階全景圖</strong>
+        <span class="pill" style="font-size:11px;background:var(--wa-line);color:var(--wa-ai-9)">學段無縫銜接</span>
       </div>
       <svg viewBox="0 0 760 130" style="width:100%;height:auto;display:block" aria-label="108課綱三大學習階段里程碑進階圖">
         <defs>
@@ -289,8 +289,8 @@ function renderSixthBridgeTable() {
   return `
     <div class="lesson-table card" tabindex="0" role="region" aria-label="小升初 6 大核心時態與基礎語法銜接總覽表" style="margin:20px 0;padding:16px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
-        <strong style="color:#0f172a;font-size:15px">🎒 小升初 (國小銜接國中) 6 大核心時態與基礎語法銜接總覽表</strong>
-        <span class="pill" style="font-size:11px;background:#ecfdf5;color:#047857">國一免恐慌</span>
+        <strong style="color:var(--wa-ink);font-size:15px">🎒 小升初 (國小銜接國中) 6 大核心時態與基礎語法銜接總覽表</strong>
+        <span class="pill" style="font-size:11px;background:var(--wa-paper);color:var(--wa-wakatake-7)">國一免恐慌</span>
       </div>
       <table>
         <caption>國小升國中必備 6 大核心時態、句型公式與避雷指南</caption>
@@ -471,27 +471,27 @@ function renderArchPrerequisiteTable() {
 // 6. 大考題目三層排雷與秒殺思維流程圖
 function renderExamSolvingFlowchartDiagram() {
   return `
-    <div class="lesson-visual-diagram card" style="background:#f8fafc;border:1px solid #cbd5e1;padding:18px;margin:20px 0;border-radius:12px">
+    <div class="lesson-visual-diagram card" style="background:var(--wa-paper);border:1px solid var(--wa-line-strong);padding:18px;margin:20px 0;border-radius:12px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
-        <strong style="color:#0f172a;font-size:15px">🎯 大考實戰解題「三層排雷」黃金思維流程圖</strong>
-        <span class="pill" style="font-size:11px;background:#ecfdf5;color:#047857">作答習慣檢查表</span>
+        <strong style="color:var(--wa-ink);font-size:15px">🎯 大考實戰解題「三層排雷」黃金思維流程圖</strong>
+        <span class="pill" style="font-size:11px;background:var(--wa-paper);color:var(--wa-wakatake-7)">作答習慣檢查表</span>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr));gap:12px">
-        <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:12px">
-          <div style="font-weight:700;color:#1e40af;font-size:13px;margin-bottom:6px">【第 1 層：圈出題眼】</div>
-          <div style="font-size:12px;color:#334155;line-height:1.5">
+        <div style="background:var(--wa-wash);border:1px solid var(--wa-ai-2);border-radius:8px;padding:12px">
+          <div style="font-weight:700;color:var(--wa-ai-7);font-size:13px;margin-bottom:6px">【第 1 層：圈出題眼】</div>
+          <div style="font-size:12px;color:var(--wa-ink);line-height:1.5">
             先看空格前後詞、時間副詞 (yesterday, since)、主詞單複數或連接詞，3 秒內鎖定命題考點！
           </div>
         </div>
-        <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:12px">
-          <div style="font-weight:700;color:#92400e;font-size:13px;margin-bottom:6px">【第 2 層：排除干擾】</div>
-          <div style="font-size:12px;color:#334155;line-height:1.5">
+        <div style="background:var(--wa-paper);border:1px solid var(--wa-yamabuki-2);border-radius:8px;padding:12px">
+          <div style="font-weight:700;color:var(--wa-akane-7);font-size:13px;margin-bottom:6px">【第 2 層：排除干擾】</div>
+          <div style="font-size:12px;color:var(--wa-ink);line-height:1.5">
             運用語法排雷法：剔除主謂不一致項、時態錯配項、無被動標記項，快速將四選一縮減至二選一。
           </div>
         </div>
-        <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:12px">
-          <div style="font-weight:700;color:#166534;font-size:13px;margin-bottom:6px">【第 3 層：語境驗證】</div>
-          <div style="font-size:12px;color:#334155;line-height:1.5">
+        <div style="background:var(--wa-paper);border:1px solid var(--wa-wakatake-2);border-radius:8px;padding:12px">
+          <div style="font-weight:700;color:var(--wa-wakatake-7);font-size:13px;margin-bottom:6px">【第 3 層：語境驗證】</div>
+          <div style="font-size:12px;color:var(--wa-ink);line-height:1.5">
             將選定答案代回原句通讀一遍，確認句意邏輯是否通暢、搭配詞是否自然，完成雙重驗收！
           </div>
         </div>
@@ -618,15 +618,15 @@ function renderEnglishLevelTestTopBanner(currentPage) {
   if (currentPage === 'diagnostic') return '';
   if (['listening','grammar'].includes(currentPage)) return '';
   return `
-    <div class="level-test-top-banner" style="background:linear-gradient(90deg,#0f172a 0%,#1e3a8a 50%,#0369a1 100%);color:#ffffff;padding:12px 18px;border-radius:10px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border:1px solid #38bdf8;box-shadow:0 4px 14px rgba(14,165,233,0.25)">
+    <div class="level-test-top-banner" style="background:linear-gradient(90deg,var(--wa-solid-ink) 0%,var(--wa-ai-solid) 50%,var(--wa-ai-solid) 100%);color:var(--wa-on-solid);padding:12px 18px;border-radius:10px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border:1px solid var(--wa-ai-3);box-shadow:0 4px 14px rgba(14,165,233,0.25)">
       <div style="display:flex;align-items:center;gap:12px;font-size:14px;flex:1;min-width:260px">
         <span style="font-size:22px;line-height:1">🎯</span>
         <div>
-          <strong style="color:#7dd3fc;font-size:15px">【英語練習檢核】跨主題作答回顧：</strong>
-          <span style="color:#e2e8f0;font-size:13px">從基礎句型到進階閱讀抽題練習，作答後依錯題選擇複習單元。</span>
+          <strong style="color:var(--wa-ai-3);font-size:15px">【英語練習檢核】跨主題作答回顧：</strong>
+          <span style="color:var(--wa-on-solid);font-size:13px">從基礎句型到進階閱讀抽題練習，作答後依錯題選擇複習單元。</span>
         </div>
       </div>
-      <button class="btn" data-nav="diagnostic" style="background:#38bdf8;color:#0f172a;font-weight:700;font-size:13px;padding:8px 18px;border:none;border-radius:8px;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.25);display:inline-flex;align-items:center;gap:6px">
+      <button class="btn" data-nav="diagnostic" style="background:var(--wa-ai-3);color:var(--wa-ink);font-weight:700;font-size:13px;padding:8px 18px;border:none;border-radius:8px;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.25);display:inline-flex;align-items:center;gap:6px">
         <span>開始練習</span>
         <span>→</span>
       </button>
@@ -731,11 +731,11 @@ function shell(body) {
         <div class="edition">英語自學 · 理解與應用</div><div class="mobile-learning-entry"><a href="#listening">🎧 通勤會話快播</a><a href="#wordaudio">▶ 選單字集・聽讀</a><a href="#flashcards">⚡ 單字片語閃卡</a><a href="mnemonics/index.html">💡 1,000 字聯想記憶卡</a><a href="roots/index.html">🧩 500 組字根字族</a><a href="EN/">English Academy ↗</a></div>
 
         <div class="user-xp-pill" style="background:rgba(255,255,255,0.08);padding:10px 14px;border-radius:10px;margin-bottom:18px;border:1px solid rgba(255,255,255,0.12)">
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#94a3b8;margin-bottom:4px">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--wa-faint);margin-bottom:4px">
             <span>✨ 精熟經驗值 (XP)</span>
             <strong style="color:var(--mint);font-size:15px">${summary.xp} XP</strong>
           </div>
-          <div style="display:flex;gap:12px;font-size:11px;color:#cbd5e1">
+          <div style="display:flex;gap:12px;font-size:11px;color:var(--wa-line-strong)">
             <span>⭐ 精熟: ${summary.masteredCount} / ${summary.totalUnitsCount} 單元</span>
             <span>🔥 連續: ${summary.streak} 天</span>
           </div>
@@ -747,7 +747,7 @@ function shell(body) {
         <div class="side-foot">
           <strong>108課綱・自學教材持續更新</strong><br>
           國小、國中與高中教材<br>
-          <span style="font-size:11px;color:#94a3b8">Self-Paced Mastery × SLA Cognitive Engine</span>
+          <span style="font-size:11px;color:var(--wa-faint)">Self-Paced Mastery × SLA Cognitive Engine</span>
         </div>
       </aside>
 
@@ -784,16 +784,16 @@ function curriculum108Page() {
     </div>
 
     <!-- 🎯 30題全階程度確認測驗醒目 Hero Banner -->
-    <div class="card" style="margin-bottom:20px;background:linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%);color:#fff;border-radius:14px;padding:24px;border:1px solid rgba(255,255,255,0.2);box-shadow:0 10px 25px -5px rgba(49,46,129,0.4)">
+    <div class="card" style="margin-bottom:20px;background:linear-gradient(135deg, var(--wa-ai-solid) 0%, var(--wa-ai-solid) 50%, var(--wa-ai-solid) 100%);color:var(--wa-on-solid);border-radius:14px;padding:24px;border:1px solid rgba(255,255,255,0.2);box-shadow:0 10px 25px -5px rgba(49,46,129,0.4)">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
         <div style="max-width:700px">
-          <span class="pill" style="background:#e0e7ff;color:#3730a3;font-weight:700;font-size:12px;margin-bottom:8px">🎯 跨主題練習檢核</span>
-          <h2 style="margin:8px 0 10px;font-size:22px;color:#fff">30 題英語練習檢核（基礎語法至進階閱讀題型）</h2>
-          <p style="color:#c7d2fe;margin:0 0 16px;font-size:14px;line-height:1.6">
+          <span class="pill" style="background:var(--wa-line);color:var(--wa-ai-9);font-weight:700;font-size:12px;margin-bottom:8px">🎯 跨主題練習檢核</span>
+          <h2 style="margin:8px 0 10px;font-size:22px;color:var(--wa-on-solid)">30 題英語練習檢核（基礎語法至進階閱讀題型）</h2>
+          <p style="color:var(--wa-ai-2);margin:0 0 16px;font-size:14px;line-height:1.6">
             用約 25 分鐘練習不同主題；作答後查看逐題解析與複習建議。結果是本站練習回饋，不換算正式考試分數。
           </p>
           <div style="display:flex;gap:12px;flex-wrap:wrap">
-            <button class="btn" data-nav="diagnostic" style="background:#38bdf8;color:#0f172a;font-weight:700;padding:10px 24px;border:none;border-radius:8px;box-shadow:0 4px 12px rgba(56,189,248,0.3)">
+            <button class="btn" data-nav="diagnostic" style="background:var(--wa-ai-3);color:var(--wa-ink);font-weight:700;padding:10px 24px;border:none;border-radius:8px;box-shadow:0 4px 12px rgba(56,189,248,0.3)">
               🚀 立即進入 30 題程度確認測驗
             </button>
           </div>
@@ -801,28 +801,28 @@ function curriculum108Page() {
         <div style="text-align:center;background:rgba(255,255,255,0.08);padding:18px 24px;border-radius:12px;border:1px solid rgba(255,255,255,0.15)">
           <div style="font-size:32px">🪜</div>
           <div style="font-weight:700;color:var(--mint);font-size:15px;margin-top:4px">8 大難度階梯</div>
-          <div style="font-size:12px;color:#cbd5e1">2,000 題全階題庫 (零重複)</div>
+          <div style="font-size:12px;color:var(--wa-line-strong)">2,000 題全階題庫 (零重複)</div>
         </div>
       </div>
     </div>
 
     <!-- 📋 108 課綱與 CEFR 評量指引總體檢核矩陣 & Duolingo 示範章節快速入口 -->
-    <div class="card" style="margin-bottom:20px;background:linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);border:1px solid #86efac;border-radius:12px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;box-shadow:var(--shadow-sm)">
+    <div class="card" style="margin-bottom:20px;background:linear-gradient(135deg, var(--wa-paper) 0%, var(--wa-paper) 100%);border:1px solid var(--wa-wakatake-2);border-radius:12px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;box-shadow:var(--shadow-sm)">
       <div>
         <div style="display:flex;align-items:center;gap:8px">
           <span style="font-size:22px">📋</span>
-          <strong style="font-size:16px;color:#166534">108 課綱與 CEFR 評量指引總體檢核矩陣</strong>
-          <span class="chip" style="background:#bbf7d0;color:#14532d;font-weight:700">主題對照索引</span>
+          <strong style="font-size:16px;color:var(--wa-wakatake-7)">108 課綱與 CEFR 評量指引總體檢核矩陣</strong>
+          <span class="chip" style="background:var(--wa-wakatake-2);color:var(--wa-wakatake-7);font-weight:700">主題對照索引</span>
         </div>
-        <p style="margin:4px 0 0;font-size:13.5px;color:#15803d;line-height:1.5">
+        <p style="margin:4px 0 0;font-size:13.5px;color:var(--wa-wakatake-7);line-height:1.5">
           彙整全站 61 個學年單元與 27 個考試主題章節，供選課與自我檢核參考；對照標籤仍需逐項核實。
         </p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn" data-nav="matrix" style="background:#16a34a;color:#fff;font-weight:700;padding:8px 20px;border-radius:20px;border:none">
+        <button class="btn" data-nav="matrix" style="background:var(--wa-wakatake-solid);color:var(--wa-on-solid);font-weight:700;padding:8px 20px;border-radius:20px;border:none">
           📋 開啟總體檢核矩陣 ➔
         </button>
-        <button class="btn quiet" data-duo-action="open" style="border:1px solid #16a34a;color:#166534;font-weight:700;padding:8px 18px;border-radius:20px;background:var(--card-bg, #ffffff)">
+        <button class="btn quiet" data-duo-action="open" style="border:1px solid var(--wa-wakatake-5);color:var(--wa-wakatake-7);font-weight:700;padding:8px 18px;border-radius:20px;background:var(--card-bg, var(--wa-card))">
           🎮 Duolingo 闖關 (示範章節 J1)
         </button>
     </div>
@@ -830,35 +830,35 @@ function curriculum108Page() {
     <!-- 🔤 自然拼讀大師課 & 🗂️ 全階記憶閃卡館 核心雙擎橫幅 -->
     <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 320px), 1fr));gap:16px;margin-bottom:20px">
       <!-- 自然拼讀大師課 -->
-      <div class="card" style="background:linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);border:2px solid #fde68a;display:flex;flex-direction:column;justify-content:space-between;border-radius:12px;padding:20px">
+      <div class="card" style="background:linear-gradient(135deg, var(--wa-paper) 0%, var(--wa-yamabuki-1) 100%);border:2px solid var(--wa-yamabuki-2);display:flex;flex-direction:column;justify-content:space-between;border-radius:12px;padding:20px">
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-            <span class="pill" style="background:#f59e0b;color:#fff;font-weight:700;font-size:11px">核心基礎 · 見字能讀</span>
+            <span class="pill" style="background:var(--wa-yamabuki-3);color:var(--wa-on-solid);font-weight:700;font-size:11px">核心基礎 · 見字能讀</span>
             <span style="font-size:24px">🔤</span>
           </div>
-          <h3 style="margin:4px 0 6px;color:#92400e;font-size:18px">自然拼讀與發音規則全景大師課</h3>
-          <p style="font-size:13px;color:#78350f;margin:0 0 14px;line-height:1.5">
+          <h3 style="margin:4px 0 6px;color:var(--wa-akane-7);font-size:18px">自然拼讀與發音規則全景大師課</h3>
+          <p style="font-size:13px;color:var(--wa-akane-7);margin:0 0 14px;line-height:1.5">
             從 26 字母基礎音、CVC 短母音到 Magic E 長母音、母音團隊、Bossy R 與多音節直讀拆解法。附口腔發音器官圖示與長單字音節解碼器！
           </p>
         </div>
-        <button class="btn" data-nav="phonics" style="background:#d97706;color:#fff;font-weight:700;padding:10px 18px;border:none;border-radius:8px;box-shadow:0 3px 8px rgba(217,119,6,0.3)">
+        <button class="btn" data-nav="phonics" style="background:var(--wa-yamabuki-solid);color:var(--wa-on-solid);font-weight:700;padding:10px 18px;border:none;border-radius:8px;box-shadow:0 3px 8px rgba(217,119,6,0.3)">
           🔤 進入自然拼讀大師課 ➔
         </button>
       </div>
 
       <!-- 全階記憶閃卡館 -->
-      <div class="card" style="background:linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);border:2px solid #bfdbfe;display:flex;flex-direction:column;justify-content:space-between;border-radius:12px;padding:20px">
+      <div class="card" style="background:linear-gradient(135deg, var(--wa-wash) 0%, var(--wa-line) 100%);border:2px solid var(--wa-ai-2);display:flex;flex-direction:column;justify-content:space-between;border-radius:12px;padding:20px">
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-            <span class="pill" style="background:#2563eb;color:#fff;font-weight:700;font-size:11px">分級背誦 · 真人語音</span>
+            <span class="pill" style="background:var(--wa-ai-solid);color:var(--wa-on-solid);font-weight:700;font-size:11px">分級背誦 · 真人語音</span>
             <span style="font-size:24px">🗂️</span>
           </div>
-          <h3 style="margin:4px 0 6px;color:#1e40af;font-size:18px">全階英語單字與核心片語記憶閃卡館</h3>
-          <p style="font-size:13px;color:#1e3a8a;margin:0 0 14px;line-height:1.5">
+          <h3 style="margin:4px 0 6px;color:var(--wa-ai-7);font-size:18px">全階英語單字與核心片語記憶閃卡館</h3>
+          <p style="font-size:13px;color:var(--wa-ai-9);margin:0 0 14px;line-height:1.5">
             小學 1,000 字、國中會考 2,000 字、高中學測 3,000 字與核心動詞片語、TOEIC、Digital SAT、GRE 與 GMAT。支援 3D 翻轉卡片、KK音標與自動輪播聽讀！
           </p>
         </div>
-        <button class="btn" data-nav="flashcards" style="background:#2563eb;color:#fff;font-weight:700;padding:10px 18px;border:none;border-radius:8px;box-shadow:0 3px 8px rgba(37,99,235,0.3)">
+        <button class="btn" data-nav="flashcards" style="background:var(--wa-ai-solid);color:var(--wa-on-solid);font-weight:700;padding:10px 18px;border:none;border-radius:8px;box-shadow:0 3px 8px rgba(37,99,235,0.3)">
           🗂️ 進入記憶閃卡館開始背誦 ➔
         </button>
       </div>
@@ -872,73 +872,73 @@ function curriculum108Page() {
     <div style="margin:24px 0 16px">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
         <span style="font-size:20px">🧭</span>
-        <strong style="font-size:16px;color:#0f172a">三大教育階段快速直達館（點擊按鍵切換對應課程）：</strong>
+        <strong style="font-size:16px;color:var(--wa-ink)">三大教育階段快速直達館（點擊按鍵切換對應課程）：</strong>
       </div>
       <div class="stage-hub-grid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 280px), 1fr));gap:16px">
         <!-- 國小卡 -->
-        <div class="card stage-hub-card ${activeGradeId === 'g6' ? 'hub-card-active' : ''}" style="background:linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);border:2px solid ${activeGradeId === 'g6' ? '#16a34a' : '#86efac'};border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between">
+        <div class="card stage-hub-card ${activeGradeId === 'g6' ? 'hub-card-active' : ''}" style="background:linear-gradient(135deg, var(--wa-paper) 0%, var(--wa-wakatake-1) 100%);border:2px solid ${activeGradeId === 'g6' ? 'var(--wa-wakatake-5)' : 'var(--wa-wakatake-2)'};border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between">
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center">
-              <span class="chip" style="background:#16a34a;color:#fff;font-weight:700">Pre-A1 ~ A1</span>
+              <span class="chip" style="background:var(--wa-wakatake-solid);color:var(--wa-on-solid);font-weight:700">Pre-A1 ~ A1</span>
               <span style="font-size:28px">🎒</span>
             </div>
-            <h3 style="margin:8px 0 4px;color:#14532d;font-size:18px">國小英文 (Grade 6)</h3>
-            <p style="font-size:13px;color:#166534;margin:0 0 12px;line-height:1.5">
+            <h3 style="margin:8px 0 4px;color:var(--wa-wakatake-7);font-size:18px">國小英文 (Grade 6)</h3>
+            <p style="font-size:13px;color:var(--wa-wakatake-7);margin:0 0 12px;line-height:1.5">
               涵蓋 6上 (6A) 與 6下 (6B) 共 8 大核心單元、Sixth 小升初講義、日常生活情境與 1,000 必備單字。
             </p>
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
-              <button class="btn small" data-quick-grade="g6" style="background:var(--card-bg, #ffffff);color:#15803d;border:1px solid #86efac;font-size:12px;padding:4px 10px">6A 上學期</button>
-              <button class="btn small" data-quick-grade="g6" style="background:var(--card-bg, #ffffff);color:#15803d;border:1px solid #86efac;font-size:12px;padding:4px 10px">6B 下學期</button>
-              <button class="btn small" data-nav="sixth" style="background:var(--card-bg, #ffffff);color:#15803d;border:1px solid #86efac;font-size:12px;padding:4px 10px">Sixth 講義</button>
+              <button class="btn small" data-quick-grade="g6" style="background:var(--card-bg, var(--wa-card));color:var(--wa-wakatake-7);border:1px solid var(--wa-wakatake-2);font-size:12px;padding:4px 10px">6A 上學期</button>
+              <button class="btn small" data-quick-grade="g6" style="background:var(--card-bg, var(--wa-card));color:var(--wa-wakatake-7);border:1px solid var(--wa-wakatake-2);font-size:12px;padding:4px 10px">6B 下學期</button>
+              <button class="btn small" data-nav="sixth" style="background:var(--card-bg, var(--wa-card));color:var(--wa-wakatake-7);border:1px solid var(--wa-wakatake-2);font-size:12px;padding:4px 10px">Sixth 講義</button>
             </div>
           </div>
-          <button class="btn" data-quick-stage="elementary" style="background:#16a34a;color:#fff;font-weight:700;border:none;border-radius:8px;padding:9px;width:100%">
+          <button class="btn" data-quick-stage="elementary" style="background:var(--wa-wakatake-solid);color:var(--wa-on-solid);font-weight:700;border:none;border-radius:8px;padding:9px;width:100%">
             直達 國小英文課程 ➔
           </button>
         </div>
 
         <!-- 國中卡 -->
-        <div class="card stage-hub-card ${['g7','g8','g9'].includes(activeGradeId) ? 'hub-card-active' : ''}" style="background:linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);border:2px solid ${['g7','g8','g9'].includes(activeGradeId) ? '#0284c7' : '#7dd3fc'};border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between">
+        <div class="card stage-hub-card ${['g7','g8','g9'].includes(activeGradeId) ? 'hub-card-active' : ''}" style="background:linear-gradient(135deg, var(--wa-paper) 0%, var(--wa-wash) 100%);border:2px solid ${['g7','g8','g9'].includes(activeGradeId) ? 'var(--wa-ai-5)' : 'var(--wa-ai-3)'};border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between">
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center">
-              <span class="chip" style="background:#0284c7;color:#fff;font-weight:700">A1 ~ B1</span>
+              <span class="chip" style="background:var(--wa-ai-solid);color:var(--wa-on-solid);font-weight:700">A1 ~ B1</span>
               <span style="font-size:28px">🏫</span>
             </div>
-            <h3 style="margin:8px 0 4px;color:#0369a1;font-size:18px">國中英文 (Grades 7–9)</h3>
-            <p style="font-size:13px;color:#075985;margin:0 0 12px;line-height:1.5">
+            <h3 style="margin:8px 0 4px;color:var(--wa-ai-7);font-size:18px">國中英文 (Grades 7–9)</h3>
+            <p style="font-size:13px;color:var(--wa-ai-7);margin:0 0 12px;line-height:1.5">
               橫跨 7年級、8年級與 9年級會考衝刺共 17 大單元、JH 國中會考 16 大主題全案與 2,000 參考單字。
             </p>
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
-              <button class="btn small" data-quick-grade="g7" style="background:var(--card-bg, #ffffff);color:#0369a1;border:1px solid #7dd3fc;font-size:12px;padding:4px 10px">七年級</button>
-              <button class="btn small" data-quick-grade="g8" style="background:var(--card-bg, #ffffff);color:#0369a1;border:1px solid #7dd3fc;font-size:12px;padding:4px 10px">八年級</button>
-              <button class="btn small" data-quick-grade="g9" style="background:var(--card-bg, #ffffff);color:#0369a1;border:1px solid #7dd3fc;font-size:12px;padding:4px 10px">九年級會考</button>
-              <button class="btn small" data-nav="jh" style="background:var(--card-bg, #ffffff);color:#0369a1;border:1px solid #7dd3fc;font-size:12px;padding:4px 10px">JH 會考館</button>
+              <button class="btn small" data-quick-grade="g7" style="background:var(--card-bg, var(--wa-card));color:var(--wa-ai-7);border:1px solid var(--wa-ai-3);font-size:12px;padding:4px 10px">七年級</button>
+              <button class="btn small" data-quick-grade="g8" style="background:var(--card-bg, var(--wa-card));color:var(--wa-ai-7);border:1px solid var(--wa-ai-3);font-size:12px;padding:4px 10px">八年級</button>
+              <button class="btn small" data-quick-grade="g9" style="background:var(--card-bg, var(--wa-card));color:var(--wa-ai-7);border:1px solid var(--wa-ai-3);font-size:12px;padding:4px 10px">九年級會考</button>
+              <button class="btn small" data-nav="jh" style="background:var(--card-bg, var(--wa-card));color:var(--wa-ai-7);border:1px solid var(--wa-ai-3);font-size:12px;padding:4px 10px">JH 會考館</button>
             </div>
           </div>
-          <button class="btn" data-quick-stage="junior" style="background:#0284c7;color:#fff;font-weight:700;border:none;border-radius:8px;padding:9px;width:100%">
+          <button class="btn" data-quick-stage="junior" style="background:var(--wa-ai-solid);color:var(--wa-on-solid);font-weight:700;border:none;border-radius:8px;padding:9px;width:100%">
             直達 國中英文課程 ➔
           </button>
         </div>
 
         <!-- 高中卡 -->
-        <div class="card stage-hub-card ${['g10','g11','g12'].includes(activeGradeId) ? 'hub-card-active' : ''}" style="background:linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);border:2px solid ${['g10','g11','g12'].includes(activeGradeId) ? '#7c3aed' : '#d8b4fe'};border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between">
+        <div class="card stage-hub-card ${['g10','g11','g12'].includes(activeGradeId) ? 'hub-card-active' : ''}" style="background:linear-gradient(135deg, var(--wa-paper) 0%, var(--wa-wash) 100%);border:2px solid ${['g10','g11','g12'].includes(activeGradeId) ? 'var(--wa-fuji-7)' : 'var(--wa-fuji-3)'};border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between">
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center">
-              <span class="chip" style="background:#7c3aed;color:#fff;font-weight:700">B1 ~ C1</span>
+              <span class="chip" style="background:var(--wa-fuji-solid);color:var(--wa-on-solid);font-weight:700">B1 ~ C1</span>
               <span style="font-size:28px">🎓</span>
             </div>
-            <h3 style="margin:8px 0 4px;color:#581c87;font-size:18px">高中英文 (Grades 10–12)</h3>
-            <p style="font-size:13px;color:#6b21a8;margin:0 0 12px;line-height:1.5">
+            <h3 style="margin:8px 0 4px;color:var(--wa-fuji-9);font-size:18px">高中英文 (Grades 10–12)</h3>
+            <p style="font-size:13px;color:var(--wa-fuji-7);margin:0 0 12px;line-height:1.5">
               貫通 高一、高二與高三大考巔峰共 36 大單元、Arch 先修專題、學測統測篇章與 3,000 大考核心片語。
             </p>
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
-              <button class="btn small" data-quick-grade="g10" style="background:var(--card-bg, #ffffff);color:#6b21a8;border:1px solid #d8b4fe;font-size:12px;padding:4px 10px">高一 (G10)</button>
-              <button class="btn small" data-quick-grade="g11" style="background:var(--card-bg, #ffffff);color:#6b21a8;border:1px solid #d8b4fe;font-size:12px;padding:4px 10px">高二 (G11)</button>
-              <button class="btn small" data-quick-grade="g12" style="background:var(--card-bg, #ffffff);color:#6b21a8;border:1px solid #d8b4fe;font-size:12px;padding:4px 10px">高三大考</button>
-              <button class="btn small" data-nav="arch" style="background:var(--card-bg, #ffffff);color:#6b21a8;border:1px solid #d8b4fe;font-size:12px;padding:4px 10px">Arch 先修</button>
+              <button class="btn small" data-quick-grade="g10" style="background:var(--card-bg, var(--wa-card));color:var(--wa-fuji-7);border:1px solid var(--wa-fuji-3);font-size:12px;padding:4px 10px">高一 (G10)</button>
+              <button class="btn small" data-quick-grade="g11" style="background:var(--card-bg, var(--wa-card));color:var(--wa-fuji-7);border:1px solid var(--wa-fuji-3);font-size:12px;padding:4px 10px">高二 (G11)</button>
+              <button class="btn small" data-quick-grade="g12" style="background:var(--card-bg, var(--wa-card));color:var(--wa-fuji-7);border:1px solid var(--wa-fuji-3);font-size:12px;padding:4px 10px">高三大考</button>
+              <button class="btn small" data-nav="arch" style="background:var(--card-bg, var(--wa-card));color:var(--wa-fuji-7);border:1px solid var(--wa-fuji-3);font-size:12px;padding:4px 10px">Arch 先修</button>
             </div>
           </div>
-          <button class="btn" data-quick-stage="senior" style="background:#7c3aed;color:#fff;font-weight:700;border:none;border-radius:8px;padding:9px;width:100%">
+          <button class="btn" data-quick-stage="senior" style="background:var(--wa-fuji-solid);color:var(--wa-on-solid);font-weight:700;border:none;border-radius:8px;padding:9px;width:100%">
             直達 高中英文課程 ➔
           </button>
         </div>
@@ -960,16 +960,16 @@ function curriculum108Page() {
     </div>
 
     <!-- 當前年級卡片 -->
-    <div class="card" style="margin-bottom:24px;background:linear-gradient(135deg, #091e32 0%, #1e3a8a 100%);color:#fff">
+    <div class="card" style="margin-bottom:24px;background:linear-gradient(135deg, var(--wa-solid-ink) 0%, var(--wa-ai-solid) 100%);color:var(--wa-on-solid)">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px">
         <div>
           <span style="background:rgba(255,255,255,0.2);padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600">${currentGrade.stage}</span>
-          <h2 style="margin:10px 0 6px;color:#fff">${currentGrade.title}</h2>
-          <p style="margin:0;color:#cbd5e1;font-size:14px;max-width:700px">${currentGrade.desc}</p>
+          <h2 style="margin:10px 0 6px;color:var(--wa-on-solid)">${currentGrade.title}</h2>
+          <p style="margin:0;color:var(--wa-line-strong);font-size:14px;max-width:700px">${currentGrade.desc}</p>
         </div>
         <div style="background:rgba(255,255,255,0.1);padding:12px 18px;border-radius:12px;text-align:right">
-          <div style="font-size:12px;color:#93c5fd">${currentGrade.badge}</div>
-          <div style="font-size:18px;font-weight:700;color:#34d399;margin-top:4px">${currentGrade.semesters.length} 個學期學程 · ${currentGrade.semesters.reduce((acc, s) => acc + s.units.length, 0)} 個核心單元</div>
+          <div style="font-size:12px;color:var(--wa-ai-3)">${currentGrade.badge}</div>
+          <div style="font-size:18px;font-weight:700;color:var(--wa-wakatake-3);margin-top:4px">${currentGrade.semesters.length} 個學期學程 · ${currentGrade.semesters.reduce((acc, s) => acc + s.units.length, 0)} 個核心單元</div>
         </div>
       </div>
     </div>
@@ -985,11 +985,11 @@ function curriculum108Page() {
     </div>
 
     <!-- 學期段考重點橫幅 -->
-    <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:14px 18px;margin-bottom:24px;display:flex;align-items:center;gap:12px">
+    <div style="background:var(--wa-wash);border:1px solid var(--wa-ai-2);border-radius:12px;padding:14px 18px;margin-bottom:24px;display:flex;align-items:center;gap:12px">
       <span style="font-size:24px">🎯</span>
       <div>
-        <strong style="color:#1e40af">段考與大考重點考核範疇：</strong>
-        <span style="color:#1e3a8a;font-size:14px">${currentSem.examFocus}</span>
+        <strong style="color:var(--wa-ai-7)">段考與大考重點考核範疇：</strong>
+        <span style="color:var(--wa-ai-9);font-size:14px">${currentSem.examFocus}</span>
       </div>
     </div>
 
@@ -1009,16 +1009,16 @@ function curriculum108Page() {
             <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px">
               <div>
                 <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap">
-                  <span class="chip" style="background:#f1f5f9;color:#334155;font-weight:700">${u.unitNo}</span>
-                  <span class="chip" style="background:#e0e7ff;color:#3730a3">課綱: ${u.indicator}</span>
-                  <span class="chip" style="background:#eff6ff;color:#1e40af;font-weight:700">CEFR: ${u.cefr || 'A2'}</span>
-                  <span class="chip" style="background:#ecfdf5;color:#047857">素養: ${u.competency || '三面九項核心素養'}</span>
+                  <span class="chip" style="background:var(--wa-wash);color:var(--wa-ink);font-weight:700">${u.unitNo}</span>
+                  <span class="chip" style="background:var(--wa-line);color:var(--wa-ai-9)">課綱: ${u.indicator}</span>
+                  <span class="chip" style="background:var(--wa-wash);color:var(--wa-ai-7);font-weight:700">CEFR: ${u.cefr || 'A2'}</span>
+                  <span class="chip" style="background:var(--wa-paper);color:var(--wa-wakatake-7)">素養: ${u.competency || '三面九項核心素養'}</span>
                   <span class="chip" style="background:${masteryInfo.color}18;color:${masteryInfo.color};font-weight:700">
                     ${masteryInfo.icon} ${masteryInfo.label}
                   </span>
                 </div>
-                <h2 style="margin:6px 0;font-size:20px;color:#0f172a">${u.title}</h2>
-                ${u.guideline ? `<div style="font-size:12px;color:#475569;margin-top:3px;line-height:1.45"><strong>📜 評量指引：</strong>${u.guideline}</div>` : ''}
+                <h2 style="margin:6px 0;font-size:20px;color:var(--wa-ink)">${u.title}</h2>
+                ${u.guideline ? `<div style="font-size:12px;color:var(--wa-text);margin-top:3px;line-height:1.45"><strong>📜 評量指引：</strong>${u.guideline}</div>` : ''}
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap">
                 <button class="btn small primary" data-listen-unit="${u.id}">🎧 播放本單元教學</button>
@@ -1032,7 +1032,7 @@ function curriculum108Page() {
 
             <!-- 1. 學習動機與生活情境 -->
             ${u.motivation ? `
-              <div style="margin:14px 0 16px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:12px 16px;font-size:14px;color:#166534">
+              <div style="margin:14px 0 16px;background:var(--wa-paper);border:1px solid var(--wa-wakatake-2);border-radius:10px;padding:12px 16px;font-size:14px;color:var(--wa-wakatake-7)">
                 <strong>💡 學習動機與情境脈絡：</strong> ${u.motivation}
               </div>
             ` : ''}
@@ -1040,21 +1040,21 @@ function curriculum108Page() {
             <!-- 2. 核心觀念矩陣 (Concepts & Formulas) -->
             ${u.concepts && u.concepts.length > 0 ? `
               <div style="margin-bottom:18px">
-                <h3 style="margin:0 0 10px;font-size:15px;color:#1e3a8a;display:flex;align-items:center;gap:6px">
+                <h3 style="margin:0 0 10px;font-size:15px;color:var(--wa-ai-9);display:flex;align-items:center;gap:6px">
                   <span>🔑</span> 核心觀念結構矩陣與語法公式 (${u.concepts.length} 大核心觀念)
                 </h3>
                 <div style="display:grid;gap:12px">
                   ${u.concepts.map(c => `
-                    <div style="background:var(--paper, #f8fafc);border:1px solid var(--line, #e2e8f0);border-radius:10px;padding:14px">
-                      <div style="font-weight:700;color:var(--ink, #0f172a);font-size:15px;margin-bottom:6px">📌 ${c.title}</div>
+                    <div style="background:var(--paper, var(--wa-paper));border:1px solid var(--line, var(--wa-line));border-radius:10px;padding:14px">
+                      <div style="font-weight:700;color:var(--ink, var(--wa-ink));font-size:15px;margin-bottom:6px">📌 ${c.title}</div>
                       ${c.formula ? `
-                        <div style="background:var(--card-bg, #fff);border:1px solid var(--line-strong, #cbd5e1);padding:8px 12px;border-radius:6px;font-family:monospace;font-weight:700;color:#2563eb;margin-bottom:8px;font-size:13px">
+                        <div style="background:var(--card-bg, var(--wa-card));border:1px solid var(--line-strong, var(--wa-line-strong));padding:8px 12px;border-radius:6px;font-family:monospace;font-weight:700;color:var(--wa-ai-7);margin-bottom:8px;font-size:13px">
                           📐 語法公式：${c.formula}
                         </div>
                       ` : ''}
-                      <p style="margin:0 0 6px;font-size:14px;color:var(--text-primary, #334155);line-height:1.6">${c.explanation}</p>
+                      <p style="margin:0 0 6px;font-size:14px;color:var(--text-primary, var(--wa-ink));line-height:1.6">${c.explanation}</p>
                       ${c.example ? `
-                        <div style="background:#eff6ff;padding:6px 10px;border-radius:6px;font-size:13px;color:#1e40af;margin-bottom:8px">
+                        <div style="background:var(--wa-wash);padding:6px 10px;border-radius:6px;font-size:13px;color:var(--wa-ai-7);margin-bottom:8px">
                           <strong>💬 經典範例：</strong> <span lang="en">${c.example}</span>
                         </div>
                       ` : ''}
@@ -1062,7 +1062,7 @@ function curriculum108Page() {
                         <div class="exam-example-box">
                           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
                             <span class="exam-example-badge">🎯 知識點典型題型範例</span>
-                            <span style="font-size:11px;color:#64748b">108 課綱與大考對標題型</span>
+                            <span style="font-size:11px;color:var(--wa-muted)">108 課綱與大考對標題型</span>
                           </div>
                           <div class="exam-example-stem" lang="en">
                             ${c.examExample.stem}
@@ -1088,28 +1088,28 @@ function curriculum108Page() {
             <!-- 3. 自然拼讀與核心單字卡 (Phonics & Lexical Vocabulary) -->
             ${u.phonicsVocab && u.phonicsVocab.length > 0 ? `
               <div style="margin-bottom:18px">
-                <h3 style="margin:0 0 10px;font-size:15px;color:#0f766e;display:flex;align-items:center;gap:6px">
+                <h3 style="margin:0 0 10px;font-size:15px;color:var(--wa-asagi-7);display:flex;align-items:center;gap:6px">
                   <span>🔤</span> 語音聲學與核心字彙卡 (點讀發音與 IPA 標音)
                 </h3>
                 <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(min(100%, 280px), 1fr));gap:10px">
                   ${u.phonicsVocab.map(v => `
-                    <div style="background:#f0fdfa;border:1px solid #ccfbf1;padding:12px;border-radius:10px;display:flex;flex-direction:column;justify-content:space-between">
+                    <div style="background:var(--wa-paper);border:1px solid var(--wa-asagi-1);padding:12px;border-radius:10px;display:flex;flex-direction:column;justify-content:space-between">
                        <div>
                         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-                          <strong style="font-size:17px;color:#115e59" lang="en">${v.word}</strong>
+                          <strong style="font-size:17px;color:var(--wa-asagi-7)" lang="en">${v.word}</strong>
                           <div style="display:flex;gap:4px">
                             <button class="btn small quiet" style="padding:2px 8px;font-size:12px" data-speak-word="${esc(v.word)}">🔊 正常</button>
                             <button class="btn small quiet" style="padding:2px 8px;font-size:12px" data-speak-word="${esc(v.word)}" data-slow="true">🐢 慢速</button>
                           </div>
                         </div>
-                        <div style="font-size:13px;color:#0f766e;margin-bottom:4px">
-                          <span style="font-family:monospace;background:var(--card-bg, #fff);padding:1px 6px;border-radius:4px;border:1px solid #99f6e4">${v.ipa}</span>
+                        <div style="font-size:13px;color:var(--wa-asagi-7);margin-bottom:4px">
+                          <span style="font-family:monospace;background:var(--card-bg, var(--wa-card));padding:1px 6px;border-radius:4px;border:1px solid var(--wa-asagi-2)">${v.ipa}</span>
                           <span class="chip" style="font-size:11px;padding:1px 6px">${v.pos}</span>
                           <strong>${v.zh}</strong>
                         </div>
                       </div>
                       ${v.sentence ? `
-                        <div style="background:var(--card-bg, #fff);padding:6px 8px;border-radius:6px;border:1px solid #e6fffa;font-size:12px;color:var(--text-primary, #334155);margin-top:6px" lang="en">
+                        <div style="background:var(--card-bg, var(--wa-card));padding:6px 8px;border-radius:6px;border:1px solid var(--wa-paper);font-size:12px;color:var(--text-primary, var(--wa-ink));margin-top:6px" lang="en">
                           "${v.sentence}"
                         </div>
                       ` : ''}
@@ -1123,7 +1123,7 @@ function curriculum108Page() {
             ${u.dialogue && u.dialogue.length > 0 ? `
               <div style="margin-bottom:18px">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
-                  <h3 style="margin:0;font-size:15px;color:#4338ca;display:flex;align-items:center;gap:6px">
+                  <h3 style="margin:0;font-size:15px;color:var(--wa-ai-7);display:flex;align-items:center;gap:6px">
                     <span>💬</span> 常用生活情境雙語會話 (${u.dialogue.length} 輪生活母語語料)
                   </h3>
                   <div style="display:flex;gap:6px;align-items:center">
@@ -1135,12 +1135,12 @@ function curriculum108Page() {
                     </button>
                   </div>
                 </div>
-                <div style="background:#eef2ff;border:1px solid #c7d2fe;border-radius:10px;padding:14px;display:grid;gap:8px">
+                <div style="background:var(--wa-wash);border:1px solid var(--wa-ai-2);border-radius:10px;padding:14px;display:grid;gap:8px">
                   ${u.dialogue.map((d, dIdx) => `
                     <div class="dialogue-turn ${activePlayingDialogueIndex === dIdx ? 'playing-bubble' : ''}">
                       <div style="flex:1">
                         <div style="display:flex;align-items:center;gap:6px">
-                          <strong style="color:#3730a3;font-size:13px">${d.speaker}</strong>
+                          <strong style="color:var(--wa-ai-9);font-size:13px">${d.speaker}</strong>
                           ${activePlayingDialogueIndex === dIdx ? `
                             <span class="soundwave-indicator">
                               <span class="soundwave-bar"></span>
@@ -1150,8 +1150,8 @@ function curriculum108Page() {
                             </span>
                           ` : ''}
                         </div>
-                        <div style="font-size:14px;color:#1e1b4b;margin-top:2px" lang="en">${d.en}</div>
-                        <div style="font-size:12px;color:#6b7280;margin-top:2px">${d.zh}</div>
+                        <div style="font-size:14px;color:var(--wa-ai-9);margin-top:2px" lang="en">${d.en}</div>
+                        <div style="font-size:12px;color:var(--wa-muted);margin-top:2px">${d.zh}</div>
                       </div>
                       <div style="display:flex;gap:4px;margin-left:8px;align-items:center">
                         <button class="btn small quiet" style="padding:2px 8px;font-size:12px" data-speak-sentence="${esc(d.en)}">🔊 正常速</button>
@@ -1167,25 +1167,25 @@ function curriculum108Page() {
             <!-- 5. 跨領域多模態閱讀文本 (Multimodal Reading) -->
             ${u.reading ? `
               <div style="margin-bottom:18px">
-                <h3 style="margin:0 0 10px;font-size:15px;color:#92400e;display:flex;align-items:center;gap:6px">
+                <h3 style="margin:0 0 10px;font-size:15px;color:var(--wa-akane-7);display:flex;align-items:center;gap:6px">
                   <span>📖</span> 跨學科多模態素養閱讀：${u.reading.title}
                 </h3>
-                <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:14px">
+                <div style="background:var(--wa-paper);border:1px solid var(--wa-yamabuki-2);border-radius:10px;padding:14px">
                   ${u.reading.strategy ? `
-                    <div style="background:#fef3c7;display:inline-block;padding:3px 10px;border-radius:6px;font-size:12px;color:#b45309;font-weight:700;margin-bottom:8px">
+                    <div style="background:var(--wa-yamabuki-1);display:inline-block;padding:3px 10px;border-radius:6px;font-size:12px;color:var(--wa-akane-7);font-weight:700;margin-bottom:8px">
                       🎯 閱讀策略：${u.reading.strategy}
                     </div>
                   ` : ''}
-                  <p style="margin:0 0 12px;font-size:14px;color:#78350f;line-height:1.7;white-space:pre-line" lang="en">
+                  <p style="margin:0 0 12px;font-size:14px;color:var(--wa-akane-7);line-height:1.7;white-space:pre-line" lang="en">
                     ${u.reading.text}
                   </p>
                   ${u.reading.questions && u.reading.questions.length > 0 ? `
-                    <div style="border-top:1px solid #fef08a;padding-top:10px;display:grid;gap:6px">
-                      <strong style="font-size:13px;color:#854d0e">素養檢核問題：</strong>
+                    <div style="border-top:1px solid var(--wa-yamabuki-1);padding-top:10px;display:grid;gap:6px">
+                      <strong style="font-size:13px;color:var(--wa-yamabuki-7)">素養檢核問題：</strong>
                       ${u.reading.questions.map((rq, ri) => `
-                        <div style="font-size:13px;color:#713f12;background:var(--card-bg, #fff);padding:8px 12px;border-radius:6px;border:1px solid #fef08a">
+                        <div style="font-size:13px;color:var(--wa-yamabuki-7);background:var(--card-bg, var(--wa-card));padding:8px 12px;border-radius:6px;border:1px solid var(--wa-yamabuki-1)">
                           <div><strong>Q${ri + 1}:</strong> ${rq.q}</div>
-                          <div style="color:#059669;margin-top:2px"><strong>A:</strong> ${rq.ans}</div>
+                          <div style="color:var(--wa-wakatake-5);margin-top:2px"><strong>A:</strong> ${rq.ans}</div>
                         </div>
                       `).join('')}
                     </div>
@@ -1195,20 +1195,20 @@ function curriculum108Page() {
             ` : ''}
 
             <!-- 6. 步驟 0 破題思維 -->
-            <div style="background:linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);border:1px solid #6ee7b7;border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:14px;color:#065f46">
+            <div style="background:linear-gradient(135deg, var(--wa-paper) 0%, var(--wa-paper) 100%);border:1px solid var(--wa-wakatake-3);border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:14px;color:var(--wa-wakatake-7)">
               <strong style="font-size:15px">⚡ 步驟 0 破題思維（第一眼題眼判斷法）：</strong>
               <div style="margin-top:4px;line-height:1.6">${u.step0Clue}</div>
             </div>
 
             ${u.usefulChunks && u.usefulChunks.length > 0 ? `
-              <div class="unit-useful-chunks" style="background:var(--card-bg, #fff);border:1px solid var(--line, #e2e8f0);border-left:4px solid #0d9488;border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:13.5px">
-                <strong style="font-size:14.5px;color:#0f766e">🚀 10% 實用表達與語塊擴充（${u.usefulChunks.length} 組）：</strong>
+              <div class="unit-useful-chunks" style="background:var(--card-bg, var(--wa-card));border:1px solid var(--line, var(--wa-line));border-left:4px solid var(--wa-asagi-5);border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:13.5px">
+                <strong style="font-size:14.5px;color:var(--wa-asagi-7)">🚀 10% 實用表達與語塊擴充（${u.usefulChunks.length} 組）：</strong>
                 <div style="display:grid;gap:8px;margin-top:8px">
                   ${u.usefulChunks.map(ch => `
-                    <div style="background:var(--paper, #f8fafc);padding:8px 12px;border-radius:8px;border:1px solid var(--line, #e2e8f0)">
-                      <div><strong lang="en" style="color:#0f172a">${ch.en}</strong></div>
-                      <div style="color:#334155;margin-top:2px">${ch.zh}</div>
-                      <div style="color:#0f766e;font-size:12.5px;margin-top:2px">💡 ${ch.tip}</div>
+                    <div style="background:var(--paper, var(--wa-paper));padding:8px 12px;border-radius:8px;border:1px solid var(--line, var(--wa-line))">
+                      <div><strong lang="en" style="color:var(--wa-ink)">${ch.en}</strong></div>
+                      <div style="color:var(--wa-ink);margin-top:2px">${ch.zh}</div>
+                      <div style="color:var(--wa-asagi-7);font-size:12.5px;margin-top:2px">💡 ${ch.tip}</div>
                     </div>
                   `).join('')}
                 </div>
@@ -1217,9 +1217,9 @@ function curriculum108Page() {
 
             <!-- 7. 鷹架式形成性檢測題 (Scaffolding Formative Quiz) -->
             ${u.formativeQuiz && u.formativeQuiz.length > 0 ? `
-              <div style="border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px;background:var(--paper, #f8fafc)">
+              <div style="border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px;background:var(--paper, var(--wa-paper))">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
-                  <strong style="font-size:15px;color:var(--ink, #0f172a)">🪜 鷹架式形成性評量檢測：</strong>
+                  <strong style="font-size:15px;color:var(--ink, var(--wa-ink))">🪜 鷹架式形成性評量檢測：</strong>
                   <div style="display:flex;gap:6px">
                     <button class="btn small quiet" data-reveal-hint-unit="${u.id}" data-hint-tier="1">💡 提示 1 (語法)</button>
                     <button class="btn small quiet" data-reveal-hint-unit="${u.id}" data-hint-tier="2">🔍 提示 2 (排除)</button>
@@ -1235,8 +1235,8 @@ function curriculum108Page() {
                   const hasAnswered = qChoice !== undefined;
                   const answeredRight = hasAnswered && qChoice === q.ans;
                   return `
-                  <div style="background:var(--card-bg, #fff);border:1px solid var(--line-strong, #cbd5e1);padding:12px 14px;border-radius:8px;margin-bottom:8px">
-                    <div style="font-size:14px;font-weight:600;color:var(--text-primary, #1e293b);margin-bottom:8px">
+                  <div style="background:var(--card-bg, var(--wa-card));border:1px solid var(--line-strong, var(--wa-line-strong));padding:12px 14px;border-radius:8px;margin-bottom:8px">
+                    <div style="font-size:14px;font-weight:600;color:var(--text-primary, var(--wa-ink));margin-bottom:8px">
                       ${qi + 1}. <span lang="en">${q.q}</span>
                     </div>
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px">
@@ -1258,37 +1258,37 @@ function curriculum108Page() {
                     </div>
 
                     ${hasAnswered && !answeredRight ? `
-                      <div class="quiz-error-diagnosis" role="alert" style="background:#fff1f2;border-left:4px solid #f43f5e;border:1px solid #fecdd3;padding:10px 14px;border-radius:8px;font-size:13px;color:#881337;margin-top:8px;line-height:1.6">
+                      <div class="quiz-error-diagnosis" role="alert" style="background:var(--wa-wash);border-left:4px solid var(--wa-akane-5);border:1px solid var(--wa-sakura-2);padding:10px 14px;border-radius:8px;font-size:13px;color:var(--wa-sakura-9);margin-top:8px;line-height:1.6">
                         <div><strong>❌ 答錯了！你選了 (${String.fromCharCode(65 + qChoice)}) <span lang="en">${q.options[qChoice]}</span>，正解為 (${String.fromCharCode(65 + q.ans)}) <span lang="en">${q.options[q.ans]}</span>。</strong></div>
                         <div style="margin-top:4px"><strong>🔍 錯在哪裡（排除與對比診斷）：</strong> ${q.wrong?.[qChoice] || q.hint2 || ''}</div>
                         <div style="margin-top:4px"><strong>💡 語法規律提示：</strong> ${q.hint1 || ''}</div>
-                        <div style="margin-top:4px;color:#065f46;background:#ecfdf5;padding:6px 10px;border-radius:6px"><strong>⭐ 完整解析：</strong> ${q.solution || ''}</div>
+                        <div style="margin-top:4px;color:var(--wa-wakatake-7);background:var(--wa-paper);padding:6px 10px;border-radius:6px"><strong>⭐ 完整解析：</strong> ${q.solution || ''}</div>
                       </div>
                     ` : ''}
 
                     ${hasAnswered && answeredRight ? `
-                      <div class="quiz-ok-diagnosis" role="status" style="background:#ecfdf5;border:1px solid #a7f3d0;padding:10px 14px;border-radius:8px;font-size:13px;color:#065f46;margin-top:8px;line-height:1.6">
+                      <div class="quiz-ok-diagnosis" role="status" style="background:var(--wa-paper);border:1px solid var(--wa-wakatake-2);padding:10px 14px;border-radius:8px;font-size:13px;color:var(--wa-wakatake-7);margin-top:8px;line-height:1.6">
                         <strong>✅ 答對了！(${String.fromCharCode(65 + q.ans)}) <span lang="en">${q.options[q.ans]}</span>：</strong> ${q.solution || ''}
                       </div>
                     ` : ''}
 
                     <!-- 鷹架提示 1 (語法線索) -->
                     ${!hasAnswered && (hints.includes(1) || hints.includes('all')) ? `
-                      <div style="background:#fef3c7;border:1px solid #fde68a;padding:8px 12px;border-radius:6px;font-size:13px;color:#92400e;margin-top:6px">
+                      <div style="background:var(--wa-yamabuki-1);border:1px solid var(--wa-yamabuki-2);padding:8px 12px;border-radius:6px;font-size:13px;color:var(--wa-akane-7);margin-top:6px">
                         <strong>💡 鷹架提示 1 (語法規律)：</strong> ${q.hint1}
                       </div>
                     ` : ''}
 
                     <!-- 鷹架提示 2 (排除法則) -->
                     ${!hasAnswered && (hints.includes(2) || hints.includes('all')) ? `
-                      <div style="background:#fef3c7;border:1px solid #fde68a;padding:8px 12px;border-radius:6px;font-size:13px;color:#92400e;margin-top:6px">
+                      <div style="background:var(--wa-yamabuki-1);border:1px solid var(--wa-yamabuki-2);padding:8px 12px;border-radius:6px;font-size:13px;color:var(--wa-akane-7);margin-top:6px">
                         <strong>🔍 鷹架提示 2 (排除法則)：</strong> ${q.hint2}
                       </div>
                     ` : ''}
 
                     <!-- 完整詳解剖析 -->
                     ${!hasAnswered && (isSolutionOpen || hints.includes('all')) ? `
-                      <div style="background:#ecfdf5;border:1px solid #a7f3d0;padding:10px 14px;border-radius:6px;font-size:13px;color:#065f46;margin-top:6px">
+                      <div style="background:var(--wa-paper);border:1px solid var(--wa-wakatake-2);padding:10px 14px;border-radius:6px;font-size:13px;color:var(--wa-wakatake-7);margin-top:6px">
                         <strong>⭐ 精熟思維解析：</strong> ${q.solution}
                       </div>
                     ` : ''}
@@ -1300,12 +1300,12 @@ function curriculum108Page() {
 
             <!-- 8. 考場致命陷阱避雷指南 (Fatal Traps Radar) -->
             ${u.traps && u.traps.length > 0 ? `
-              <div style="background:#fff1f2;border:1px solid #fecdd3;border-radius:10px;padding:12px 16px;font-size:13px;color:#9f1239;margin-bottom:14px">
+              <div style="background:var(--wa-wash);border:1px solid var(--wa-sakura-2);border-radius:10px;padding:12px 16px;font-size:13px;color:var(--wa-sakura-7);margin-bottom:14px">
                 <strong style="font-size:14px">⚠️ 考場致命陷阱避雷指南：</strong>
                 <div style="margin-top:6px;line-height:1.6">
                   <span style="text-decoration:line-through;margin-right:8px">${u.traps[0].wrong}</span> ➔ 
-                  <strong style="color:#047857;margin-left:8px">${u.traps[0].correct}</strong>
-                  <div style="font-size:12px;color:#881337;margin-top:4px">
+                  <strong style="color:var(--wa-wakatake-7);margin-left:8px">${u.traps[0].correct}</strong>
+                  <div style="font-size:12px;color:var(--wa-sakura-9);margin-top:4px">
                     📌 <strong>失分診斷：</strong> ${u.traps[0].reason}
                   </div>
                 </div>
@@ -1314,11 +1314,11 @@ function curriculum108Page() {
 
             <!-- 9. 考前自主檢核清單 (Self-Regulated Mastery Checklist) -->
             ${u.checklist && u.checklist.length > 0 ? `
-              <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px;font-size:13px">
-                <strong style="color:#0f172a">📋 考前自主檢核清單：</strong>
+              <div style="background:var(--wa-paper);border:1px solid var(--wa-line);border-radius:8px;padding:10px 14px;font-size:13px">
+                <strong style="color:var(--wa-ink)">📋 考前自主檢核清單：</strong>
                 <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(min(100%, 260px), 1fr));gap:6px;margin-top:6px">
                   ${u.checklist.map(chk => `
-                    <label style="display:flex;align-items:center;gap:6px;color:#334155;cursor:pointer">
+                    <label style="display:flex;align-items:center;gap:6px;color:var(--wa-ink);cursor:pointer">
                       <input type="checkbox"> <span>${chk}</span>
                     </label>
                   `).join('')}
@@ -1396,28 +1396,28 @@ function sixthPage() {
         <div class="card" style="margin-bottom:20px">
           <div style="display:flex;justify-content:space-between;align-items:flex-start">
             <div>
-              <span class="chip" style="background:#e0e7ff;color:#3730a3;font-weight:700">${lesson.semesterZh}</span>
-              <span class="chip" style="background:#ecfdf5;color:#047857">${cleanText(lesson.indicator)}</span>
+              <span class="chip" style="background:var(--wa-line);color:var(--wa-ai-9);font-weight:700">${lesson.semesterZh}</span>
+              <span class="chip" style="background:var(--wa-paper);color:var(--wa-wakatake-7)">${cleanText(lesson.indicator)}</span>
               <h2 style="margin:8px 0">${lesson.title}</h2>
             </div>
-            <button class="btn small" style="background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe" data-print-handout="${lesson.semester === '6A' ? 'g6-s1' : 'g6-s2'}">
+            <button class="btn small" style="background:var(--wa-wash);color:var(--wa-ai-7);border:1px solid var(--wa-ai-2)" data-print-handout="${lesson.semester === '6A' ? 'g6-s1' : 'g6-s2'}">
               🖨️ A4講義列印
             </button>
           </div>
 
           <!-- 學習目標清單 -->
-          <div style="background:#f8fafc;padding:14px;border-radius:10px;margin:16px 0">
+          <div style="background:var(--wa-paper);padding:14px;border-radius:10px;margin:16px 0">
             <strong style="color:var(--text-primary);font-size:14px">🎯 本單元四大精熟目標：</strong>
-            <ol style="margin:8px 0 0 20px;padding:0;color:#334155;font-size:14px;line-height:1.7">
+            <ol style="margin:8px 0 0 20px;padding:0;color:var(--wa-ink);font-size:14px;line-height:1.7">
               ${lesson.objectives.map(o => `<li>${cleanText(o).replace(/^\d+\.\s*/, '')}</li>`).join('')}
             </ol>
           </div>
 
           <!-- 學習導引情境故事 -->
           ${lesson.contextStory ? `
-            <div style="background:#fffbeb;border:1px solid #fef3c7;padding:14px;border-radius:10px;margin-bottom:20px">
-              <strong style="color:#b45309">📖 生活情境導引：為什麼要學這個？</strong>
-              <p style="margin:6px 0 0;font-size:14px;color:#78350f;line-height:1.6;white-space:pre-line">${cleanText(lesson.contextStory)}</p>
+            <div style="background:var(--wa-paper);border:1px solid var(--wa-yamabuki-1);padding:14px;border-radius:10px;margin-bottom:20px">
+              <strong style="color:var(--wa-akane-7)">📖 生活情境導引：為什麼要學這個？</strong>
+              <p style="margin:6px 0 0;font-size:14px;color:var(--wa-akane-7);line-height:1.6;white-space:pre-line">${cleanText(lesson.contextStory)}</p>
             </div>
           ` : ''}
 
@@ -1428,7 +1428,7 @@ function sixthPage() {
                 <h3 style="margin:0 0 10px;color:var(--brand-dark);font-size:16px">
                   🔑 核心觀念 ${i + 1}：${c.title}
                 </h3>
-                <div style="font-size:14px;line-height:1.7;color:#334155;">
+                <div style="font-size:14px;line-height:1.7;color:var(--wa-ink);">
                   ${textBlocks(c.content)}
                 </div>
               </div>
@@ -1437,11 +1437,11 @@ function sixthPage() {
 
           <!-- 避雷指南 -->
           ${lesson.traps && lesson.traps.length > 0 ? `
-            <div style="margin-top:20px;background:#fff1f2;border:1px solid #fecdd3;border-radius:12px;padding:16px">
-              <h3 style="margin:0 0 10px;color:#9f1239;font-size:16px">⚠️ 學生常犯三大迷思概念與避雷指南</h3>
+            <div style="margin-top:20px;background:var(--wa-wash);border:1px solid var(--wa-sakura-2);border-radius:12px;padding:16px">
+              <h3 style="margin:0 0 10px;color:var(--wa-sakura-7);font-size:16px">⚠️ 學生常犯三大迷思概念與避雷指南</h3>
               <div style="display:grid;gap:10px">
                 ${lesson.traps.map(t => `
-                  <div style="background:var(--card-bg, #fff);padding:10px 14px;border-radius:8px;border:1px solid #ffe4e6;font-size:13px;line-height:1.6;white-space:pre-line;color:var(--text-primary)">
+                  <div style="background:var(--card-bg, var(--wa-card));padding:10px 14px;border-radius:8px;border:1px solid var(--wa-line);font-size:13px;line-height:1.6;white-space:pre-line;color:var(--text-primary)">
                     ${t}
                   </div>
                 `).join('')}
@@ -1464,7 +1464,7 @@ function sixthPage() {
               const userAns = sixthQuizAnswers[q.id];
               const isCorrect = userAns === q.answerIndex;
               return `
-                <div style="padding:14px;border:1px solid ${sixthQuizSubmitted ? (isCorrect ? '#10b981' : '#f43f5e') : 'var(--line)'};border-radius:10px;background:${sixthQuizSubmitted ? (isCorrect ? '#ecfdf5' : '#fff1f2') : 'var(--card-bg, #fff)'}">
+                <div style="padding:14px;border:1px solid ${sixthQuizSubmitted ? (isCorrect ? 'var(--wa-wakatake-5)' : 'var(--wa-akane-5)') : 'var(--line)'};border-radius:10px;background:${sixthQuizSubmitted ? (isCorrect ? 'var(--wa-paper)' : 'var(--wa-wash)') : 'var(--card-bg, var(--wa-card))'}">
                   <div style="font-weight:600;margin-bottom:8px">
                     ${idx + 1}. <span lang="en">${q.question}</span>
                   </div>
@@ -1478,7 +1478,7 @@ function sixthPage() {
                   ${sixthQuizSubmitted ? `
                     <div style="margin-top:10px;font-size:13px;padding:8px 12px;background:rgba(255,255,255,0.8);border-radius:6px">
                       <strong>${isCorrect ? '✅ 答對了！' : '❌ 答錯了！'}</strong>
-                      正解是：<strong style="color:#047857">${String.fromCharCode(65 + q.answerIndex)}) ${q.options[q.answerIndex]}</strong><br>
+                      正解是：<strong style="color:var(--wa-wakatake-7)">${String.fromCharCode(65 + q.answerIndex)}) ${q.options[q.answerIndex]}</strong><br>
                       ${q.explanation}
                     </div>
                   ` : ''}
@@ -1492,14 +1492,14 @@ function sixthPage() {
       <!-- 右側：速記筆記與語音朗讀 -->
       <div>
         <!-- 考前 10 分鐘速記筆記卡 -->
-        <div class="card" style="margin-bottom:20px;background:var(--paper, #f8fafc)">
+        <div class="card" style="margin-bottom:20px;background:var(--paper, var(--wa-paper))">
           <h3 style="margin:0 0 12px;color:var(--brand-dark)">📌 考前 10 分鐘速記筆記</h3>
           ${sixthNotePoints(notes).length ? `
             <div style="display:grid;gap:12px">
               ${sixthNotePoints(notes).map(p => `
-                <div style="background:var(--card-bg, #fff);padding:10px 12px;border-radius:8px;border:1px solid var(--line, #e2e8f0);font-size:13px">
-                  <strong style="color:#1d4ed8;display:block;margin-bottom:4px">${p.title}</strong>
-                  <div style="color:var(--text-muted, #334155);white-space:pre-line">${p.summary}</div>
+                <div style="background:var(--card-bg, var(--wa-card));padding:10px 12px;border-radius:8px;border:1px solid var(--line, var(--wa-line));font-size:13px">
+                  <strong style="color:var(--wa-ai-7);display:block;margin-bottom:4px">${p.title}</strong>
+                  <div style="color:var(--text-muted, var(--wa-ink));white-space:pre-line">${p.summary}</div>
                 </div>
               `).join('')}
             </div>
@@ -1512,13 +1512,13 @@ function sixthPage() {
           ${sixthAudioLines(audio).length ? `
             <div style="display:grid;gap:8px">
               ${sixthAudioLines(audio).map((d, di) => `
-                <div style="padding:10px;border-radius:8px;background:#f1f5f9;font-size:13px">
+                <div style="padding:10px;border-radius:8px;background:var(--wa-wash);font-size:13px">
                   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-                    <strong style="color:#475569">${d.speaker}:</strong>
+                    <strong style="color:var(--wa-text)">${d.speaker}:</strong>
                     <button class="btn small quiet" data-speak-sentence="${esc(d.en)}">🔊 朗讀</button>
                   </div>
-                  <div style="color:#1e293b;font-weight:500" lang="en">${d.en}</div>
-                  <div style="color:#64748b;font-size:12px;margin-top:2px">${d.zh}</div>
+                  <div style="color:var(--wa-ink);font-weight:500" lang="en">${d.en}</div>
+                  <div style="color:var(--wa-muted);font-size:12px;margin-top:2px">${d.zh}</div>
                 </div>
               `).join('')}
             </div>
@@ -1718,18 +1718,18 @@ function archPage() {
         <h2 style="margin:0 0 12px">五大核心時態與被動語態矩陣</h2>
         <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr));gap:16px">
           ${(archTenseModules || []).map(m => `
-            <div style="border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--paper, #f8fafc)">
+            <div style="border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--paper, var(--wa-paper))">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-                <strong style="font-size:16px;color:#1e3a8a">${m.nameZh} (${m.nameEn})</strong>
+                <strong style="font-size:16px;color:var(--wa-ai-9)">${m.nameZh} (${m.nameEn})</strong>
                 <span class="chip" style="font-size:11px">${m.badge}</span>
               </div>
-              <div style="background:var(--card-bg, #fff);padding:8px 10px;border-radius:6px;border:1px solid var(--line, #e2e8f0);font-family:monospace;font-weight:700;color:#2563eb;margin-bottom:8px">
+              <div style="background:var(--card-bg, var(--wa-card));padding:8px 10px;border-radius:6px;border:1px solid var(--line, var(--wa-line));font-family:monospace;font-weight:700;color:var(--wa-ai-7);margin-bottom:8px">
                 公式：${m.formula}
               </div>
-              <p style="font-size:13px;color:var(--text-muted, #475569);margin:0 0 10px">${m.description}</p>
+              <p style="font-size:13px;color:var(--text-muted, var(--wa-text));margin:0 0 10px">${m.description}</p>
               <div style="display:grid;gap:4px">
                 ${(m.rules || []).slice(0, 2).map(r => `
-                  <div style="font-size:12px;color:var(--text-primary, #334155);background:var(--tag-bg, #f1f5f9);padding:6px 8px;border-radius:4px">
+                  <div style="font-size:12px;color:var(--text-primary, var(--wa-ink));background:var(--tag-bg, var(--wa-wash));padding:6px 8px;border-radius:4px">
                     • <strong>${r.title}</strong>：${r.desc ?? r.content ?? ''}
                   </div>
                 `).join('')}
@@ -1745,20 +1745,20 @@ function archPage() {
         <h2 style="margin:0 0 12px">複合句三大核心支柱 (Complex Sentences Pillars)</h2>
         <div style="display:grid;gap:16px">
           ${(archSentencePillars || []).map(p => `
-            <div style="border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--paper, #f8fafc)">
+            <div style="border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--paper, var(--wa-paper))">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-                <h3 style="margin:0;color:#1e40af;font-size:17px">${p.nameZh ?? p.title} (${p.nameEn ?? p.titleEn})</h3>
-                <span class="chip" style="background:#e0e7ff;color:#3730a3">${p.badge}</span>
+                <h3 style="margin:0;color:var(--wa-ai-7);font-size:17px">${p.nameZh ?? p.title} (${p.nameEn ?? p.titleEn})</h3>
+                <span class="chip" style="background:var(--wa-line);color:var(--wa-ai-9)">${p.badge}</span>
               </div>
-              <p style="font-size:14px;color:var(--text-primary, #334155);margin:0 0 10px">${p.description}</p>
-              <div style="background:var(--card-bg, #fff);padding:10px 14px;border-radius:8px;border:1px solid var(--line-strong, #cbd5e1);font-family:monospace;margin-bottom:10px;overflow-x:auto">
+              <p style="font-size:14px;color:var(--text-primary, var(--wa-ink));margin:0 0 10px">${p.description}</p>
+              <div style="background:var(--card-bg, var(--wa-card));padding:10px 14px;border-radius:8px;border:1px solid var(--line-strong, var(--wa-line-strong));font-family:monospace;margin-bottom:10px;overflow-x:auto">
                 <strong>結構公式：</strong> ${p.formula}
               </div>
               <div style="display:grid;gap:4px;margin-bottom:8px">
-                ${(p.rules || []).map(r => `<div style="font-size:13px;color:var(--text-primary, #334155)">• <strong>${r.title}</strong>：${r.desc ?? ''}</div>`).join('')}
+                ${(p.rules || []).map(r => `<div style="font-size:13px;color:var(--text-primary, var(--wa-ink))">• <strong>${r.title}</strong>：${r.desc ?? ''}</div>`).join('')}
               </div>
-              ${(p.examples || []).slice(0, 2).map(x => `<p style="font-size:13px;margin:4px 0"><span lang="en">${x.en}</span> <button class="btn small quiet" data-speak-sentence="${esc(x.en)}" aria-label="朗讀例句">🔊</button><br><span style="color:var(--text-muted, #475569)">${x.zh}</span></p>`).join('')}
-              ${p.punctuationRule ? `<div style="font-size:13px;color:var(--text-muted, #475569)"><strong>標點規則：</strong>${p.punctuationRule}</div>` : ''}
+              ${(p.examples || []).slice(0, 2).map(x => `<p style="font-size:13px;margin:4px 0"><span lang="en">${x.en}</span> <button class="btn small quiet" data-speak-sentence="${esc(x.en)}" aria-label="朗讀例句">🔊</button><br><span style="color:var(--text-muted, var(--wa-text))">${x.zh}</span></p>`).join('')}
+              ${p.punctuationRule ? `<div style="font-size:13px;color:var(--text-muted, var(--wa-text))"><strong>標點規則：</strong>${p.punctuationRule}</div>` : ''}
             </div>
           `).join('')}
         </div>
@@ -1770,16 +1770,16 @@ function archPage() {
         <h2 style="margin:0 0 12px">八大詞性與字尾衍生構詞法</h2>
         <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(min(100%, 280px), 1fr));gap:14px">
           ${(archPartsOfSpeech || []).map(pos => `
-            <div style="border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--card-bg, #fff)">
+            <div style="border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--card-bg, var(--wa-card))">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-                <strong style="color:var(--ink, #0f172a);font-size:15px">${pos.nameZh}</strong>
-                <span class="chip" style="background:#e0e7ff;color:#3730a3">${pos.nameEn}</span>
+                <strong style="color:var(--ink, var(--wa-ink));font-size:15px">${pos.nameZh}</strong>
+                <span class="chip" style="background:var(--wa-line);color:var(--wa-ai-9)">${pos.nameEn}</span>
               </div>
-              <p style="font-size:13px;color:var(--text-muted, #475569);margin:0 0 8px">${pos.definition ?? pos.role ?? ''}${pos.analogy ? `<br>${pos.analogy}` : ''}</p>
-              <div style="display:grid;gap:4px;font-size:12px;color:var(--text-primary, #334155)">
+              <p style="font-size:13px;color:var(--text-muted, var(--wa-text));margin:0 0 8px">${pos.definition ?? pos.role ?? ''}${pos.analogy ? `<br>${pos.analogy}` : ''}</p>
+              <div style="display:grid;gap:4px;font-size:12px;color:var(--text-primary, var(--wa-ink))">
                 ${(pos.types || []).map(t => `<div>• <strong>${t.title}</strong>：${t.desc}</div>`).join('')}
               </div>
-              ${pos.examples?.[0] ? `<p style="font-size:12px;margin:8px 0 0;color:#2563eb"><span lang="en">${pos.examples[0].en}</span><br>${pos.examples[0].zh}</p>` : ''}
+              ${pos.examples?.[0] ? `<p style="font-size:12px;margin:8px 0 0;color:var(--wa-ai-7)"><span lang="en">${pos.examples[0].en}</span><br>${pos.examples[0].zh}</p>` : ''}
             </div>
           `).join('')}
         </div>
@@ -1791,13 +1791,13 @@ function archPage() {
         <h2 style="margin:0 0 12px">KK 音標發音符號體系與查字典核心代碼</h2>
         <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(min(100%, 220px), 1fr));gap:12px">
           ${(archPhoneticItems || []).map(ph => `
-            <div style="border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--paper, #f8fafc)">
+            <div style="border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--paper, var(--wa-paper))">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-                <span style="font-size:20px;font-family:monospace;font-weight:700;color:#2563eb">[${ph.ipa ?? ph.sym}]</span>
+                <span style="font-size:20px;font-family:monospace;font-weight:700;color:var(--wa-ai-7)">[${ph.ipa ?? ph.sym}]</span>
                 <span class="chip" style="font-size:11px">${ph.type === 'vowel' ? '母音' : ph.type === 'consonant' ? '子音' : ph.type}・${ph.name ?? ''}</span>
               </div>
-              <div style="font-size:12px;color:var(--text-muted, #475569);margin-bottom:6px">${ph.desc ?? ph.tip ?? ''}</div>
-              <div style="background:var(--card-bg, #fff);padding:4px 8px;border-radius:4px;font-size:12px;color:var(--text-primary, #334155);display:flex;justify-content:space-between;align-items:center;gap:6px">
+              <div style="font-size:12px;color:var(--text-muted, var(--wa-text));margin-bottom:6px">${ph.desc ?? ph.tip ?? ''}</div>
+              <div style="background:var(--card-bg, var(--wa-card));padding:4px 8px;border-radius:4px;font-size:12px;color:var(--text-primary, var(--wa-ink));display:flex;justify-content:space-between;align-items:center;gap:6px">
                 <span>例字：<strong lang="en">${ph.examples ? ph.examples.join(', ') : ph.word}</strong> ${ph.kk ?? ''} ${ph.zh ?? ''}</span>
                 ${ph.word ? `<button class="btn small quiet" data-speak-word="${esc(ph.word)}" aria-label="朗讀 ${esc(ph.word)}">🔊</button>` : ''}
               </div>
@@ -1806,7 +1806,7 @@ function archPage() {
         </div>
         <h3 style="margin:18px 0 8px">查字典常見代碼</h3>
         <div style="display:grid;gap:6px">
-          ${(archDictCodes || []).map(c => `<div style="font-size:13px"><strong style="font-family:monospace;color:#2563eb">${c.code}</strong> ${c.title}：${c.desc}</div>`).join('')}
+          ${(archDictCodes || []).map(c => `<div style="font-size:13px"><strong style="font-family:monospace;color:var(--wa-ai-7)">${c.code}</strong> ${c.title}：${c.desc}</div>`).join('')}
         </div>
       </div>
     ` : ''}
@@ -1834,12 +1834,12 @@ function archPage() {
             .filter(w => !q || w.en.toLowerCase().includes(q) || w.zh.includes(q));
           return words.length ? `<div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(min(100%, 220px), 1fr));gap:10px">
           ${words.map(w => `
-            <div style="border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--card-bg, #fff);display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <div style="border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--card-bg, var(--wa-card));display:flex;justify-content:space-between;align-items:center;gap:8px">
               <div>
-                <strong style="color:var(--ink, #0f172a)" lang="en">${w.en ?? w.word}</strong>
-                <span style="font-size:11px;color:var(--text-muted, #64748b);margin-left:4px">${w.kk ?? w.pos ?? ''}</span>
-                <div style="font-size:12px;color:var(--text-muted, #475569)">${w.zh}</div>
-                ${w.ex ? `<div style="font-size:12px;color:var(--text-muted, #64748b)" lang="en">${w.ex}</div>` : ''}
+                <strong style="color:var(--ink, var(--wa-ink))" lang="en">${w.en ?? w.word}</strong>
+                <span style="font-size:11px;color:var(--text-muted, var(--wa-muted));margin-left:4px">${w.kk ?? w.pos ?? ''}</span>
+                <div style="font-size:12px;color:var(--text-muted, var(--wa-text))">${w.zh}</div>
+                ${w.ex ? `<div style="font-size:12px;color:var(--text-muted, var(--wa-muted))" lang="en">${w.ex}</div>` : ''}
               </div>
               <button class="btn small quiet" data-speak-word="${esc(w.en ?? w.word)}" aria-label="朗讀 ${esc(w.en ?? w.word)}">🔊</button>
             </div>
@@ -1854,16 +1854,16 @@ function archPage() {
         ${archSemesters.map(sem => `
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-              <h3 style="margin:0;color:#1e3a8a">${sem.semesterTitle ?? sem.title}</h3>
+              <h3 style="margin:0;color:var(--wa-ai-9)">${sem.semesterTitle ?? sem.title}</h3>
               <button class="btn small primary" data-print-handout="${sem.id}">🖨️ 列印學期複習手冊</button>
             </div>
-            <p style="font-size:14px;color:var(--text-primary, #334155);margin:0 0 6px"><strong>${sem.subtitle ?? ''}</strong></p>
-            <p style="font-size:13px;color:var(--text-muted, #475569);margin:0 0 12px">${sem.curriculumScope ?? sem.description ?? ''}</p>
+            <p style="font-size:14px;color:var(--text-primary, var(--wa-ink));margin:0 0 6px"><strong>${sem.subtitle ?? ''}</strong></p>
+            <p style="font-size:13px;color:var(--text-muted, var(--wa-text));margin:0 0 12px">${sem.curriculumScope ?? sem.description ?? ''}</p>
             <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(min(100%, 280px), 1fr));gap:12px">
               ${sem.chapters.map(c => `
-                <div style="background:var(--paper, #f8fafc);padding:12px;border-radius:8px;border:1px solid var(--line, #e2e8f0)">
-                  <strong style="font-size:14px;color:var(--ink, #0f172a)">第 ${c.chapterNo} 章　${c.title}</strong>
-                  <div style="font-size:12px;color:var(--text-muted, #475569);margin-top:4px">${(c.coreConcepts || []).map(x => x.heading).join('、')}</div>
+                <div style="background:var(--paper, var(--wa-paper));padding:12px;border-radius:8px;border:1px solid var(--line, var(--wa-line))">
+                  <strong style="font-size:14px;color:var(--ink, var(--wa-ink))">第 ${c.chapterNo} 章　${c.title}</strong>
+                  <div style="font-size:12px;color:var(--text-muted, var(--wa-text));margin-top:4px">${(c.coreConcepts || []).map(x => x.heading).join('、')}</div>
                 </div>
               `).join('')}
             </div>
@@ -1915,32 +1915,32 @@ function handoutsPage() {
           ${t.title.split(' ')[0]} ${t.title.split(' ')[1]}
         </button>
       `).join('')}
-      <button class="btn primary" onclick="window.print()" style="margin-left:auto;white-space:nowrap;background:#059669">
+      <button class="btn primary" onclick="window.print()" style="margin-left:auto;white-space:nowrap;background:var(--wa-wakatake-solid)">
         🖨️ 列印當前講義 (Ctrl + P)
       </button>
     </div>
 
     <!-- A4 講義預覽區域 (Print Sheet) -->
-    <div class="print-sheet" style="background:#fff;border:1px solid #cbd5e1;padding:32px 36px;border-radius:12px;box-shadow:var(--shadow-md);max-width:900px;margin:0 auto">
+    <div class="print-sheet" style="background:var(--wa-card);border:1px solid var(--wa-line-strong);padding:32px 36px;border-radius:12px;box-shadow:var(--shadow-md);max-width:900px;margin:0 auto">
       <!-- 官方講義專屬抬頭 -->
-      <div style="border-bottom:2px solid #091e32;padding-bottom:14px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:flex-end">
+      <div style="border-bottom:2px solid var(--wa-ink);padding-bottom:14px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:flex-end">
         <div>
-          <div style="font-size:12px;font-weight:700;color:#64748b;letter-spacing:1px;text-transform:uppercase">English Quest 英語文自學複習手冊 · 原創整理</div>
-          <h2 style="margin:6px 0 0;font-size:22px;color:#091e32">${currentTermObj.title}</h2>
+          <div style="font-size:12px;font-weight:700;color:var(--wa-muted);letter-spacing:1px;text-transform:uppercase">English Quest 英語文自學複習手冊 · 原創整理</div>
+          <h2 style="margin:6px 0 0;font-size:22px;color:var(--wa-ink)">${currentTermObj.title}</h2>
         </div>
-        <div style="text-align:right;font-size:12px;color:#475569">
+        <div style="text-align:right;font-size:12px;color:var(--wa-text)">
           班級：________ 座號：____ 姓名：____________
         </div>
       </div>
 
       <!-- 段考重點考核範疇 -->
-      <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:13px;color:#1e40af">
+      <div style="background:var(--wa-wash);border:1px solid var(--wa-ai-2);border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:13px;color:var(--wa-ai-7)">
         <strong>🎯 本學期段考/大考考核主軸：</strong> ${targetSem.examFocus}
       </div>
 
       <!-- 考前 10 分鐘必備檢核清單 (Checklist) -->
-      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:14px 18px;margin-bottom:20px">
-        <strong style="color:#0f172a;font-size:14px">✅ 考前 10 分鐘必備核心檢核清單 (Checklist)：</strong>
+      <div style="background:var(--wa-paper);border:1px solid var(--wa-line);border-radius:8px;padding:14px 18px;margin-bottom:20px">
+        <strong style="color:var(--wa-ink);font-size:14px">✅ 考前 10 分鐘必備核心檢核清單 (Checklist)：</strong>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;font-size:13px">
           ${targetSem.units.flatMap(u => u.checklist || []).slice(0, 8).map((chk, ci) => `
             <div><input type="checkbox"> ${ci + 1}. ${chk}</div>
@@ -1950,21 +1950,21 @@ function handoutsPage() {
 
       <!-- 名師核心公式速記表 -->
       <div style="margin-bottom:20px">
-        <h3 style="margin:0 0 10px;font-size:16px;color:#1e3a8a;border-left:4px solid #2563eb;padding-left:8px">📐 本學期核心語法公式大公開</h3>
+        <h3 style="margin:0 0 10px;font-size:16px;color:var(--wa-ai-9);border-left:4px solid var(--wa-ai-7);padding-left:8px">📐 本學期核心語法公式大公開</h3>
         <table style="width:100%;border-collapse:collapse;font-size:13px">
           <thead>
-            <tr style="background:#eff6ff;color:#1e40af;text-align:left">
-              <th style="padding:8px 12px;border:1px solid #bfdbfe;width:25%">單元模組</th>
-              <th style="padding:8px 12px;border:1px solid #bfdbfe;width:40%">核心公式 / 語法規則</th>
-              <th style="padding:8px 12px;border:1px solid #bfdbfe;width:35%">經典例句</th>
+            <tr style="background:var(--wa-wash);color:var(--wa-ai-7);text-align:left">
+              <th style="padding:8px 12px;border:1px solid var(--wa-ai-2);width:25%">單元模組</th>
+              <th style="padding:8px 12px;border:1px solid var(--wa-ai-2);width:40%">核心公式 / 語法規則</th>
+              <th style="padding:8px 12px;border:1px solid var(--wa-ai-2);width:35%">經典例句</th>
             </tr>
           </thead>
           <tbody>
             ${targetSem.units.flatMap(u => (u.concepts || []).map(c => `
               <tr>
-                <td style="padding:8px 12px;border:1px solid #e2e8f0;font-weight:600">${u.unitNo}: ${c.title}</td>
-                <td style="padding:8px 12px;border:1px solid #e2e8f0;color:#047857;font-weight:700;font-family:monospace">${c.formula || '依規範結構展開'}</td>
-                <td style="padding:8px 12px;border:1px solid #e2e8f0;color:#334155" lang="en">${c.example || ''}</td>
+                <td style="padding:8px 12px;border:1px solid var(--wa-line);font-weight:600">${u.unitNo}: ${c.title}</td>
+                <td style="padding:8px 12px;border:1px solid var(--wa-line);color:var(--wa-wakatake-7);font-weight:700;font-family:monospace">${c.formula || '依規範結構展開'}</td>
+                <td style="padding:8px 12px;border:1px solid var(--wa-line);color:var(--wa-ink)" lang="en">${c.example || ''}</td>
               </tr>
             `)).slice(0, 10).join('')}
           </tbody>
@@ -1973,12 +1973,12 @@ function handoutsPage() {
 
       <!-- 核心語音字彙表 (帶音標) -->
       <div style="margin-bottom:20px">
-        <h3 style="margin:0 0 10px;font-size:16px;color:#0f766e;border-left:4px solid #0d9488;padding-left:8px">🔤 必背核心字彙與音標</h3>
+        <h3 style="margin:0 0 10px;font-size:16px;color:var(--wa-asagi-7);border-left:4px solid var(--wa-asagi-5);padding-left:8px">🔤 必背核心字彙與音標</h3>
         <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px;font-size:12px;overflow-wrap:anywhere">
           ${targetSem.units.flatMap(u => u.phonicsVocab || []).slice(0, 15).map(v => `
-            <div style="background:#f0fdfa;border:1px solid #ccfbf1;padding:6px 10px;border-radius:6px">
-              <strong lang="en">${v.word}</strong> <span style="font-family:monospace;color:#0f766e">${v.ipa}</span>
-              <div style="color:#475569">${v.pos} ${v.zh}</div>
+            <div style="background:var(--wa-paper);border:1px solid var(--wa-asagi-1);padding:6px 10px;border-radius:6px">
+              <strong lang="en">${v.word}</strong> <span style="font-family:monospace;color:var(--wa-asagi-7)">${v.ipa}</span>
+              <div style="color:var(--wa-text)">${v.pos} ${v.zh}</div>
             </div>
           `).join('')}
         </div>
@@ -1986,13 +1986,13 @@ function handoutsPage() {
 
       <!-- 考場致命陷阱避雷指南 -->
       <div>
-        <h3 style="margin:0 0 10px;font-size:16px;color:#9f1239;border-left:4px solid #e11d48;padding-left:8px">⚠️ 考場致命陷阱避雷清單</h3>
+        <h3 style="margin:0 0 10px;font-size:16px;color:var(--wa-sakura-7);border-left:4px solid var(--wa-akane-5);padding-left:8px">⚠️ 考場致命陷阱避雷清單</h3>
         <div style="display:grid;gap:8px">
           ${targetSem.units.flatMap(u => u.traps || []).slice(0, 4).map(t => `
-            <div style="background:#fff1f2;border:1px solid #fecdd3;padding:10px 14px;border-radius:8px;font-size:12px">
-              <span style="text-decoration:line-through;color:#e11d48">${t.wrong}</span> ➔ 
-              <strong style="color:#047857">${t.correct}</strong>
-              <div style="color:#881337;margin-top:2px">${t.reason}</div>
+            <div style="background:var(--wa-wash);border:1px solid var(--wa-sakura-2);padding:10px 14px;border-radius:8px;font-size:12px">
+              <span style="text-decoration:line-through;color:var(--wa-akane-5)">${t.wrong}</span> ➔ 
+              <strong style="color:var(--wa-wakatake-7)">${t.correct}</strong>
+              <div style="color:var(--wa-sakura-9);margin-top:2px">${t.reason}</div>
             </div>
           `).join('')}
         </div>
@@ -2449,11 +2449,11 @@ function progress() {
         <div style="font-size:13px;color:var(--text-muted);margin-top:4px">✨ 累計經驗值 (XP)</div>
       </div>
       <div class="card" style="text-align:center">
-        <div style="font-size:32px;font-weight:800;color:#2563eb">${summary.masteredCount}</div>
+        <div style="font-size:32px;font-weight:800;color:var(--wa-ai-7)">${summary.masteredCount}</div>
         <div style="font-size:13px;color:var(--text-muted);margin-top:4px">⭐ 已精熟單元 (共 61 單元)</div>
       </div>
       <div class="card" style="text-align:center">
-        <div style="font-size:32px;font-weight:800;color:#f59e0b">${summary.streak} 天</div>
+        <div style="font-size:32px;font-weight:800;color:var(--wa-yamabuki-3)">${summary.streak} 天</div>
         <div style="font-size:13px;color:var(--text-muted);margin-top:4px">🔥 連續學習天數</div>
       </div>
     </div>
@@ -2466,12 +2466,12 @@ function progress() {
         ${JUNYI_BADGES.map(b => {
           const unlocked = junyi.data.earnedBadges.includes(b.id);
           return `
-            <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;background:${unlocked ? '#ecfdf5' : '#f8fafc'};border:1px solid ${unlocked ? '#a7f3d0' : '#e2e8f0'}">
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;background:${unlocked ? 'var(--wa-paper)' : 'var(--wa-paper)'};border:1px solid ${unlocked ? 'var(--wa-wakatake-2)' : 'var(--wa-line)'}">
               <span style="font-size:28px">${b.icon}</span>
               <div>
-                <strong style="color:${unlocked ? '#047857' : '#64748b'}">${b.title}</strong>
-                <div style="font-size:12px;color:#94a3b8;margin-top:2px">${b.desc}</div>
-                <div style="font-size:11px;color:${unlocked ? '#10b981' : '#cbd5e1'};margin-top:2px">
+                <strong style="color:${unlocked ? 'var(--wa-wakatake-7)' : 'var(--wa-muted)'}">${b.title}</strong>
+                <div style="font-size:12px;color:var(--wa-faint);margin-top:2px">${b.desc}</div>
+                <div style="font-size:11px;color:${unlocked ? 'var(--wa-wakatake-5)' : 'var(--wa-line-strong)'};margin-top:2px">
                   ${unlocked ? '✨ 已解鎖' : `需達到 ${b.reqXp} XP`}
                 </div>
               </div>

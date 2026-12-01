@@ -142,49 +142,49 @@ export function renderExamDrillSuite(cid) {
   const accPercent = st.totalAttempted ? Math.round((st.totalCorrect / st.totalAttempted) * 100) : 0;
 
   return `
-    <section class="card lesson-drill-suite" style="margin-top:24px;border:2px solid ${themeColor};border-radius:12px;padding:20px;background:#ffffff;box-shadow:0 4px 14px rgba(0,0,0,0.05)">
+    <section class="card lesson-drill-suite" style="margin-top:24px;border:2px solid ${themeColor};border-radius:12px;padding:20px;background:var(--wa-card);box-shadow:0 4px 14px rgba(0,0,0,0.05)">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
         <div>
           <div style="display:flex;align-items:center;gap:8px">
-            <h3 style="margin:0;font-size:18px;color:#0f172a">
+            <h3 style="margin:0;font-size:18px;color:var(--wa-ink)">
               ${e(meta.title)}
             </h3>
             <span class="pill" style="font-size:11px;background:${themeLight};color:${themeColor};font-weight:700">
               ${e(meta.badge)}
             </span>
           </div>
-          <p style="margin:4px 0 0;font-size:13px;color:#64748b">
+          <p style="margin:4px 0 0;font-size:13px;color:var(--wa-muted)">
             精選題型演練，即時核對作答、揭示提示與詳解，可依題型抽取練習題；資料有重複，實際題面數以題庫頁為準。
           </p>
         </div>
-        <div style="font-size:12px;color:#334155;background:#f8fafc;padding:6px 14px;border-radius:8px;border:1px solid #e2e8f0">
+        <div style="font-size:12px;color:var(--wa-ink);background:var(--wa-paper);padding:6px 14px;border-radius:8px;border:1px solid var(--wa-line)">
           📊 實戰累積：已練習 <strong>${st.totalAttempted}</strong> 題 · 正確率 <strong>${accPercent}%</strong> (${st.totalCorrect}/${st.totalAttempted})
         </div>
       </div>
 
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px" aria-label="題型篩選">
         ${types.map(t => `
-          <button type="button" class="btn ${st.activeType === t.id ? 'primary' : 'quiet'}" data-drill-type="${t.id}" data-drill-exam="${cid}" style="font-size:12px;padding:5px 12px;border-radius:20px;border:${st.activeType === t.id ? 'none' : '1px solid #cbd5e1'}">
+          <button type="button" class="btn ${st.activeType === t.id ? 'primary' : 'quiet'}" data-drill-type="${t.id}" data-drill-exam="${cid}" style="font-size:12px;padding:5px 12px;border-radius:20px;border:${st.activeType === t.id ? 'none' : '1px solid var(--wa-line-strong)'}">
             ${e(t.label)}
           </button>
         `).join('')}
       </div>
 
-      <div class="drill-question-card" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:16px;margin-bottom:16px">
+      <div class="drill-question-card" style="background:var(--wa-paper);border:1px solid var(--wa-line);border-radius:10px;padding:16px;margin-bottom:16px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px">
-          <span class="pill" style="font-size:11px;background:#e0e7ff;color:#3730a3;font-weight:700">
+          <span class="pill" style="font-size:11px;background:var(--wa-line);color:var(--wa-ai-9);font-weight:700">
             ${e(q.subtopic || (cid === 'gre' ? 'GRE Verbal Reasoning' : 'GMAT Critical Reasoning'))}
           </span>
-          <span style="font-size:11px;color:#94a3b8">真題編號：#${e(q.id)}</span>
+          <span style="font-size:11px;color:var(--wa-faint)">真題編號：#${e(q.id)}</span>
         </div>
 
         ${q.passage ? `
-          <div class="drill-passage" style="background:#ffffff;border-left:4px solid #3b82f6;padding:12px 16px;border-radius:6px;margin-bottom:12px;font-size:13.5px;line-height:1.65;color:#1e293b;white-space:pre-wrap">
+          <div class="drill-passage" style="background:var(--wa-card);border-left:4px solid var(--wa-ai-5);padding:12px 16px;border-radius:6px;margin-bottom:12px;font-size:13.5px;line-height:1.65;color:var(--wa-ink);white-space:pre-wrap">
             ${e(q.passage)}
           </div>
         ` : ''}
 
-        <div style="font-size:15px;font-weight:600;color:#0f172a;line-height:1.6;margin-bottom:14px">
+        <div style="font-size:15px;font-weight:600;color:var(--wa-ink);line-height:1.6;margin-bottom:14px">
           ${isMulti ? '【六選二·雙選等價題】' : ''}${e(q.prompt)}
         </div>
 
@@ -231,22 +231,22 @@ export function renderExamDrillSuite(cid) {
             <button type="button" class="btn primary small" data-drill-submit-multi="true" data-drill-exam="${cid}" ${isAnswered || (st.pendingMulti || []).length !== 2 ? 'disabled' : ''} style="padding:8px 16px">
               提交雙選答案 (已選 ${(st.pendingMulti || []).length}/2)
             </button>
-            <span style="font-size:12px;color:#64748b">請恰好勾選 2 個符合題意且填入後語意完全等價之選項。</span>
+            <span style="font-size:12px;color:var(--wa-muted)">請恰好勾選 2 個符合題意且填入後語意完全等價之選項。</span>
           </div>
         ` : ''}
       </div>
 
       ${isAnswered ? `
-        <div style="background:${isCorrect ? '#ecfdf5' : '#fef2f2'};border:1px solid ${isCorrect ? '#86efac' : '#fecaca'};border-radius:8px;padding:12px 16px;margin-bottom:14px">
+        <div style="background:${isCorrect ? 'var(--wa-paper)' : 'var(--wa-wash)'};border:1px solid ${isCorrect ? 'var(--wa-wakatake-2)' : 'var(--wa-akane-2)'};border-radius:8px;padding:12px 16px;margin-bottom:14px">
           <div style="display:flex;align-items:center;gap:8px">
             <span style="font-size:20px">${isCorrect ? '🎉' : '⚠️'}</span>
-            <strong style="color:${isCorrect ? '#15803d' : '#b91c1c'};font-size:14px">
+            <strong style="color:${isCorrect ? 'var(--wa-wakatake-7)' : 'var(--wa-akane-7)'};font-size:14px">
               ${isCorrect ? '答對了！恭喜精準掌握此題型之邏輯結構！(+15 XP)' : '答案需要修正 — 已自動展開錯題破題診斷與深度解析'}
             </strong>
           </div>
-          <div style="font-size:13px;color:#334155;margin-top:6px">
+          <div style="font-size:13px;color:var(--wa-ink);margin-top:6px">
             正解：<strong>${e(correctLabel)}</strong>
-            ${!isCorrect && q.hint ? `<div style="margin-top:4px;color:#991b1b">🔍 <strong>錯題關鍵診斷：</strong>${e(q.hint)}</div>` : ''}
+            ${!isCorrect && q.hint ? `<div style="margin-top:4px;color:var(--wa-akane-7)">🔍 <strong>錯題關鍵診斷：</strong>${e(q.hint)}</div>` : ''}
           </div>
         </div>
       ` : ''}
@@ -264,13 +264,13 @@ export function renderExamDrillSuite(cid) {
       </div>
 
       ${st.showHint && q.hint ? `
-        <div class="drill-hint-box" style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:12px 16px;margin-top:12px;font-size:13px;color:#92400e;line-height:1.5">
+        <div class="drill-hint-box" style="background:var(--wa-paper);border:1px solid var(--wa-yamabuki-2);border-radius:8px;padding:12px 16px;margin-top:12px;font-size:13px;color:var(--wa-akane-7);line-height:1.5">
           <strong>💡 破題思考指引：</strong>${e(q.hint)}
         </div>
       ` : ''}
 
       ${(st.showExplain || (isAnswered && !isCorrect)) && q.explain ? `
-        <div class="drill-explain-box" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:14px 18px;margin-top:12px;font-size:13px;color:#1e40af;line-height:1.65;white-space:pre-wrap">
+        <div class="drill-explain-box" style="background:var(--wa-wash);border:1px solid var(--wa-ai-2);border-radius:8px;padding:14px 18px;margin-top:12px;font-size:13px;color:var(--wa-ai-7);line-height:1.65;white-space:pre-wrap">
           <strong>📖 深度破題思維與邏輯解析：</strong>\n${e(q.explain)}
         </div>
       ` : ''}
