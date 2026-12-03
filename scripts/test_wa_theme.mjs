@@ -58,3 +58,32 @@ test('toggle shares the reading-settings key and offers exactly white and black'
   assert.match(read('theme.css'), /--wa-paper:#fbfaf7/);
   assert.match(read('theme.css'), /--wa-paper:#121314/);
 });
+
+test('brand: every page uses the ensō favicon, and manifest icons exist at their stated sizes', async () => {
+  const { existsSync } = await import('node:fs');
+  for (const page of pages) {
+    const html = read(page);
+    const m = html.match(/<link rel="icon" type="image\/svg\+xml" href="([^"]+)">/);
+    assert.ok(m, `${page}: svg favicon link`);
+    assert.ok(existsSync(new URL(m[1], new URL(page, dist))), `${page}: ${m[1]} exists`);
+    assert.match(html, /rel="apple-touch-icon" href="[^"]*brand\/apple-touch-icon\.png"/, `${page}: apple touch icon`);
+  }
+  const manifest = JSON.parse(read('manifest.webmanifest'));
+  for (const icon of manifest.icons) {
+    const buf = readFileSync(new URL(icon.src, dist));
+    if (icon.type === 'image/png') {
+      const [w, h] = [buf.readUInt32BE(16), buf.readUInt32BE(20)];
+      assert.equal(`${w}x${h}`, icon.sizes, `${icon.src} is ${icon.sizes}`);
+    }
+  }
+  assert.ok(manifest.icons.some(i => i.purpose === 'maskable'), 'maskable icon for Android');
+  assert.match(read('index.html'), /og:image" content="https:\/\/waatax\.github\.io\/ENG\/brand\/og-image\.png"/);
+});
+
+test('brand: logo mark and nav icons are injected by theme.js without rAF', () => {
+  const js = read('theme.js');
+  assert.match(js, /class="eq-logo"/);
+  assert.match(js, /eq-ring[\s\S]*eq-e[\s\S]*eq-leaf[\s\S]*eq-sun/);
+  assert.doesNotMatch(js, /requestAnimationFrame/, 'decoration must also run in background tabs');
+  for (const name of ['home', 'words', 'game', 'compass', 'audio', 'bulb', 'sprout', 'library']) assert.ok(js.includes(`${name}: '<`), `icon ${name}`);
+});

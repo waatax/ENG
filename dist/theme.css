@@ -145,3 +145,69 @@ body > header:first-of-type a, .top a { text-underline-offset: 4px; }
 body:has(#app) .shell .side :is(button, small, p, .edition, .side-foot) { color: var(--wa-muted) !important; }
 body:has(#app) .shell .side button { background: transparent !important; border-color: var(--wa-line) !important; }
 body:has(#app) .shell .side button:hover { color: var(--wa-ink) !important; background: var(--wa-wash) !important; }
+
+/* ================= Brand：円相ロゴ ================= */
+.eq-logo { width: 40px; height: 40px; flex: none; display: block; overflow: visible; }
+.eq-logo .eq-ring { fill: var(--wa-ink); }
+.eq-logo .eq-e { stroke: var(--wa-ink); }
+.eq-logo .eq-leaf { fill: var(--wa-wakatake-3); }
+:root:not([data-theme="dark"]) .eq-logo .eq-leaf { fill: #5f9e7f; }
+.eq-logo .eq-vein { stroke: var(--wa-paper); }
+.eq-logo .eq-sun { fill: var(--wa-yamabuki-5); transform-origin: 52px 12.6px; }
+.eq-brand { display: inline-flex !important; align-items: center; gap: 11px; text-decoration: none !important; color: var(--wa-ink) !important; padding: 2px 0; margin-bottom: 6px; min-height: 44px; }
+.eq-brand .eq-wordmark { display: grid; line-height: 1.15; color: var(--wa-ink) !important; }
+.eq-brand .eq-wordmark b { font-family: var(--wa-serif); font-weight: 700; font-size: 21px; letter-spacing: .005em; white-space: nowrap; color: var(--wa-ink) !important; }
+.eq-brand .eq-wordmark em { font-style: normal; color: var(--wa-wakatake-5) !important; }
+.eq-brand .eq-wordmark small { display: block; margin-top: 3px; font: 500 10.5px/1.3 var(--wa-sans); letter-spacing: .18em; color: var(--wa-muted) !important; }
+body:has(#app) .shell .side .brand.eq-brand { color: var(--wa-ink) !important; margin: 0 0 10px; }
+body:has(#app) .shell .side .edition { display: none; }
+.eq-brand:hover .eq-sun { animation: eq-sun 1.4s ease-in-out; }
+@keyframes eq-sun { 50% { transform: scale(1.35); } }
+@media (max-width: 768px) { .eq-logo { width: 34px; height: 34px; } .eq-brand .eq-wordmark b { font-size: 18px; } .eq-brand .eq-wordmark small { font-size: 9.5px; letter-spacing: .14em; } .eq-brand { gap: 9px; margin-bottom: 0; } }
+/* 遊戲頁側欄、EN 學院頂部 */
+#game .side .eq-brand { padding: 6px 10px; margin-bottom: 14px; }
+.top .eq-brand .eq-logo { width: 36px; height: 36px; }
+/* 子站「← English Quest」 */
+.eq-home-link { display: inline-flex !important; align-items: center; gap: 8px; text-decoration: none !important; color: var(--wa-text) !important; }
+.eq-home-link .eq-logo { width: 26px; height: 26px; }
+.eq-home-link b { font-family: var(--wa-serif); font-weight: 700; color: var(--wa-ink); }
+.eq-home-link em { font-style: normal; color: var(--wa-wakatake-5); }
+
+/* ================= 線條圖示導覽 ================= */
+.eq-ic { width: 19px; height: 19px; flex: none; display: inline-block; vertical-align: -4px; }
+body:has(#app) .shell .side .nav a[data-eq] { display: flex !important; align-items: center; gap: 11px; padding: 10px 12px !important; font-size: 14px; font-weight: 500; letter-spacing: .02em; }
+body:has(#app) .shell .side .nav a .eq-ic { color: var(--wa-muted); transition: color .15s ease; }
+body:has(#app) .shell .side .nav a:hover .eq-ic, body:has(#app) .shell .side .nav a[aria-current] .eq-ic { color: var(--wa-wakatake-5); }
+.platform-nav a .eq-ic { width: 22px; height: 22px; }
+.platform-nav a { gap: 4px !important; font-weight: 500; letter-spacing: .04em; }
+.platform-nav a[aria-current] .eq-ic { color: var(--wa-wakatake-5); }
+.eq-ic-slot { display: inline-grid !important; place-items: center; font-style: normal; }
+.eq-ic-slot .eq-ic { width: 21px; height: 21px; vertical-align: 0; }
+.level-top-entry .eq-ic { width: 17px; height: 17px; margin-right: 7px; }
+
+/* ================= 開頁載入畫面 ================= */
+.eq-boot { min-height: 70vh; display: grid; place-content: center; justify-items: center; gap: 14px; color: var(--wa-muted); font: 500 13px/1.6 var(--wa-sans); letter-spacing: .16em; }
+.eq-boot .eq-logo { width: 72px; height: 72px; }
+.eq-boot .eq-ring { transform-origin: 31px 31px; animation: eq-breathe 2.4s ease-in-out infinite; }
+@keyframes eq-breathe { 50% { opacity: .55; } }
+
+/* ================= 細節：卡片、按鈕、表單的一致手感 ================= */
+:is(.btn, .home-btn, .hub-cta-btn, button.primary) { transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, transform .12s ease; }
+:is(.btn, .home-btn, .hub-cta-btn):active { transform: translateY(1px); }
+:is(.card, .home-route, .home-tool, .hub-step-card, .hub-skill-card, .hub-word) { transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+:is(.home-tool, .hub-step-card, .hub-skill-card, .hub-word):hover { border-color: var(--wa-wakatake-3) !important; box-shadow: var(--wa-shadow-lift); transform: translateY(-2px); }
+:is(h1, h2, h3) { text-wrap: balance; }
+p { text-wrap: pretty; }
+a { text-underline-offset: 3px; }
+details > summary { cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .eq-boot .eq-ring, .eq-brand:hover .eq-sun { animation: none; } :is(.home-tool, .hub-step-card, .hub-skill-card, .hub-word):hover { transform: none; } }
+/* 側欄寬度有限：品牌字級收斂 */
+body:has(#app) .shell .side .eq-brand { gap: 9px; max-width: 100%; }
+body:has(#app) .shell .side .eq-logo { width: 36px; height: 36px; }
+body:has(#app) .shell .side .eq-wordmark b { font-size: 18px; }
+body:has(#app) .shell .side .eq-wordmark small { letter-spacing: .14em; }
+body:has(#app) .shell > .side { overflow-x: hidden; }
+#game .side .eq-brand { gap: 9px; padding: 6px 4px; max-width: 100%; }
+#game .side .eq-logo { width: 34px; height: 34px; }
+#game .side .eq-wordmark b { font-size: 18px; }
+@media (max-width: 768px) { #game .side .eq-wordmark small { display: none; } }
