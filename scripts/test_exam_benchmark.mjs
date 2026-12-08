@@ -360,7 +360,7 @@ test('route, navigation, backup key, stylesheet, branch deep links and cache key
   const app = fs.readFileSync('dist/app.js', 'utf8');
   const index = fs.readFileSync('dist/index.html', 'utf8');
   const start = fs.readFileSync('dist/start.mjs', 'utf8');
-  assert.match(app, /import \{renderExamBenchmark, bindExamBenchmark\} from '\.\/exam_benchmark\.mjs\?v=more20261130'/);
+  assert.match(app, /import \{renderExamBenchmark, bindExamBenchmark\} from '\.\/exam_benchmark\.mjs\?v=fluency20261208'/);
   assert.match(app, /benchmark: renderExamBenchmark/);
   assert.match(app, /bindExamBenchmark\(root\)/);
   assert.match(app, /\['benchmark', '14', '🧭 考試對標羅盤'\]/);
@@ -370,7 +370,7 @@ test('route, navigation, backup key, stylesheet, branch deep links and cache key
   assert.doesNotMatch(app, /單選語法 \(15題\)/);
   assert.match(index, /exam_benchmark\.css\?v=more20261130/);
   assert.match(start, /href="#benchmark"/);
-  assert.match(start, /app\.js\?v=more20261130/);
+  assert.match(start, /app\.js\?v=fluency20261208/);
   assert.ok(STORAGE_KEYS.includes(BENCH_KEY));
   const ul = fs.readFileSync('dist/ultralearning_engine.mjs', 'utf8');
   assert.doesNotMatch(ul, /穩拿 85%|總分衝刺 860|考試就緒度/);

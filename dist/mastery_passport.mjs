@@ -1,4 +1,6 @@
 // Cross-site Mastery Passport, All-Level Learning Highway & Unified Backup/Restore.
+import {FLUENCY_KEY, PHASES, nextMission, readProgress, skillSummary} from './fluency/progress.mjs';
+import {caseSummary} from './fluency/dispatch.mjs';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export const STORAGE_KEYS = [
@@ -22,7 +24,9 @@ export const STORAGE_KEYS = [
   'eq_ultralearning_v1',
   'eq_jh_path_v1',
   'eq_exam_benchmark_v1',
-  'eq_exam_writing_v1'
+  'eq_exam_writing_v1',
+  'eq_gamification_v1',
+  FLUENCY_KEY
 ];
 
 export const ALL_LEVEL_BANDS = [
@@ -101,6 +105,16 @@ export function computeMasteryPassport(storage = globalThis.localStorage) {
   const studio = safeRead(storage, 'english-quest-studio-v1') || {};
   const portfolio = safeRead(storage, 'eq_masterclass_v1') || {};
   const advanced = safeRead(storage, 'eq_advanced_course_v1') || {};
+  const fluency = readProgress(storage);
+  const direct = skillSummary(fluency);
+  const cases = caseSummary(fluency);
+  const nextDirect = nextMission(fluency);
+  const fluencyAction = nextDirect ? {
+    title: `${PHASES[nextDirect.phase]} · ${nextDirect.mission.title}`,
+    desc: '在一個情境裡聽懂、開口回應，再用短文找答案和句證。',
+    href: `fluency/#mission/${nextDirect.mission.id}/${nextDirect.phase}`,
+    cta: '進入聽說讀實戰 →'
+  } : {title:'本輪情境已完成', desc:'查看新情境和隔日複測的表現，或切換難度繼續練習。', href:'fluency/#record', cta:'查看成果 →'};
   const portfolioIds = new Set(Object.entries(portfolio).filter(([,d])=>typeof d?.text==='string'&&d.text.trim()).map(([id])=>id));
   for(const [id,d] of Object.entries(advanced.units||{}))if(typeof d?.initial?.text==='string'&&d.initial.text.trim())portfolioIds.add(id);
   const portfolioCount = portfolioIds.size;
@@ -154,9 +168,12 @@ export function computeMasteryPassport(storage = globalThis.localStorage) {
     speakCount,
     writingCount,
     examChecks,
+    direct,
+    cases,
+    fluencyAction,
     skills,
     nextAction,
-    hasAnyProgress: (questXp + vocabEvidence + listenCount + speakCount + storiesRead + writingCount + examChecks) > 0
+    hasAnyProgress: (questXp + vocabEvidence + listenCount + speakCount + storiesRead + writingCount + examChecks + direct.completed + cases.completed) > 0
   };
 }
 
@@ -205,16 +222,15 @@ export function renderMasteryPassportSection(selectedBandId = 'starter', storage
   return `<section class="hub-highway" aria-label="全程度分級學習導航與學習護照">
     <div class="hub-next-banner">
       <div>
-        <span class="hub-badge-pill">今日最佳下一步 · Next Best Step</span>
-        <h2>${esc(p.nextAction.title)}</h2>
-        <p>${esc(p.nextAction.desc)}</p>
+        <h2>${esc(p.fluencyAction.title)}</h2>
+        <p>${esc(p.fluencyAction.desc)}</p>
       </div>
-      <a class="hub-cta-btn" href="${esc(p.nextAction.href)}">${esc(p.nextAction.cta)}</a>
+      <a class="hub-cta-btn" href="${esc(p.fluencyAction.href)}">${esc(p.fluencyAction.cta)}</a>
     </div>
     <div class="hub-band-header">
       <div>
         <h2>依程度選擇今日三步路線（Pre-A1 → C1）</h2>
-        <p class="hub-sub">切換程度會同時推薦適合你的「聽讀輸入 → 互動闖關 → 開口與閱讀輸出」三步日常練習。</p>
+        <p class="hub-sub"><a href="fluency/#band/${band.id}">做這個難度的聽說讀實戰 →</a> 下方教材可用來補強需要的能力。</p>
       </div>
     </div>
     <div class="hub-band-tabs" role="group" aria-label="選擇學習程度階段">
@@ -235,6 +251,9 @@ export function renderMasteryPassportSection(selectedBandId = 'starter', storage
       <div class="hub-passport-grid">
         ${p.skills.map(s => `<a class="hub-skill-card" href="${esc(s.href)}"><div class="hub-skill-top"><span>${esc(s.icon)} <strong>${esc(s.name)}</strong></span><b>${s.count} <small>${esc(s.unit)}</small></b></div><small>${esc(s.desc)}</small></a>`).join('')}
       </div>
+      <p class="hub-sub"><a href="fluency/#record">新情境表現</a> · 一次盲聽答對 ${p.direct.listening.correct}/${p.direct.listening.total} · 開口自評達標 ${p.direct.speaking.correct}/${p.direct.speaking.total} · 閱讀理解與句證皆對 ${p.direct.reading.correct}/${p.direct.reading.total}</p>
+      <p class="hub-sub"><a href="fluency/#cases">英語情境案件</a> · 已結案 ${p.cases.completed}/${p.cases.all} 件 · 三項皆達成 ${p.cases.clear} 件</p>
+      ${p.hasAnyProgress ? `<p class="hub-sub"><a href="${esc(p.nextAction.href)}">${esc(p.nextAction.title)} →</a></p>` : ''}
       <div class="hub-backup-bar">
         <span>💾 跨模組全站備份（包含闖關、字卡、聯想卡、字族、會話、模考與寫作草稿，皆僅儲存在本機瀏覽器）</span>
         <div class="hub-backup-actions">

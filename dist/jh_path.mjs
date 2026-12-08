@@ -3,6 +3,7 @@ import {SEMESTERS} from './quest/semesters.mjs';
 import {JH_SKILLS} from './jh_path_content.mjs?v=jh20261126';
 import {escapeHTML as esc, scheduleRecall} from './recall.mjs';
 import {speak, stopAudio} from './audio.mjs';
+import {recordLearningAction, renderGamificationHud} from './game_juice.mjs?v=game20261208';
 
 export const JH_PATH_KEY = 'eq_jh_path_v1';
 export const JH_TERMS = SEMESTERS.filter(term => term.group === 'junior');
@@ -270,6 +271,9 @@ export function bindJhPath(root, storage = browserStorage()) {
       if (activity.listening && !ui.heard && !ui.transcript) return;
       const result = submitJhAnswer(storage,unit.id,jhpForm,Number(jhpAnswer),ui.transcript);
       if (!result) { repaint('#jhp-task-title'); return; }
+      const gq = recordLearningAction({correct:result.correct,xp:jhpForm==='transfer'?25:15,kind:'jh_path',anchorEl:b,storage});
+      const hud = root.querySelector('.gq-hud');
+      if (hud) hud.outerHTML = renderGamificationHud(gq.state);
       ui.unit = unit.id;
       ui.feedback = {...result,id:unit.id,form:jhpForm,pick:Number(jhpAnswer),assisted:ui.transcript};
       repaint('.jhp-feedback');

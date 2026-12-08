@@ -1,5 +1,5 @@
 import {EXAMS,campaign,isAssessment} from './exams.mjs?v=exams20261027';
-import {examsHome,examResult} from './exam_view.mjs?v=simulation20261027r2';
+import {examsHome,examResult} from './exam_view.mjs?v=fluency20261208';
 import { SEMESTERS, semesterOf } from './school.mjs?v=school20261027';
 import { schoolHome, schoolGuide, semesterIntro, semesterProject, recordSemesterQuickCheck } from './school_view.mjs?v=jh20261126';
 import { createCourse, createGame, isScored, shuffle, GOALS, XP, FREEZE_COST, MAX_FREEZES, BADGES, HEARTS } from './engine.mjs?v=truth20261105';
@@ -69,8 +69,8 @@ function questList() {
 }
 function layout(body, { wide = false } = {}) {
   return `<div class="shell">
-  <nav class="side" aria-label="主要導覽"><a class="brand" href="#learn">${mascot('happy', 40)}<span>English Quest<small>每天一小關</small></span></a>${TABS.map(([id, ic, t]) => `<a href="#${id}" class="${ui.tab === id ? 'on' : ''}" ${ui.tab === id ? 'aria-current="page"' : ''}><i aria-hidden="true">${ic}</i>${t}</a>`).join('')}<a class="side-out" href="simulation.html">⏱ 擬真模考</a><a class="side-out" href="../#words">Aa 學單字與聽讀</a><a class="side-out" href="../#home">← 學習首頁</a></nav>
-  <header class="top"><div class="top-actions"><button class="btn placement-entry" data-act="placement">🧭 檢測程度</button>${trackChip()}</div>${stats()}</header>
+  <nav class="side" aria-label="主要導覽"><a class="brand" href="#learn">${mascot('happy', 40)}<span>English Quest<small>每天一小關</small></span></a>${TABS.map(([id, ic, t]) => `<a href="#${id}" class="${ui.tab === id ? 'on' : ''}" ${ui.tab === id ? 'aria-current="page"' : ''}><i aria-hidden="true">${ic}</i>${t}</a>`).join('')}<a class="side-out" href="../fluency/">聽說讀實戰</a><a class="side-out" href="simulation.html">⏱ 擬真模考</a><a class="side-out" href="../#words">Aa 學單字與聽讀</a><a class="side-out" href="../#home">← 學習首頁</a></nav>
+  <header class="top"><div class="top-actions"><a class="btn" href="../fluency/">聽說讀實戰</a><button class="btn placement-entry" data-act="placement">🧭 檢測程度</button>${trackChip()}</div>${stats()}</header>
   <main id="main" class="main ${wide ? 'wide' : ''}">${game.warning ? `<div class="warn" role="status">${esc(game.warning)}</div>` : ''}${ui.busy ? `<div class="busy" role="status">${esc(ui.busy)}</div>` : ''}${body}</main>
   ${wide ? '' : rail()}
   <nav class="bottom" aria-label="主要導覽">${TABS.map(([id, ic, t]) => `<a href="#${id}" class="${ui.tab === id ? 'on' : ''}" ${ui.tab === id ? 'aria-current="page"' : ''}><i aria-hidden="true">${ic}</i><span>${t}</span></a>`).join('')}</nav>
@@ -321,6 +321,7 @@ function practicePage() {
   const cats = {}; for (const s of course.index.vocabSets) (cats[s.category] ||= []).push(s);
   const cat = ui.vocabCat && cats[ui.vocabCat] ? ui.vocabCat : Object.keys(cats)[0];
   return `<section class="page-head">${mascot('wow', 72)}<div><p class="eyebrow">練習</p><h1>回想一次，記得更久</h1><p class="muted">練習 +${XP.practice} XP，全對再 +${XP.perfect}。到期複習 +${XP.review}。</p></div></section>
+  <a class="school-entry card" href="../fluency/"><b>新情境聽說讀實戰</b><small>練聽懂、開口回應和找英文句證 →</small></a>
   <div class="grid">
    <section class="card practice red"><h2>📕 錯題本</h2><p>${mist ? `${mist} 題等你改正。之後在別的場次連續答對 2 次才會移出。` : '目前沒有錯題。答錯的題目會自動收進來。'}</p><button class="btn primary" data-act="practice" data-mode="mistakes" ${mist ? '' : 'disabled'}>練習錯題</button></section>
    <section class="card practice blue"><h2>↻ 到期複習</h2>${due.length ? `<ul class="due">${due.map(u => `<li><span>${course.units.get(u).icon} ${esc(course.units.get(u).title)}</span><button class="btn small" data-act="practice" data-mode="review" data-id="${u}">複習</button></li>`).join('')}</ul>` : '<p>沒有到期的單元。完成單元後，會依 1→3→7→14→30 天安排複習。</p>'}</section>

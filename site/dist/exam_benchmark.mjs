@@ -620,7 +620,7 @@ function body(state, now = Date.now()) {
         : examProfile(exam) + ladder(state);
   return `<header class="bench-hero">
       <div><p class="bench-eyebrow">考試對標羅盤</p><h1>先看懂考什麼，再決定怎麼練</h1>
-      <p>選一個考試，看官方格式與分數從哪裡來；用 6 題快篩找出弱項，錯題隔天回收，再照週計畫練。題目全部原創，不換算正式分數。</p></div>
+      <p>選一個考試，看官方格式與分數從哪裡來；用 6 題快篩找出弱項，錯題隔天回收，再照週計畫練。題目全部原創，不換算正式分數。</p><a class="bench-inline" href="fluency/#exams/${exam.id}">先練可帶進考場的聽說讀能力 →</a></div>
       <ul class="bench-facts"><li>官方格式 ${CHECKED_AT} 查核</li><li>A→D 四卷・隔天／一週／再兩週</li><li>錯題 1→3→7→14→30 天回收</li></ul>
     </header>
     ${examPicker(state)}
@@ -630,9 +630,16 @@ function body(state, now = Date.now()) {
     <p class="bench-fine bench-foot">同一考試另有：${linkHtml(MIXED_PRACTICE[exam.id], 'bench-inline')}・<a class="bench-inline" href="quest/simulation.html">擬真模考</a>・<a class="bench-inline" href="#exams">分科題庫快測</a>。快篩紀錄只存在這台裝置，並納入全站備份。</p>`;
 }
 
+function readBenchRoute(storage) {
+  const state = readBench(storage);
+  const requested = /^#benchmark\/([a-z]+)$/.exec(globalThis.location?.hash || '')?.[1];
+  if (requested && examById(requested)) state.exam = requested;
+  return state;
+}
+
 export function renderExamBenchmark(storage = browserStorage(), now = Date.now(), tab = null) {
   benchStorage = storage;
-  const state = readBench(storage);
+  const state = readBenchRoute(storage);
   if (tab && tabsFor(state.exam).some(([id]) => id === tab)) { ui.tab = tab; ui.quiz = null; }
   return `<section class="bench" data-bench aria-label="考試對標羅盤">${body(state, now)}</section>`;
 }
@@ -658,7 +665,7 @@ export function bindExamBenchmark(root, storage = browserStorage()) {
   if (!el) return;
   benchStorage = storage;
   bindWriting(el, storage);
-  let state = readBench(storage);
+  let state = readBenchRoute(storage);
   let generation = 0;
   const persist = () => {
     if (!saveBench(storage, state)) ui.message = '這個瀏覽器目前無法儲存，作答在重新整理後會消失。';
@@ -691,6 +698,7 @@ export function bindExamBenchmark(root, storage = browserStorage()) {
     const d = b.dataset;
     if (d.benchExam && examById(d.benchExam)) {
       stopAudio(); generation++;
+      if (globalThis.location?.hash.startsWith('#benchmark/')) history.replaceState(history.state, '', '#benchmark');
       state.exam = d.benchExam; ui.quiz = null; ui.message = '';
       persist(); repaint(`[data-bench-exam="${d.benchExam}"]`); return;
     }

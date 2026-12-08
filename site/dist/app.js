@@ -1,6 +1,6 @@
 import {renderJhPath, bindJhPath} from './jh_path.mjs?v=jh20261126';
-import {renderExamBenchmark, bindExamBenchmark} from './exam_benchmark.mjs?v=more20261130';
-import {renderLearningHub,renderWordPicker,bindLearningHub} from './learning_hub.mjs?v=write20261130';
+import {renderExamBenchmark, bindExamBenchmark} from './exam_benchmark.mjs?v=fluency20261208';
+import {renderLearningHub,renderWordPicker,bindLearningHub} from './learning_hub.mjs?v=fluency20261208';
 import {renderMasterclass,bindMasterclass} from './masterclass.mjs?v=advanced20261103';
 import {renderAdvancedCourse,bindAdvancedCourse} from './advanced_academy.mjs?v=practice20261126';
 import {hideVocabularyCard} from './vocabulary_card.mjs';
@@ -52,7 +52,8 @@ import { resetDuolingoGame, duolingoState } from './duolingo_game.mjs';
 import { renderPhonicsMasteryView, handlePhonicsEvents } from './phonics_mastery.mjs';
 // Flashcards and full word practice load on first use (9,500 cards ≈ 1.4 MB gzipped); see flashcards_lazy.mjs.
 import { renderFlashcardQuickPlay, startFlashcardQuickPlay, renderFlashcardsStudioView, handleFlashcardEvents, handleFlashcardInput, stopFlashcardAutoPlay, flashcardShortcut, renderFullWordPractice, handleFullWordClick, handleFullWordChange, handleFullWordSubmit, loadFlashcards, FLASHCARDS_READY_EVENT } from './flashcards_lazy.mjs?v=practice20261126';
-import { renderUltralearningMasteryHub, renderAllStagesReadinessOverview, setUltralearningStage, recordUltralearningAnswer, toggleExposureStep, resetUltralearningStage, evaluateSweetSpot } from './ultralearning_engine.mjs?v=bench20261128';
+import { renderUltralearningMasteryHub, renderAllStagesReadinessOverview, setUltralearningStage, recordUltralearningAnswer, toggleExposureStep, resetUltralearningStage, evaluateSweetSpot, STAGE_EXAM_BLUEPRINTS } from './ultralearning_engine.mjs?v=bench20261128';
+import { renderGamificationHud, renderGamificationDashboard, recordLearningAction, claimDailyQuest, toggleGamificationPref, celebrateMilestone, SoundJuice } from './game_juice.mjs?v=game20261208';
 
 const KEY = 'english-quest-v5';
 let state = initialState(), storageFailed = false;
@@ -115,6 +116,7 @@ let quizRevealedHints = {};
 let quizRevealedExplains = {};
 let quizLoading = false;
 let quizPendingMultiChoices = {}; // qid -> Array<number> for GRE Sentence Equivalence double selection
+let quizMistakeDrillActive = false;
 
 const root = document.querySelector('#app') || document.body;
 
@@ -141,7 +143,7 @@ function navigate(p) {
   activePlayingDialogueIndex = -1;
   page = p;
   const route = p === 'wordaudio' ? wordAudioRoute() : p === 'grammar' ? grammarRoute() : p === 'listening' ? '#listening' : p === 'junyi' ? '#unit/' + activeUnitId : ['wordpractice','flashcards','affixes'].includes(p) ? '#'+p : p === 'schoolwords' ? '#schoolwords' : p === 'diagnostic' ? '#diagnostic' : p === 'knowledgePoint' ? '#knowledge/' + knowledgeId : p === 'chapter' ? '#chapter/' + openChapterId.replace(':', '/') : p === 'knowledge' ? '#knowledge' : '#'+p;
-  if (location.hash !== route) history.pushState(null, '', location.pathname + location.search + route);
+  if (location.hash !== route && !(p === 'benchmark' && /^#benchmark\/[a-z]+$/.test(location.hash))) history.pushState(null, '', location.pathname + location.search + route);
   selected = null;
   render();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -742,7 +744,7 @@ function shell(body) {
         </div>
 
         <details class="site-menu" ${typeof window !== 'undefined' && window.innerWidth <= 768 ? '' : 'open'}><summary>學習導覽</summary><nav class="nav" aria-label="主要導覽">
-<a href="#home">⌂ 首頁</a><a href="#words">Aa 學單字</a><a href="#advanced">◇ C1→C2 精進課程</a><a href="quest/">✦ 玩遊戲</a><a href="#wordaudio">♫ MP3 聽讀</a><a href="mnemonics/">💡 聯想記憶</a><a href="roots/">🌱 字根字族</a><a href="#knowledge">▤ 教材總覽</a><details><summary>課程、練習與工具</summary><button data-toggle-reading-drawer="true">閱讀設定</button>${nav.map(([id,num,label])=>`<a href="#${id}">${label}</a>`).join('')}</details>
+<a href="#home">⌂ 首頁</a><a href="fluency/">聽說讀實戰</a><a href="#words">Aa 學單字</a><a href="#advanced">◇ C1→C2 精進課程</a><a href="quest/">✦ 玩遊戲</a><a href="#wordaudio">♫ MP3 聽讀</a><a href="mnemonics/">💡 聯想記憶</a><a href="roots/">🌱 字根字族</a><a href="#knowledge">▤ 教材總覽</a><details><summary>課程、練習與工具</summary><button data-toggle-reading-drawer="true">閱讀設定</button>${nav.map(([id,num,label])=>`<a href="#${id}">${label}</a>`).join('')}</details>
         </nav></details>
         <div class="side-foot">
           <strong>108課綱・自學教材持續更新</strong><br>
@@ -1549,6 +1551,7 @@ function jhPage() {
         從自己的起點練聽讀與表達，再用新情境檢查。十六個主題、生活案例、考點與手冊可隨時回查。
       </p>
     </div>
+    ${renderGamificationHud()}
 
     <nav class="jhp-navigation" aria-label="國中英語導覽">
       <button type="button" class="btn ${activeJhTab === 'path' ? 'primary' : 'quiet'}" data-select-jh-tab="path" aria-pressed="${activeJhTab === 'path'}">六學期學習路線</button>
@@ -2089,6 +2092,7 @@ function examPage() {
     const pendingMulti = quizPendingMultiChoices[q.id] || [];
 
     return `
+      ${renderGamificationHud()}
       <div class="header-block exam-arena-header">
         <div>
           <div class="pill">📑 模擬實戰測驗 (${CATEGORY_META[quizCategory]?.name || '綜合題庫'})</div>
@@ -2356,6 +2360,7 @@ function examPage() {
         提供 TOEIC、SAT、GRE、GMAT、高考、學測與會考方向的練習。資料含重複題目，筆數不等於獨立題數；每回合會排除完全重複題目；可用題數少於所選長度時會明確提示。來源未逐題核實者不視為官方真題。
       </p>
     </div>
+    ${renderGamificationHud()}
     ${quizNotice ? `<p class="quiz-notice" role="status">${esc(quizNotice)}</p>` : ''}
 
     <aside class="card exam-bench-entry" style="margin-top:20px;border-left:5px solid var(--green-core)">
@@ -2458,6 +2463,8 @@ function progress() {
       </div>
     </div>
 
+    ${renderGamificationDashboard()}
+
     ${renderAllStagesReadinessOverview()}
 
     <div class="card">
@@ -2500,7 +2507,7 @@ function render() {
     diagnostic: diagnosticPage,
     curriculum108: curriculum108Page,
     phonics: renderPhonicsMasteryView,
-    flashcards: renderFlashcardsStudioView,
+    flashcards: () => `${renderGamificationHud()}${renderFlashcardsStudioView()}`,
     matrix: renderCurriculumMatrixView,
     standards: standardsMapPage,
     junyi: junyiPage,
@@ -2659,7 +2666,14 @@ root.addEventListener('click', e => {
   if (handlePhonicsEvents(b, render)) return;
 
   // 全階記憶閃卡館互動
-  if (handleFlashcardEvents(b, render)) return;
+  if (handleFlashcardEvents(b, render)) {
+    if (d.fcRate === 'good' || d.fcRate === 'easy' || d.fcRate === 'again') {
+      recordLearningAction({ correct: d.fcRate !== 'again', xp: 10, kind: 'flashcard', anchorEl: b });
+      const hud = root.querySelector('.gq-hud');
+      if (hud) hud.outerHTML = renderGamificationHud();
+    }
+    return;
+  }
 
   if (d.scrollTo) {
     const el = document.querySelector(d.scrollTo);
@@ -2935,6 +2949,7 @@ root.addEventListener('click', e => {
       quizRevealedHints = {};
       quizRevealedExplains = {};
       quizSubmitted = false;
+      quizMistakeDrillActive = false;
       quizLoading = false;
       render();
     }).catch(err => {
@@ -2952,8 +2967,22 @@ root.addEventListener('click', e => {
     if (q && userQuizAnswers[q.id] === undefined) {
       const choice = Number(d.quizAnswer);
       userQuizAnswers[q.id] = choice;
-      if (choice === q.answer) {
+      const isRight = choice === q.answer;
+      if (isRight) {
         junyi.addXp(15);
+      }
+      recordLearningAction({ correct: isRight, xp: 15, kind: 'exam', anchorEl: b, mistakeHealed: quizMistakeDrillActive && isRight });
+      const totalQ = currentQuizQuestions.length;
+      if (Object.keys(userQuizAnswers).length === totalQ && totalQ > 0) {
+        const rightTotal = currentQuizQuestions.filter(item => {
+          const c = userQuizAnswers[item.id];
+          const multi = item.selectCount === 2 || Array.isArray(item.answer) || item.questionType === 'sentence_equivalence';
+          const ans = Array.isArray(item.answer) ? item.answer : [item.answer];
+          return multi ? (Array.isArray(c) && c.length === ans.length && c.every(v => ans.includes(v))) : c === item.answer;
+        }).length;
+        if (rightTotal / totalQ >= 0.85) {
+          celebrateMilestone({ title: `本回合達成 ${Math.round((rightTotal / totalQ) * 100)}% 精熟！`, subtitle: '已跨越 85% 心流甜蜜門檻，實力再進階！' });
+        }
       }
       render();
     }
@@ -2998,6 +3027,7 @@ root.addEventListener('click', e => {
         if (isCor) {
           junyi.addXp(25);
         }
+        recordLearningAction({ correct: isCor, xp: 25, kind: 'exam_multi', anchorEl: b, mistakeHealed: quizMistakeDrillActive && isCor });
         delete quizPendingMultiChoices[q.id];
         render();
       }
@@ -3063,6 +3093,7 @@ root.addEventListener('click', e => {
       quizRevealedHints = {};
       quizRevealedExplains = {};
       quizSubmitted = false;
+      quizMistakeDrillActive = true;
       quizNotice = `🎯 Direct → Drill 錯題專攻模式：已鎖定本回合 ${missed.length} 道錯題，集中爆破！`;
       render();
     }
@@ -3073,6 +3104,7 @@ root.addEventListener('click', e => {
     currentQuizQuestions = [];
     userQuizAnswers = {};
     quizPendingMultiChoices = {};
+    quizMistakeDrillActive = false;
     render();
     return;
   }
@@ -3141,16 +3173,35 @@ root.addEventListener('click', e => {
   // Ultralearning × See-Do-Feedback 互動事件
   if (d.ulStage) {
     setUltralearningStage(d.ulStage);
+    SoundJuice.playClick();
     render();
     return;
   }
   if (d.ulAnswer && d.ulChoice !== undefined) {
-    recordUltralearningAnswer(d.ulAnswer, Number(d.ulChoice));
+    const choiceIdx = Number(d.ulChoice);
+    recordUltralearningAnswer(d.ulAnswer, choiceIdx);
+    const matchedDrill = STAGE_EXAM_BLUEPRINTS.flatMap(s => s.drills).find(dr => dr.id === d.ulAnswer);
+    const isRight = matchedDrill ? choiceIdx === matchedDrill.answer : true;
+    recordLearningAction({ correct: isRight, xp: 20, kind: 'ultralearning', anchorEl: b });
     render();
     return;
   }
   if (d.ulResetStage) {
     resetUltralearningStage(d.ulResetStage);
+    SoundJuice.playClick();
+    render();
+    return;
+  }
+
+  // Octalysis × Game Feel 任務領取與倫理偏好切換
+  if (d.gqClaim) {
+    claimDailyQuest(d.gqClaim, { anchorEl: b });
+    render();
+    return;
+  }
+  if (d.gqToggle) {
+    toggleGamificationPref(d.gqToggle);
+    SoundJuice.playClick();
     render();
     return;
   }
@@ -3160,6 +3211,9 @@ root.addEventListener('change', e => {
   const el = e.target;
   if (el?.dataset?.ulExposure && el.dataset.ulExpIdx !== undefined) {
     toggleExposureStep(el.dataset.ulExposure, Number(el.dataset.ulExpIdx));
+    if (el.checked) {
+      recordLearningAction({ correct: true, xp: 15, kind: 'exposure', anchorEl: el });
+    }
     render();
   }
 });

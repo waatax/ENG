@@ -320,8 +320,8 @@ test('backup key, stylesheet and cache-busted imports are wired', () => {
   const css = fs.readFileSync('dist/exam_benchmark.css', 'utf8');
   assert.match(css, /\.bw-num span \{[^}]*width: 44px; height: 44px/);
   const hub = fs.readFileSync('dist/learning_hub.mjs', 'utf8');
-  assert.match(hub, /mastery_passport\.mjs\?v=write20261130/);
-  assert.match(fs.readFileSync('dist/sw.js', 'utf8'), /english-quest-shell-v20261203-brand/);
+  assert.match(hub, /mastery_passport\.mjs\?v=fluency20261208/);
+  assert.match(fs.readFileSync('dist/sw.js', 'utf8'), /english-quest-shell-v20261208-game/);
 });
 
 test('學測 mixed sets follow the official format and score with the official rules', () => {

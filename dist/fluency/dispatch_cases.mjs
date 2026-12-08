@@ -1,0 +1,117 @@
+// First choice in each set is correct. The view rotates the displayed positions.
+export const CASES = [
+  {
+    id:'station', band:'starter', title:'把旅客送上對的車', goal:'聽站務廣播、回覆旅客、確認上車時間。',
+    scene:'兩位旅客正往舊月台走。聽站務通知，決定先把他們帶往哪裡。',
+    audio:'The train to Westport leaves from platform four today, not platform two. The stairs to platform four are next to the ticket desk.',
+    question:'先帶旅客去哪個月台？',
+    choices:[['四號月台','旅客改往正確月台，請你再說一次怎麼走。'],['二號月台','二號月台的站員攔下你們，提醒今天改到四號。'],['直接去出口','旅客差點離開車站。站員提醒要搭車，請改往四號。']],
+    reactions:['Platform four? Could you tell us how to get there?', 'A staff member says it’s platform four today. Where are the stairs?', 'We nearly left the station. How do we get to platform four?'],
+    reply:{prompt:'開口告訴旅客，列車在四號月台，樓梯在售票櫃台旁。', repair:'開口更正你剛才的指示，再告訴旅客樓梯的位置。',
+      model:'It’s platform four today. The stairs are next to the ticket desk.', checks:['有說四號月台','有說樓梯在售票櫃台旁']},
+    notice:['The train leaves at 10:15.','Boarding closes at 10:12.','The next train is at 11:15.'],
+    readQuestion:'旅客十點十三分才到月台，該怎麼辦？',
+    decisions:['改搭下一班','上原定車次','到售票櫃台旁等原定列車'], evidence:1,
+    success:'你及時發現登車已截止，陪旅客改搭下一班。', repair:'列車仍在月台，但已停止登車。你可以用公告上的登車截止時間向旅客解釋。', training:'schedule'
+  },
+  {
+    id:'market', band:'starter', title:'接下餐車的第一筆訂單', goal:'聽清楚客人要什麼，覆述需求，讀懂取餐告示。',
+    scene:'午休剛開始。你替新同事顧餐車，第一位客人發現沒帶餐具。',
+    audio:'I’d like the rice, please, not the soup. And could I get a fork with that?',
+    question:'應該準備哪一份？',
+    choices:[['飯和叉子','同事把飯放上櫃台，請你向客人確認內容。'],['湯和叉子','客人指向飯，說他剛才點的是飯，並提醒你加一支叉子。'],['飯和湯','客人婉拒了湯，再次說他要的是飯和叉子。']],
+    reactions:['Thank you. Is the fork in the bag?', 'I asked for rice. Could you add a fork, please?', 'No soup, thanks. Just the rice and a fork, please.'],
+    reply:{prompt:'用英文確認這份訂單，讓客人知道你會附叉子。', repair:'開口重新確認客人只點了飯，會附上一支叉子。',
+      model:'One order of rice, with a fork. Is that right?', checks:['有確認一份飯','有說會附叉子']},
+    notice:['Orders for here go on the front counter.','Takeaway orders go on the blue shelf.','Please wait for your order number.'],
+    readQuestion:'這位客人要外帶。應把餐點放在哪裡？',
+    decisions:['藍色架子','前方櫃台','直接交給下一位客人'], evidence:1,
+    success:'你把餐點和叉子放到外帶架，客人憑號碼取走。', repair:'同事把餐點移到外帶架，避免和內用餐點混在一起。', training:'order'
+  },
+  {
+    id:'volunteers', band:'foundation', title:'在天雨前改好集合地點', goal:'聽出啟用備案的條件，確認時間，再讀集合通知。',
+    scene:'志工在群組裡等消息。主辦人剛留言，你要把正確的集合安排傳下去。',
+    audio:'If the rain keeps up, meet in the library lobby at nine. The park is still on the schedule for the afternoon, but only if the rain stops.',
+    question:'下雨持續時，早上九點去哪裡？',
+    choices:[['圖書館大廳','隊友準備更新群組，請你先用一句話確認。'],['在公園門口','隊友提醒下雨時早上會改到室內，請你更正。'],['下午才到圖書館','隊友說下午尚未確定，早上仍要到圖書館。']],
+    reactions:['Can you confirm the backup plan before I message everyone?', 'The park won’t work if it keeps raining. Where should we meet instead?', 'We still need to meet in the morning. Can you confirm the time and place?'],
+    reply:{prompt:'向隊友確認：若繼續下雨，九點在圖書館大廳會合。問他能否通知其他人。', repair:'請你改正先前的安排，說清楚下雨時的地點與時間，再請隊友通知其他人。',
+      model:'If it keeps raining, we’ll meet in the library lobby at nine. Could you let the others know?', checks:['有說下雨時九點在圖書館大廳','有請隊友通知其他人']},
+    notice:['The lobby entrance is on King Street.','Bring your volunteer badge if you have one.','The doors on Park Road remain closed until ten.'],
+    readQuestion:'有志工打算九點從 Park Road 進去，應先告訴他什麼？',
+    decisions:['改由 King Street 入口進入','九點從 Park Road 進去即可','有徽章就可以在 Park Road 進入'], evidence:2,
+    success:'你把入口一併說明，志工準時在室內集合。', repair:'志工在錯誤入口等候，你需要看清「十點前仍關閉」再傳一次指示。', training:'plans'
+  },
+  {
+    id:'tickets', band:'foundation', title:'替朋友處理臨時換票', goal:'聽出條件差異，開口追問，讀出票務期限。',
+    scene:'朋友臨時不能看表演。售票處說明退款和改期規則，你要決定先替他詢問什麼。',
+    audio:'The show is still going ahead, so we cannot offer a refund. You can move your booking to Sunday if there are any seats left.',
+    question:'現在應該先查什麼？',
+    choices:[['週日是否有空位','票務員打開週日座位表，等待你的確認。'],['退款幾時入帳','票務員提醒演出未取消，現階段可以查週日座位。'],['演出已經取消了嗎','票務員回答演出照常，可改期的條件是週日有座位。']],
+    reactions:['I have the Sunday seating plan here. How many places do you need?', 'We can’t offer a refund today. Would you like me to check Sunday instead?', 'The show is going ahead. How many seats would you need if you moved to Sunday?'],
+    reply:{prompt:'詢問週日是否還有兩個位子，並確認能不能改期。', repair:'把退款或取消的問題改成詢問兩個週日空位，並確認能否改期。',
+      model:'Are there two seats left on Sunday? If there are, could we move our booking?', checks:['有問週日是否有兩個空位','有確認有空位時能否改期']},
+    notice:['To make a change online, sign in with the original booking email.','Online changes close one hour before the show.','After that deadline, ask at the box office.'],
+    readQuestion:'開演前只剩半小時，還能去哪裡詢問？',
+    decisions:['售票窗口','繼續使用網頁流程','用新電子信箱重新登入'], evidence:2,
+    success:'期限已過，你改向窗口詢問，沒有讓朋友一直重試網頁。', repair:'網頁改期已截止。售票公告留了一個可行的下一步。', training:'returns'
+  },
+  {
+    id:'shipment', band:'intermediate', title:'接住一通延誤客訴', goal:'抓住客戶真正的問題、給可做到的承諾、讀懂升級規則。',
+    scene:'客戶週五有活動，包裹還在轉運中。先聽留言，再決定交接重點。',
+    audio:'I’m not asking for a refund just yet. I need to know by four whether the display will arrive by Friday. If it won’t, I can still rent one nearby.',
+    question:'回覆優先順序應該是什麼？',
+    choices:[['四點前確認週五能否送到','你理解了客戶的決策期限，同事等你說出具體承諾。'],['立刻退款','同事提醒客戶尚未要求退款，他現在需要的是到貨資訊。'],['週五再查一次','同事指出週五再查會讓客戶失去租用替代品的時間。']],
+    reactions:['What can we promise the customer before four?', 'We don’t need to refund the order yet. What update can we give the customer today?', 'If we wait until Friday, the customer might not have time to rent one. When can we call back?'],
+    reply:{prompt:'告訴客戶目前還無法確認到貨，你會查詢並在今天四點前回電。', repair:'向客戶更正處理方式，說清楚到貨尚未確認，承諾四點前回電。',
+      model:'I can’t confirm Friday delivery yet. I’ll check with the carrier and call you back by four today.', checks:['有保留到貨尚待確認','有承諾在四點前查詢並回電']},
+    notice:['Hold the ticket open while you wait for the carrier.','If the carrier misses the callback deadline, notify the shift lead.','Close the ticket only once the customer agrees on the next step.'],
+    readQuestion:'運輸商未在期限內回覆，接下來先做什麼？',
+    decisions:['通知值班主管','直接結案','先輸入退款金額'], evidence:1,
+    success:'值班主管及時接手查詢，回覆仍可趕上客戶的決策期限。', repair:'案件還需要留在追蹤中。公告指定值班主管接手。', training:'service'
+  },
+  {
+    id:'briefing', band:'intermediate', title:'讓接班同仁拿到正確版本', goal:'聽懂責任與備案，交接清楚，再核對發布條件。',
+    scene:'簡報剩兩個版本。你只有一次機會把責任人、時間和備案說清楚。',
+    audio:'I’ll check the revised figures by eleven. If I haven’t approved them by then, use last week’s slides. Either way, Maya will send the final deck.',
+    question:'數字到十一點仍未核准，應先做什麼？',
+    choices:[['備妥上週簡報，讓 Maya 發送','同事準備正確版本，等你做一次口頭交接。'],['直接把新數字放進簡報','同事指向尚未核准的數字，請你恢復備案。'],['請 Maya 改為核准數字','同事指出 Maya 負責發送，核准由說話者處理。']],
+    reactions:['I’ve got last week’s file ready. Can you confirm when we use it and who sends it?', 'These figures aren’t signed off. What’s the backup plan at eleven?', 'Maya can send the deck, but she doesn’t approve the figures. Can you clarify who does what?'],
+    reply:{prompt:'口頭交接：十一點仍沒核准就沿用上週簡報。請 Maya 無論如何寄出最後定稿。', repair:'請你分開說備案和發送責任，確認 Maya 的工作。',
+      model:'Use last week’s slides if the figures aren’t approved by eleven. Maya will send the final deck either way.', checks:['有說十一點仍未核准就用上週版','有說 Maya 負責寄出定稿']},
+    notice:['The revised deck can be posted after Legal signs off.','Last week’s approved deck may be shared immediately.','Keep both draft versions in the internal folder.'],
+    readQuestion:'法務尚未核准，哪一版現在可以分享？',
+    decisions:['上週已核准的版本','修改後的版本','任一草稿都可以'], evidence:1,
+    success:'你把能發布的檔案交出去，同時保留新稿待審。', repair:'新稿仍在等待核准。先用已核准的版本完成交接。', training:'handover'
+  },
+  {
+    id:'newsroom', band:'advanced', title:'截住一個過度推論的標題', goal:'辨別因果和替代解釋，重寫口頭簡報，選對刊登證據。',
+    scene:'地方記者準備刊出標題「單車道提高商家營收」。你聽到研究者的錄音，需要決定是否可這樣寫。',
+    audio:'Sales rose after the bike lane opened, but a weekend market began at the same time. Our data cannot isolate the effect of either change.',
+    question:'哪個改寫最忠於研究者？',
+    choices:[['營收增加，單車道的單獨影響仍未確定','編輯請你口頭說明標題保留了哪個限制。'],['研究證實單車道比市集有效','研究員補充，兩個變動同時發生，資料分不開個別影響。'],['單車道肯定沒有帶來任何收入','研究員說能判斷的是目前無法單獨估計影響。']],
+    reactions:['Before we publish, can you explain why the headline needs that qualifier?', 'The changes happened together. What can we say without assigning a cause?', 'We haven’t ruled out an effect. Can you state what the data actually shows?'],
+    reply:{prompt:'用兩句話對編輯說清楚觀察結果，並說明為何不能把增加的營收全歸功於單車道。', repair:'修正剛才的標題。說明營收變化，以及同期市集如何限制因果判斷。',
+      model:'Sales rose after the bike lane opened. The new market could also have contributed, so the study can’t isolate the lane’s effect.', checks:['有說明營收上升的觀察','有用市集保留因果限制']},
+    notice:['The survey counted sales at shops on two streets.','The market and the bike lane both opened that May.','Weekend sales rose more than weekday sales.'],
+    readQuestion:'哪件事最直接支持「不能只歸因於單車道」？',
+    decisions:['同期新市集也是可能原因','調查蒐集了兩條街的資料','週末營收增幅較大本身已證明是單車道'], evidence:1,
+    success:'你保留有用的觀察，也讓讀者知道資料的限制。', repair:'編輯先暫停刊登。補上同期發生的事件，標題就不會超出資料能回答的範圍。', training:'claims'
+  },
+  {
+    id:'council', band:'advanced', title:'讓公聽會通過可驗證的試辦', goal:'聽出提案前提，表達附條件支持，讀出擴大的量測門檻。',
+    scene:'委員會要表決擴大夜間接駁。你必須先找出可以支持方案的條件。',
+    audio:'The operator can run the night shuttle for another month. Keeping it beyond the trial would require at least four riders per trip on average. That number has not been reached yet.',
+    question:'目前哪個方案最符合證據？',
+    choices:[['再試辦一個月，之後按門檻決定','主席請你提出一項有條件的支持方案。'],['立即永久營運','主席提醒現有載客量尚未到長期營運門檻。'],['營運方已無法提供任何班次','營運方確認仍有一個月可試辦，後續需要檢視數據。']],
+    reactions:['What condition would you set before we commit beyond the trial?', 'We haven’t reached the target yet. What should we approve for now?', 'We can fund one more month. What would you do if the numbers stayed low?'],
+    reply:{prompt:'表達你支持再試辦一個月。如果平均每班未達四人，建議縮小服務範圍。', repair:'把你的提案改為有條件的試辦，保留四人的門檻並說明未達時怎麼辦。',
+      model:'I’d support another month of testing. If we still average fewer than four riders per trip, we should scale back.', checks:['有提出再試辦一個月','有說明平均四人的條件與未達時的備案']},
+    notice:['Drivers will log each trip in advance.','Schedule changes must be announced 48 hours ahead.','Expansion requires the target to be met on two consecutive weeks.'],
+    readQuestion:'其中一週達到目標後，要做什麼？',
+    decisions:['再等下一週確認是否連續達標','立即擴大規模','只需提前 48 小時通知就能擴大'], evidence:2,
+    success:'委員會採納了可驗證的試辦計畫，擴大與否有清楚依據。', repair:'一週達標是正向訊號。等下一週完成，才能依公告決定是否擴大。', training:'proposal'
+  }
+];
+
+export const CASE_BY_ID = new Map(CASES.map(item => [item.id,item]));
