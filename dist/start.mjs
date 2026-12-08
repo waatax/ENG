@@ -1,5 +1,5 @@
 // Launch the homepage and advanced course without downloading the legacy lesson/flashcard bundle.
-import {renderLearningHub,renderWordPicker,bindLearningHub} from './learning_hub.mjs?v=fluency20261208';
+import {renderLearningHub,renderWordPicker,bindLearningHub} from './learning_hub.mjs?v=caseflow20261208';
 let legacy=false,advancedApi,routeVersion=0;
 const root=document.querySelector('#app');
 const wide=window.matchMedia('(min-width:769px)');
@@ -16,7 +16,7 @@ async function route(){
  }
  if(page&&!['home','words'].includes(page)){
   legacy=true;root.innerHTML='<main class="learning-hub" style="padding:28px"><p role="status">正在開啟教材…</p></main>';
-  try{await import('./app.js?v=fluency20261208');}catch{legacy=false;root.innerHTML='<main style="padding:28px"><h1>教材暫時無法開啟</h1><p>請重新整理，或回首頁再試一次。</p><a href="#home">回首頁</a></main>';}
+  try{await import('./app.js?v=fluency20261208-caseflow');}catch{legacy=false;root.innerHTML='<main style="padding:28px"><h1>教材暫時無法開啟</h1><p>請重新整理，或回首頁再試一次。</p><a href="#home">回首頁</a></main>';}
   return;
  }
  document.title=(page==='words'?'學單字':'聽說讀實戰與考試練習')+'｜English Quest';

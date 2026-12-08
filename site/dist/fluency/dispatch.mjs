@@ -75,8 +75,8 @@ export function caseEvidence(record, scene) {
   };
 }
 
-export function caseSummary(state) {
-  const completed = CASES.filter(scene => caseRecord(state,scene).step === 'done');
+export function caseSummary(state, since = 0) {
+  const completed = CASES.filter(scene => state.cases[scene.id]?.step === 'done' && state.cases[scene.id].completedAt >= since);
   const clear = completed.filter(scene => Object.values(caseEvidence(caseRecord(state,scene),scene)).every(Boolean)).length;
   return {completed:completed.length,clear,all:CASES.length};
 }

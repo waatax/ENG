@@ -39,6 +39,7 @@ export const CASES = [
       model:'If it keeps raining, we’ll meet in the library lobby at nine. Could you let the others know?', checks:['有說下雨時九點在圖書館大廳','有請隊友通知其他人']},
     notice:['The lobby entrance is on King Street.','Bring your volunteer badge if you have one.','The doors on Park Road remain closed until ten.'],
     readQuestion:'有志工打算九點從 Park Road 進去，應先告訴他什麼？',
+    evidencePrompt:'哪一句解釋為什麼九點不能從 Park Road 進去？',
     decisions:['改由 King Street 入口進入','九點從 Park Road 進去即可','有徽章就可以在 Park Road 進入'], evidence:2,
     success:'你把入口一併說明，志工準時在室內集合。', repair:'志工在錯誤入口等候，你需要看清「十點前仍關閉」再傳一次指示。', training:'plans'
   },

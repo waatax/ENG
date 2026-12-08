@@ -321,7 +321,7 @@ function practicePage() {
   const cats = {}; for (const s of course.index.vocabSets) (cats[s.category] ||= []).push(s);
   const cat = ui.vocabCat && cats[ui.vocabCat] ? ui.vocabCat : Object.keys(cats)[0];
   return `<section class="page-head">${mascot('wow', 72)}<div><p class="eyebrow">練習</p><h1>回想一次，記得更久</h1><p class="muted">練習 +${XP.practice} XP，全對再 +${XP.perfect}。到期複習 +${XP.review}。</p></div></section>
-  <a class="school-entry card" href="../fluency/"><b>新情境聽說讀實戰</b><small>練聽懂、開口回應和找英文句證 →</small></a>
+  <a class="school-entry card" href="../fluency/#cases"><b>英語情境案件</b><small>聽英文線索、回覆對方，再用原文作決定 →</small></a>
   <div class="grid">
    <section class="card practice red"><h2>📕 錯題本</h2><p>${mist ? `${mist} 題等你改正。之後在別的場次連續答對 2 次才會移出。` : '目前沒有錯題。答錯的題目會自動收進來。'}</p><button class="btn primary" data-act="practice" data-mode="mistakes" ${mist ? '' : 'disabled'}>練習錯題</button></section>
    <section class="card practice blue"><h2>↻ 到期複習</h2>${due.length ? `<ul class="due">${due.map(u => `<li><span>${course.units.get(u).icon} ${esc(course.units.get(u).title)}</span><button class="btn small" data-act="practice" data-mode="review" data-id="${u}">複習</button></li>`).join('')}</ul>` : '<p>沒有到期的單元。完成單元後，會依 1→3→7→14→30 天安排複習。</p>'}</section>
@@ -375,7 +375,7 @@ function onboarding() {
   const step = ui.step;
   const dots = `<div class="dots">${[0, 1, 2, 3].map(i => `<span class="${i <= step ? 'on' : ''}"></span>`).join('')}</div>`;
   let body;
-  if (step === 0) body = `<div class="center">${mascot('cheer', 140)}<h1>嗨！我是阿芽 🌱</h1><p class="lead">每天幾分鐘，一關一關把英文變成你的習慣。</p><p class="muted">9 段程度、82 個單元、51 篇互動故事，從第一句招呼到大考與國際檢定。</p><button class="btn primary big" data-act="ob-next">開始</button><p><label class="link" for="import">已經有備份？匯入</label><input class="offscreen" id="import" type="file" accept="application/json,.json"></p></div>`;
+  if (step === 0) body = `<div class="center">${mascot('cheer', 140)}<h1>嗨！我是阿芽 🌱</h1><p class="lead">每天幾分鐘，一關一關把英文變成你的習慣。</p><p class="muted">9 段程度、82 個單元、51 篇互動故事，從第一句招呼到大考與國際檢定。</p><button class="btn primary big" data-act="ob-next">開始</button><p><a class="link" href="../fluency/#cases">先試一件情境案件 →</a></p><p><label class="link" for="import">已經有備份？匯入</label><input class="offscreen" id="import" type="file" accept="application/json,.json"></p></div>`;
   else if (step === 1) body = `<h1>你學英文主要是為了？</h1><div class="pick">${Object.entries(WHY_INFO).map(([k, v]) => `<button class="pick-card ${ui.why === k ? 'on' : ''}" data-act="ob-why" data-id="${k}" aria-pressed="${ui.why === k}"><span class="big-ic">${v[0]}</span><b>${v[1]}</b><small>${v[2]}</small></button>`).join('')}</div><button class="btn primary big" data-act="ob-next">下一步</button>`;
   else if (step === 2) body = `<h1>每天想練多少？</h1><div class="pick list">${Object.entries(GOALS).map(([k, v]) => `<button class="pick-card row-card ${ui.goal === k ? 'on' : ''}" data-act="ob-goal" data-id="${k}" aria-pressed="${ui.goal === k}"><b>${GOAL_INFO[k][0]}</b><span>${v} XP / 天</span><small>${GOAL_INFO[k][1]}</small></button>`).join('')}</div><p class="muted">之後可以在「我的」隨時調整。</p><button class="btn primary big" data-act="ob-next">下一步</button>`;
   else body = `<h1>從哪裡開始？</h1><div class="pick">${`<button class="pick-card" data-act="ob-start" data-id="s1"><span class="big-ic">🌱</span><b>從零開始</b><small>第 1 段：打招呼、字母、數字</small></button><button class="pick-card" data-act="placement"><span class="big-ic">🧭</span><b>先測程度</b><small>10／20／30 題，選擇檢測深度</small></button>`}</div><p class="muted">程度測驗只用來建議起點，不是正式分級。各段落都能用「跳到這裡」測驗快速前進。</p>`;

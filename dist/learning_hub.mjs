@@ -1,5 +1,5 @@
 import {vocabularyCatalog,esc} from './vocabulary_card.mjs';
-import {renderHomeHero,renderHomeDiscovery,bindHomeExperience,homeIcon} from './home_experience.mjs?v=fluency20261208';
+import {renderHomeHero,renderHomeDiscovery,bindHomeExperience,homeIcon} from './home_experience.mjs?v=caseflow20261208';
 import {computeMasteryPassport} from './mastery_passport.mjs?v=fluency20261208';
 import {ALL_LEVEL_BANDS,renderMasteryPassportSection,exportFullSiteBackup,restoreFullSiteBackup} from './mastery_passport.mjs?v=fluency20261208';
 import {renderGamificationBanner,claimDailyQuest,toggleGamificationPref,SoundJuice} from './game_juice.mjs?v=game20261208';

@@ -46,7 +46,7 @@ export function renderCase(state, scene) {
     case 'verify':
       task = `<h2 tabindex="-1">讀完證據再做決定</h2><ol class="fl-passage" lang="en">${scene.notice.map(line=>`<li><p>${line}</p></li>`).join('')}</ol><form data-form="case-decision">
         <fieldset><legend>${scene.readQuestion}</legend>${radios(scene.decisions,'choice',order(scene.decisions.length,offset+1))}</fieldset>
-        <fieldset><legend>哪一句最直接支持這個決定？</legend>${radios(scene.notice.map((_,index)=>`第 ${index+1} 句`),'evidence',order(scene.notice.length,0))}</fieldset><button class="fl-btn fl-primary" type="submit">做出決定並結案</button></form>`;
+        <fieldset><legend>${scene.evidencePrompt || '哪一句最直接支持這個決定？'}</legend>${radios(scene.notice.map((_,index)=>`第 ${index+1} 句`),'evidence',order(scene.notice.length,0))}</fieldset><button class="fl-btn fl-primary" type="submit">做出決定並結案</button></form>`;
       break;
     case 'done': {
       const result = caseEvidence(record,scene);
