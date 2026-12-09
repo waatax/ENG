@@ -25,7 +25,7 @@ PIVOT TALK 原訪談的 YouTube 頁面可確認標題與影片，瀏覽工具沒
 - `dist/sentences/daily.mjs` 保存情境碼與類內序號。每列依序為序號、英文、繁中、語塊及逐段釋義、語法或使用提醒、可選的正式及口語變體。條目會由 `catalog.mjs` 轉成帶語言、版本、來源、順序及難度的教材。在原列修訂，不重派已用序號。難度為課程編排，A1 順序在各類前十句，A2 在後十句。
 - `core.mjs` 的列序對應 `CORE-001` ～ `CORE-030`。每列引用 `DAILY-001` ～ `DAILY-300` 的一筆代表句，另提供句型、IPA 練習重點、語法與 5 個雙語例句。日常教材的斷句與語塊可配合跟讀和裝置語音，常見縮寫與連讀提醒見核心課程。
 - `patterns.mjs` 保存 8 個可獨立練習的 `PATTERN-xxx`，各有 10 × 10 × 4 組選項。測試會展開全數 3,200 種不同結果。情境互動寫在 `catalog.mjs`，每輪嵌入一個生活教材 ID。
-- `state.mjs` 管理獨立的 `eq_sentences_v1` 記錄。核心與生活課程即使共用一句，能力紀錄仍各以自己的 ID 儲存。每則教材加能力有自己的 SM-2 狀態；完成是首項已記錄的練習，熟練則要有至少兩項能力在延遲複習中各成功兩次，而且目前未到期。弱點依已記錄的作答估算。XP 和時間只計入合格的新練習或到期複習，避免重按累積。
+- `state.mjs` 管理獨立的 `eq_sentences_v1` 記錄。核心與生活課程即使共用一句，能力紀錄仍各以自己的 ID 儲存。每則教材加能力有自己的 SM-2 狀態；完成是首項已記錄的練習。熟練須有至少兩項能力各成功回想兩次，含至少一次延遲回想，而且目前未到期。弱點依已記錄的作答估算。XP 和時間只計入合格的新練習或到期複習，避免重按累積。
 - 變更 `dist/` 後，同步受影響的檔案到 `site/dist/`。若已有其他開發中的更動，只同步本次涉及的檔案。新課程的鏡像由測試逐一比對。普通啟動不需要套件安裝、編譯步驟或資料庫。
 - 音訊使用裝置端英語合成，先選本機美式聲線，再選其他英文聲線。沒有本機聲線時，可讀文本及語塊，聽力則能改做閱讀理解且只記錄閱讀。口說辨識要求瀏覽器已支援並安裝本機英文語言包，沒有可用能力時可開口後自評。本站不保存音訊或辨識逐字稿。裝置辨識僅比對文字。[MDN 裝置端辨識](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition/available_static) · [MDN 本機語音](https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesisVoice/localService)
 
@@ -55,7 +55,7 @@ PIVOT TALK 原訪談的 YouTube 頁面可確認標題與影片，瀏覽工具沒
 - `node --test scripts/test*.mjs` 執行全站回歸。
 - `node scripts/qa_sentence_first.mjs` 開啟本機 Chromium 驗證首頁到各項練習與離線載入。若 Chromium 不在常見安裝位置，將 `EQ_CHROME_PATH` 設成執行檔路徑。成功語音路徑採測試替身。
 
-全站回歸共 438 項測試通過，含 10 項短句測試。Chromium 完成整體流程、320／390／768／1280 像素版面、鍵盤焦點、亮暗主題及離線重載。受限 Windows 測試設定檔曾回報 Cache Storage 內部錯誤。改用可寫目錄及隔離瀏覽設定檔後，完成離線驗證。
+全站回歸共 438 項測試通過，含 10 項短句測試。Chromium 完成整體流程、320／390／768／1280 像素版面、鍵盤焦點與亮暗主題。離線測試停止本機伺服器，確認新的頁面文件與存檔可以重載。受限 Windows 設定檔曾回報 Cache Storage 內部錯誤，改用 `EQ_SENTENCE_PROFILE_DIR=node_modules` 與 `EQ_SENTENCE_INCOGNITO=1` 後完成驗證。
 
 ## 七輪 PDCA
 

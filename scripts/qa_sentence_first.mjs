@@ -208,6 +208,10 @@ try {
   await cdp('Input.dispatchKeyEvent', {type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9});
   assert.ok(await run(() => document.activeElement !== document.body));
   assert.equal(await run(() => JSON.parse(localStorage.eq_sentences_v1).records['DAILY-001:speaking'].voice[1]), 1);
+  await present('fluency/', '短句');
+  await click('a[href="../sentences/"]');
+  await has('從一句英文開始');
+  await present('sentences/#stats', '能力表現');
   try {
     await until('offline shell cached', () => run(async () => !!(await caches.match(location.origin + '/sentences/app.mjs'))));
   } catch (error) {
@@ -229,17 +233,15 @@ try {
     });
     throw Error('Offline registration: ' + JSON.stringify(registration), {cause: error});
   }
-  await cdp('Network.enable');
-  await cdp('Network.emulateNetworkConditions', {offline:true, latency:0, downloadThroughput:0, uploadThroughput:0});
+  await run(() => { window.sentenceOfflineReloadMarker = true; });
+  await stop(server);
+  await assert.rejects(fetch(base + 'sentences/'));
   await cdp('Page.reload');
+  await until('new document loaded from offline shell', () => run(() =>
+    window.sentenceOfflineReloadMarker === undefined && !!document.querySelector('main .sf-category')));
   await has('學習紀錄');
   await has('1 / 8');
-  assert.equal(await run(() => navigator.onLine), false);
   assert.equal(await run(() => document.documentElement.dataset.theme), 'dark');
-  await cdp('Network.emulateNetworkConditions', {offline:false, latency:0, downloadThroughput:-1, uploadThroughput:-1});
-  await present('fluency/', '短句');
-  await click('a[href="../sentences/"]');
-  await has('從一句英文開始');
   assert.deepEqual(errors, []);
   console.log('Verified Chromium flows, both theme settings, four widths, keyboard focus, saved progress and offline reload.');
 } finally {
