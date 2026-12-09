@@ -1,6 +1,7 @@
 // Cross-site Mastery Passport, All-Level Learning Highway & Unified Backup/Restore.
 import {FLUENCY_KEY, PHASES, nextMission, readProgress, skillSummary} from './fluency/progress.mjs';
 import {caseSummary} from './fluency/dispatch.mjs';
+import {SENTENCE_KEY} from './sentences/state.mjs';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export const STORAGE_KEYS = [
@@ -26,7 +27,8 @@ export const STORAGE_KEYS = [
   'eq_exam_benchmark_v1',
   'eq_exam_writing_v1',
   'eq_gamification_v1',
-  FLUENCY_KEY
+  FLUENCY_KEY,
+  SENTENCE_KEY
 ];
 
 export const ALL_LEVEL_BANDS = [

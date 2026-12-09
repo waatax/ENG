@@ -1,7 +1,15 @@
 // Network-first Service Worker for English Quest (caches core HTML/CSS/MJS/JSON shell; never bulk-caches MP3s).
 const CACHE_NAME = 'english-quest-shell-v20261208-game';
 
-self.addEventListener('install', () => {
+const SENTENCE_SHELL = [
+  'sentences/', 'sentences/index.html', 'sentences/sentences.css', 'sentences/app.mjs',
+  'sentences/views.mjs', 'sentences/speech.mjs', 'sentences/state.mjs', 'sentences/catalog.mjs',
+  'sentences/daily.mjs', 'sentences/core.mjs', 'sentences/patterns.mjs',
+  'theme.js?v=wa2', 'theme.css?v=wa2', 'brand/favicon.svg',
+].map(path => new URL(path, self.registration.scope).href);
+
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SENTENCE_SHELL)).catch(() => {}));
   self.skipWaiting();
 });
 
