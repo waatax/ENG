@@ -7,7 +7,7 @@ const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8'
 http.createServer(async(req,res)=>{
  try{
   const name=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
-  const path=resolve(root,'.'+(name==='/'?'/index.html':name));
+  const path=resolve(root,'.'+(name.endsWith('/')?`${name}index.html`:name));
   if(!path.startsWith(root.endsWith(sep)?root:root+sep)){res.writeHead(403).end();return;}
   const data=await readFile(path);
   const headers={'Content-Type':types[extname(path)]||'application/octet-stream','Cache-Control':'no-store','Accept-Ranges':'bytes'};

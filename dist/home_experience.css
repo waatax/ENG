@@ -19,6 +19,12 @@ body:has(.home-experience) :is(.shell,.main-wrapper){background:transparent!impo
 .home-serif{font-family:Georgia,'Noto Serif TC',serif;color:var(--wa-wakatake-5)}
 .home-intro{font-size:14px;color:var(--home-muted);line-height:1.9}
 .home-actions{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0 13px}
+.home-today{display:flex;align-items:baseline;gap:.4rem .85rem;flex-wrap:wrap;padding:.65rem .85rem;border-inline-start:2px solid var(--home-green);background:var(--home-sage);margin-top:1rem!important}
+.home-today span{font-size:.78rem;color:var(--home-muted)}
+.home-today strong{font-size:.93rem}
+.home-shortcuts{display:flex;flex-wrap:wrap;column-gap:1rem;row-gap:0}
+.home-shortcuts a{display:inline-flex;align-items:center;min-height:44px;color:var(--home-green);font-size:.85rem;text-underline-offset:.2em}
+.home-game-settings .gq-home-card{margin:0}
 .home-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:49px;padding:12px 18px;border:1px solid var(--home-green);border-radius:12px;text-decoration:none;font:inherit;font-size:13px;font-weight:750;cursor:pointer;line-height:1.5}
 .home-btn.primary{background:var(--home-green);color:var(--wa-on-accent);box-shadow:0 3px 0 var(--wa-wakatake-shade)}
 .home-btn.secondary{background:transparent;color:var(--home-green);border-color:var(--wa-faint)}

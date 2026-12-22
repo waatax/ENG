@@ -1,10 +1,14 @@
 // Network-first Service Worker for English Quest (caches core HTML/CSS/MJS/JSON shell; never bulk-caches MP3s).
-const CACHE_NAME = 'english-quest-shell-v20261208-game';
+const CACHE_NAME = 'english-quest-shell-v20261222-immersion';
 
 const SENTENCE_SHELL = [
   'sentences/', 'sentences/index.html', 'sentences/sentences.css', 'sentences/app.mjs',
   'sentences/views.mjs', 'sentences/speech.mjs', 'sentences/state.mjs', 'sentences/catalog.mjs',
   'sentences/daily.mjs', 'sentences/core.mjs', 'sentences/patterns.mjs',
+  'immersion/', 'immersion/index.html', 'immersion/immersion.css', 'immersion/app.mjs',
+  'immersion/views.mjs', 'immersion/state.mjs', 'immersion/audio.mjs',
+  'immersion/news_data.mjs', 'immersion/magazine_data.mjs', 'immersion/drama_data.mjs',
+  'immersion/jungle_data.mjs', 'immersion/connect_data.mjs',
   'theme.js?v=wa2', 'theme.css?v=wa2', 'brand/favicon.svg',
 ].map(path => new URL(path, self.registration.scope).href);
 
@@ -31,7 +35,7 @@ self.addEventListener('fetch', event => {
   event.respondWith(
     fetch(req)
       .then(res => {
-        if (res && res.status === 200 && /\.(html|css|mjs|js|json|webmanifest)$/.test(url.pathname)) {
+        if (res?.status === 200 && (req.mode === 'navigate' || /\.(html|css|mjs|js|json|webmanifest)$/.test(url.pathname))) {
           const clone = res.clone();
           caches.open(CACHE_NAME).then(cache => cache.put(req, clone)).catch(() => {});
         }

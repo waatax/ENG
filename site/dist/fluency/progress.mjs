@@ -1,6 +1,7 @@
 import {BANDS, EXAMS, MISSIONS, MISSION_BY_ID} from './curriculum.mjs';
 import {cleanReadingSessions} from './reading.mjs';
 import {readCases} from './dispatch.mjs';
+import {readStudy} from './study_state.mjs';
 
 export const FLUENCY_KEY = 'eq_fluency_v1';
 export const DAY = 86_400_000;
@@ -54,6 +55,7 @@ export function readProgress(storage = browserStorage()) {
     },
     attempts:{},
     cases:readCases(input?.cases),
+    study:readStudy(input?.study, settings?.exam),
     reading:cleanReadingSessions(input?.reading),
     experiment: typeof input?.experiment === 'string' ? input.experiment.slice(0, 500) : ''
   };

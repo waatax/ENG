@@ -101,7 +101,8 @@ test('Ultralearning engine is wired into JH, Exams, Progress, School, Home, HTML
   assert.match(appJs, /renderUltralearningMasteryHub\(\{ forceStage: 'junior' \}\)/);
   assert.match(appJs, /jh-retrieval-box/);
   assert.match(schoolView, /school-sdf-banner/);
-  assert.match(homeJs, /SEE · DO · FEEDBACK · RETAIN/);
+  assert.match(homeJs, /一次實戰怎麼練/);
+  assert.match(homeJs, /集中補練.*換情境驗證.*隔幾天再試/);
 
   const overview = renderAllStagesReadinessOverview();
   assert.match(overview, /五階段示範練習總覽/);

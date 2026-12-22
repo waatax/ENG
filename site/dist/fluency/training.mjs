@@ -4,12 +4,16 @@ import {MAX_WORDS, MIN_WORDS, englishWords, hasSentenceEvidence, keepReadingSess
 import {renderExams, renderLongRead, renderMission, renderOverview, renderRecord, renderSkeleton} from './training_view.mjs';
 import {advanceCase, resolveCase} from './dispatch.mjs';
 import {renderCase, renderCases} from './dispatch_view.mjs';
+import {MINUTES, PURPOSES, completeWorkshop, reviewWorkshop} from './study_state.mjs';
+import {advanceWorkshop, resolveWorkshop, startWorkshop} from './workshop.mjs';
+import {renderPlan, renderWorkshop, renderWorkshopIndex} from './workshop_view.mjs';
 
 const root = document.querySelector('#main');
 const notice = document.querySelector('#fl-notice');
 const clock = document.querySelector('#fl-clock');
 let state = readProgress();
 let current, currentCase, drillSelection, readingStart, article, draft = '';
+let workshopRoute, workshopTask;
 let countdown, focusEnds;
 let capture, stream, recordedUrl, recordingPending = false, recordingRequest = 0;
 
@@ -49,6 +53,9 @@ function render(focus = '') {
   else if (hash === '#cases') root.innerHTML = renderCases(state);
   else if (hash === '#long-read') root.innerHTML = renderLongRead(state, article);
   else if (hash === '#record') root.innerHTML = renderRecord(state);
+  else if (hash === '#plan') root.innerHTML = renderPlan(state);
+  else if (workshopRoute) root.innerHTML = renderWorkshop(state, workshopRoute, workshopTask);
+  else if (hash === '#workshop') root.innerHTML = renderWorkshopIndex(state);
   else if (hash === '#exams' || hash.startsWith('#exams/')) root.innerHTML = renderExams(state, hash.split('/')[1]);
   else if (hash === '#skeleton') root.innerHTML = renderSkeleton();
   else root.innerHTML = renderOverview(state);
@@ -56,7 +63,8 @@ function render(focus = '') {
   if (output && draft) { output.textContent = draft; output.hidden = false; }
   showRecording();
   renderClock();
-  const active = hash.startsWith('#exams') ? '#exams' : currentCase ? '#cases' : ['#cases','#record','#long-read'].includes(hash) ? hash : '#overview';
+  const active = hash.startsWith('#exams') ? '#exams' : currentCase ? '#cases' : workshopRoute ? '#workshop'
+    : ['#cases','#long-read','#record','#plan','#workshop'].includes(hash) ? hash : '#overview';
   document.querySelectorAll('.fl-header nav a').forEach(anchor => {
     if (anchor.getAttribute('href') === active) anchor.setAttribute('aria-current','page');
     else anchor.removeAttribute('aria-current');
@@ -73,10 +81,13 @@ function progress(action, {repaint = true, focus = '.fl-task h2'} = {}) {
 }
 
 function openRoute({chooseBand = true} = {}) {
+  announce('');
   drillSelection = null;
   readingStart = null;
   article = null;
   draft = '';
+  workshopRoute = resolveWorkshop(location.hash);
+  workshopTask = workshopRoute && startWorkshop(workshopRoute, state.study);
   releaseRecording();
   const band = BANDS.find(item => location.hash === `#band/${item.id}`);
   if (chooseBand && band && state.settings.band !== band.id) {
@@ -85,6 +96,21 @@ function openRoute({chooseBand = true} = {}) {
   }
   render('h1');
   window.scrollTo(0,0);
+}
+
+function stepWorkshop(action) {
+  if (!workshopRoute) return;
+  const {lesson} = workshopRoute;
+  const next = advanceWorkshop(workshopTask, lesson, action);
+  if (next === workshopTask) {
+    if (action.type === 'infer' || action.type === 'attempt') announce('請先寫下你的想法。');
+    return;
+  }
+  workshopTask = next;
+  if (action.type === 'finish' && completeWorkshop(state.study, lesson.id)) persist('已安排第一次回想。');
+  else if (action.type === 'rate' && reviewWorkshop(state.study, lesson.id, action.recalled)) persist('已更新下次回想時間。');
+  else announce('');
+  render('.fl-task h2');
 }
 
 async function playClip(control) {
@@ -180,8 +206,12 @@ function stopTimer(message) {
 root.addEventListener('click', event => {
   const control = event.target.closest('button');
   if (!control) return;
-  const {action, band, drill} = control.dataset;
-  if (BANDS.some(item => item.id === band)) {
+  const {action, band, drill, workshop} = control.dataset;
+  if (workshopRoute && workshop) {
+    if (workshop === 'spoken') stepWorkshop({type:'attempt',spoken:true});
+    else if (workshop === 'recalled' || workshop === 'forgot') stepWorkshop({type:'rate',recalled:workshop === 'recalled'});
+    else stepWorkshop({type:workshop});
+  } else if (BANDS.some(item => item.id === band)) {
     state.settings.band = band;
     persist();
     render(`[data-band="${band}"]`);
@@ -192,7 +222,7 @@ root.addEventListener('click', event => {
   else if (action === 'record') void toggleRecording(control);
   else if (action === 'start-timer') {
     const minutes = Number(root.querySelector('#focus-minutes').value);
-    if (![5,15,25,50].includes(minutes) || focusEnds) return;
+    if (![...MINUTES,50].includes(minutes) || focusEnds) return;
     focusEnds = Date.now() + minutes * 60_000;
     countdown = setInterval(renderClock, 250);
     renderClock();
@@ -271,12 +301,28 @@ root.addEventListener('submit', event => {
         seconds:readingStart === null ? null : Math.max(1, Math.ceil((performance.now() - readingStart) / 1000))});
       readingStart = null;
       break;
-    case 'settings': {
-      const {focus,routine,exam} = Object.fromEntries(data);
-      if (!Object.hasOwn(SKILLS, focus) || !Object.hasOwn(ROUTINES, routine) || (exam && !EXAMS.some(item=>item.id===exam))) break;
-      state.settings = {...state.settings,focus,routine,exam};
-      persist('已儲存學習設定。');
+    case 'study-plan': {
+      const {band, focus, routine, exam, purpose} = Object.fromEntries(data);
+      const minutes = Number(data.get('minutes'));
+      if (!BANDS.some(item => item.id === band) || !Object.hasOwn(PURPOSES,purpose) || !MINUTES.includes(minutes)
+        || !Object.hasOwn(SKILLS, focus) || !Object.hasOwn(ROUTINES, routine) || (exam && !EXAMS.some(item => item.id === exam))) break;
+      state.settings = {...state.settings,band,focus,routine,exam};
+      state.study.plan = {purpose,minutes,saved:true};
+      persist('已儲存學習計畫。');
       render('h1');
+      break;
+    }
+    case 'workshop-infer':
+      stepWorkshop({type:'infer',text:data.get('text')});
+      break;
+    case 'workshop-output':
+      stepWorkshop({type:'attempt',text:data.get('text')});
+      break;
+    case 'workshop-question': {
+      const card = workshopRoute && state.study.cards[workshopRoute.lesson.id];
+      if (!card || workshopTask.step !== 'done') break;
+      card.question = String(data.get('text') || '').trim().slice(0,140);
+      persist(card.question ? '已儲存自我提問。' : '已清除自我提問。');
       break;
     }
     case 'experiment':
@@ -328,6 +374,10 @@ window.addEventListener('hashchange', openRoute);
 window.addEventListener('storage', event => {
   if (event.key !== FLUENCY_KEY && event.key !== null) return;
   state = readProgress();
+  if (workshopRoute && !['done','unavailable'].includes(workshopTask.step)) {
+    announce('已更新其他分頁的進度。你可以接著完成這一步。');
+    return;
+  }
   openRoute({chooseBand:false});
   announce('已載入另一個分頁更新的練習進度。');
 });

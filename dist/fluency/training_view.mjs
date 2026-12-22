@@ -1,7 +1,10 @@
 import {BANDS, EXAMS, MISSIONS, PRACTICE_NOUNS, SKELETON, VERBS} from './curriculum.mjs';
-import {DAY, PHASES, ROUTINES, SKILLS, assessAttempt, availability, getAttempt, isFinished, nextMission, skillSummary} from './progress.mjs';
+import {DAY, PHASES, ROUTINES, SKILLS, assessAttempt, availability, getAttempt, isFinished, skillSummary} from './progress.mjs';
 import {MAX_WORDS, MIN_WORDS, readingWpm, weeklyWords} from './reading.mjs';
 import {caseSummary, nextCase} from './dispatch.mjs';
+import {recommendStudy} from './study_plan.mjs';
+import {MINUTES, PURPOSES, dueWorkshops} from './study_state.mjs';
+import {WORKSHOPS} from './workshop_content.mjs';
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtDate = new Intl.DateTimeFormat('zh-TW', {month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit', hourCycle:'h23'});
@@ -29,20 +32,31 @@ function missionCard(state, mission, now) {
 }
 
 export function renderOverview(state, now = Date.now()) {
-  const next = nextMission(state, now);
+  const next = recommendStudy(state, now);
   const band = bandOf(state.settings.band);
   const since = now - 7 * DAY;
   const weekly = skillSummary(state, since).completed + caseSummary(state, since).completed;
   const target = {pilot:3, sprint:5, maintain:1}[state.settings.routine];
   const scene = nextCase(state);
   const cases = caseSummary(state);
+  const due = dueWorkshops(state.study, now);
   const availableReviews = MISSIONS.flatMap(mission => [2,3].filter(phase => availability(state,mission,phase,now).open && !isFinished(state,mission,phase)).map(phase => ({mission,phase})));
-  return `<section class="fl-hero"><div><h1 tabindex="-1">把英文用出來</h1><p class="fl-lead">先聽懂、開口回應，再從英文短文找出答案和句證。遇到卡點就補一項，接著換情境確認學會了什麼。</p>${links(next ? link(route(next.mission, next.phase), `${getAttempt(state,next.mission,next.phase) ? '接續' : '開始'}${PHASES[next.phase]} · ${next.mission.title}`, 'fl-primary') : link('#record','查看本輪成果','fl-primary'))}</div><aside class="fl-routine"><h2>本週${ROUTINES[state.settings.routine]}</h2><p><strong>${weekly}</strong> / ${target} 次情境練習</p><progress aria-label="近七天練習次數" max="${target}" value="${Math.min(target, weekly)}"></progress><div class="fl-focus"><label for="focus-minutes">專注計時</label><select id="focus-minutes"><option value="5">5 分鐘</option><option value="15" selected>15 分鐘</option><option value="25">25 分鐘</option><option value="50">50 分鐘</option></select>${button('start-timer','開始')}</div></aside></section>
-  ${availableReviews.length ? `<section class="fl-card fl-due" aria-labelledby="fl-due-title"><h2 id="fl-due-title">現在可以做的複測</h2>${links(availableReviews.map(({mission,phase})=>link(route(mission,phase),`${mission.title} · ${PHASES[phase]}`)).join(''))}</section>` : ''}
-  <section class="fl-case-hero fl-case-entry"><div><h2>情境案件</h2><p>先聽線索，再開口回應。你的決定會改變對方下一句話。</p>${cases.completed ? `<p class="fl-muted">結案 ${cases.completed}/${cases.all} 件</p>` : ''}</div><div class="fl-actions">${scene ? link(`#cases/${scene.id}`,`${state.cases[scene.id] ? '接續' : '接受委託'} · ${scene.title}`,'fl-primary') : ''}${link('#cases','瀏覽案件')}</div></section>
-  <section class="fl-section"><h2>選起點</h2>${trackPicker(state)}<p class="fl-muted">${band.goal} 難度可隨時切換。</p><div class="fl-grid">${MISSIONS.filter(mission => mission.band === band.id).map(mission => missionCard(state, mission, now)).join('')}</div></section>
-  <details class="fl-card fl-details"><summary>設定學習重點與週節奏</summary><form data-form="settings" class="fl-settings"><label>優先補強 <select name="focus">${Object.entries(SKILLS).map(([id,label]) => option(id,label,state.settings.focus)).join('')}</select></label><label>學習階段 <select name="routine">${Object.entries(ROUTINES).map(([id,label]) => option(id,label,state.settings.routine)).join('')}</select></label><label>備考目標（選填） <select name="exam">${option('','目前以實用英語為主',state.settings.exam)}${EXAMS.map(exam => option(exam.id,exam.label,state.settings.exam)).join('')}</select></label><button type="submit" class="fl-btn fl-primary">儲存設定</button></form><p class="fl-muted">試跑每週 3 次，衝刺 5 次，維持 1 次。以近 7 天完成的實作、複測與案件計。可按自己的時間調整。</p></details>
-  <section class="fl-section fl-grid fl-secondary-grid"><article class="fl-card"><h2>50 個骨架詞 × 20 個核心動詞</h2><p>用少量的詞做出請求、澄清、時間、因果和條件。</p>${link('#skeleton','開始骨架暖身')}</article><article class="fl-card"><h2>把練習延伸到真人與長文</h2><p>挑一段真人錄音練抓大意，把今天的情境帶進真人對話，或用一篇長文練重述和找句證。</p>${links(link('#long-read','練一篇長文')+'<a href="https://learnenglish.britishcouncil.org/free-resources/listening">真人聽力</a><a href="../quest/#stories">站內故事</a>')}</article></section>`;
+  return `<section class="fl-hero fl-study-hero">
+    <div><h1 tabindex="-1">把英文用在情境裡</h1><p class="fl-lead">先完成一件事，補練最卡的一步，再換個情境試一次。</p>
+      <div class="fl-next"><p class="fl-context">${next.label}</p><h2>${next.title}</h2><p>${next.detail}</p>${link(next.href,next.cta,'fl-primary')}</div></div>
+    <aside class="fl-routine"><p class="fl-context">${PURPOSES[state.study.plan.purpose]} · ${band.label}</p>
+      <h2>每週${ROUTINES[state.settings.routine]}</h2><p><strong>${weekly}</strong> / ${target} 次情境練習</p>
+      <progress aria-label="近七天練習次數" max="${target}" value="${Math.min(target, weekly)}"></progress>
+      ${link('#plan',state.study.plan.saved ? '調整學習計畫' : '設定學習計畫')}
+      <details class="fl-details"><summary>專注計時</summary><div class="fl-focus"><label for="focus-minutes">練習時間</label><select id="focus-minutes">${[...MINUTES,50].map(value => option(value,`${value} 分鐘`,state.study.plan.minutes)).join('')}</select>${button('start-timer','開始')}</div></details>
+    </aside></section>
+  ${availableReviews.length || due.length ? `<section class="fl-card fl-due" aria-labelledby="fl-due-title"><h2 id="fl-due-title">到期複測與回想</h2>${links(availableReviews.map(({mission,phase})=>link(route(mission,phase),`${mission.title} · ${PHASES[phase]}`)).concat(due.map(({id,title})=>link(`#workshop/${id}/review`,`${title} · 語塊回想`))).join(''))}</section>` : ''}
+  <section class="fl-section"><h2>選一種練習</h2><div class="fl-grid fl-practice-menu">
+    <article class="fl-card"><h3>情境案件</h3><p>聽英文線索後做決定，對方會依你的選擇回應。${cases.completed ? `已結案 ${cases.completed}/${cases.all} 件。` : ''}</p>${links((scene ? link(`#cases/${scene.id}`,`${state.cases[scene.id] ? '接續' : '試一件'} · ${scene.title}`) : '')+'<a href="#cases">所有案件</a>')}</article>
+    <article class="fl-card"><h3>平行閱讀與造句</h3><p>從原文猜意思，核對中英，再用同一個語塊說自己的句子。</p>${links(link('#workshop','練一組語塊')+'<a href="#skeleton">骨架詞與核心動詞</a>')}</article>
+    <article class="fl-card"><h3>把練習延伸到長文</h3><p>帶一篇分級讀物、新聞或公告來練閉卷重述和找句證。</p>${links(link('#long-read','練一篇長文')+'<a href="../quest/#stories">站內故事</a>')}</article>
+  </div></section>
+  <section class="fl-section"><h2>依難度選情境</h2>${trackPicker(state)}<p class="fl-muted">${band.goal}</p><div class="fl-grid">${MISSIONS.filter(mission => mission.band === band.id).map(mission => missionCard(state, mission, now)).join('')}</div></section>`;
 }
 
 export function renderLongRead(state, task) {
@@ -98,8 +112,13 @@ function scores(attempt, form) {
 export function renderRecord(state, now = Date.now()) {
   const summary = skillSummary(state);
   const cases = caseSummary(state);
+  const cards = Object.values(state.study.cards);
+  const recall = dueWorkshops(state.study, now).length;
+  const reviews = cards.reduce((total, card) => total + card.reviews, 0);
+  const recalled = cards.reduce((total, card) => total + card.recalled, 0);
   return `<header class="fl-page-title"><h1 tabindex="-1">新情境裡，哪些事做得到？</h1><p>下方累計換情境及第 3、7 天的首次作答。口說以有開口的任務自評統計，閱讀需理解和句證都答對。</p></header><div class="fl-grid">${Object.entries(SKILLS).map(([id,label]) => `<div class="fl-card"><h2>${label}</h2><p class="fl-tally">${summary[id].correct} / ${summary[id].total}</p><p>${{listening:'一次完整盲聽答對',speaking:'有開口，自評完成兩個溝通重點',reading:'讀懂且找到支持答案的句子'}[id]}</p></div>`).join('')}</div>
   <section class="fl-section fl-case-hero"><div><h2>案件紀錄</h2><p>${cases.completed}/${cases.all} 件已結案 · ${cases.clear} 件三項皆達成</p></div>${link('#cases','檢視案件')}</section>
+  <section class="fl-card fl-section"><h2>語塊回想</h2><p>已練 ${cards.length} 組 · ${recall} 組可回想</p>${reviews ? `<p>看示範前能說出兩個意思，共 ${recalled}／${reviews} 次（自評）。</p>` : ''}${link('#workshop','查看回想與提問')}</section>
   <section class="fl-section"><h2>各情境練習紀錄</h2><p class="fl-muted">短文時間從打開英文到提交，含找句證的時間。建議在理解與句證都正確後，比較相近篇幅的任務。</p>${summary.completed ? MISSIONS.filter(m => isFinished(state,m,0)).map(m => `<details class="fl-card fl-details"><summary>${m.title}</summary>${m.forms.map((form,phase) => {
     const attempt = getAttempt(state,m,phase);
     const due = availability(state,m,phase,now);
@@ -173,7 +192,9 @@ export function renderMission(state, mission, phase, now = Date.now(), drillSele
       const next = phase+1;
       const whenNext = availability(state, mission, next, now);
       const message = whenNext.dueAt && !whenNext.open ? `<p>${PHASES[next]}在 ${fmtDate.format(whenNext.dueAt)} 開放。</p>` : '';
-      task = `<h2 tabindex="-1">${PHASES[phase]}已完成</h2>${scores(attempt,form)}${message}${links((whenNext.open ? link(route(mission,next),`前往${PHASES[next]}`,'fl-primary') : link('#overview','返回實戰主線','fl-primary'))+link('#record','查看學習紀錄'))}`;
+      const lesson = WORKSHOPS.find(item => item.mission === mission.id);
+      const practice = lesson && (attempt.firstChecks < form.speaking.checks.length || attempt.mode !== 'voice');
+      task = `<h2 tabindex="-1">${PHASES[phase]}已完成</h2>${scores(attempt,form)}${message}${links((whenNext.open ? link(route(mission,next),`前往${PHASES[next]}`,'fl-primary') : link('#overview','返回實戰主線','fl-primary'))+link('#record','查看學習紀錄')+(practice ? link(`#workshop/${lesson.id}`,'補練情境語塊') : ''))}`;
       break;
     }
   }

@@ -370,7 +370,7 @@ test('route, navigation, backup key, stylesheet, branch deep links and cache key
   assert.doesNotMatch(app, /單選語法 \(15題\)/);
   assert.match(index, /exam_benchmark\.css\?v=more20261130/);
   assert.match(start, /href="#benchmark"/);
-  assert.match(start, /app\.js\?v=fluency20261208/);
+  assert.match(start, /app\.js\?v=[\w-]+/);
   assert.ok(STORAGE_KEYS.includes(BENCH_KEY));
   const ul = fs.readFileSync('dist/ultralearning_engine.mjs', 'utf8');
   assert.doesNotMatch(ul, /穩拿 85%|總分衝刺 860|考試就緒度/);

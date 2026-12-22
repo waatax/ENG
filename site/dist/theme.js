@@ -61,7 +61,7 @@
     [/#benchmark/, 'compass'], [/#advanced/, 'mountain'], [/#(wordaudio|listening)/, 'audio'], [/mnemonics\//, 'bulb'],
     [/roots\//, 'sprout'], [/#knowledge/, 'library'], [/#learn$/, 'home'], [/#school$/, 'school'], [/#exams$/, 'target'],
     [/#practice$/, 'pencil'], [/#stories$/, 'book'], [/#library$/, 'library'], [/#profile$/, 'user'], [/simulation\.html/, 'timer'],
-    [/#placement/, 'compass']
+    [/#placement/, 'compass'], [/fluency\//, 'audio'], [/immersion\//, 'book'], [/sentences\//, 'pencil']
   ];
   function iconFor(href) { for (var i = 0; i < ROUTES.length; i++) if (ROUTES[i][0].test(href)) return ROUTES[i][1]; return null; }
   // Leading glyph such as "⌂ ", "Aa ", "✦", "🧭 " before the label text.

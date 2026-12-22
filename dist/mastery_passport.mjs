@@ -1,7 +1,9 @@
 // Cross-site Mastery Passport, All-Level Learning Highway & Unified Backup/Restore.
-import {FLUENCY_KEY, PHASES, nextMission, readProgress, skillSummary} from './fluency/progress.mjs';
+import {FLUENCY_KEY, readProgress, skillSummary} from './fluency/progress.mjs';
 import {caseSummary} from './fluency/dispatch.mjs';
 import {SENTENCE_KEY} from './sentences/state.mjs';
+import {IMMERSION_KEY, immersionSummary} from './immersion/state.mjs';
+import {recommendStudy} from './fluency/study_plan.mjs';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export const STORAGE_KEYS = [
@@ -28,7 +30,8 @@ export const STORAGE_KEYS = [
   'eq_exam_writing_v1',
   'eq_gamification_v1',
   FLUENCY_KEY,
-  SENTENCE_KEY
+  SENTENCE_KEY,
+  IMMERSION_KEY
 ];
 
 export const ALL_LEVEL_BANDS = [
@@ -108,15 +111,14 @@ export function computeMasteryPassport(storage = globalThis.localStorage) {
   const portfolio = safeRead(storage, 'eq_masterclass_v1') || {};
   const advanced = safeRead(storage, 'eq_advanced_course_v1') || {};
   const fluency = readProgress(storage);
+  const immersion = immersionSummary(storage);
   const direct = skillSummary(fluency);
   const cases = caseSummary(fluency);
-  const nextDirect = nextMission(fluency);
-  const fluencyAction = nextDirect ? {
-    title: `${PHASES[nextDirect.phase]} · ${nextDirect.mission.title}`,
-    desc: '在一個情境裡聽懂、開口回應，再用短文找答案和句證。',
-    href: `fluency/#mission/${nextDirect.mission.id}/${nextDirect.phase}`,
-    cta: '進入聽說讀實戰 →'
-  } : {title:'本輪情境已完成', desc:'查看新情境和隔日複測的表現，或切換難度繼續練習。', href:'fluency/#record', cta:'查看成果 →'};
+  const next = recommendStudy(fluency);
+  const fluencyAction = {...next, desc:next.detail, href:`fluency/${next.href}`};
+  const workshopCount = Object.keys(fluency.study.cards).length;
+  const hasStudyProgress = fluency.study.plan.saved || workshopCount > 0
+    || Object.keys(fluency.attempts).length > 0 || Object.keys(fluency.cases).length > 0;
   const portfolioIds = new Set(Object.entries(portfolio).filter(([,d])=>typeof d?.text==='string'&&d.text.trim()).map(([id])=>id));
   for(const [id,d] of Object.entries(advanced.units||{}))if(typeof d?.initial?.text==='string'&&d.initial.text.trim())portfolioIds.add(id);
   const portfolioCount = portfolioIds.size;
@@ -172,10 +174,13 @@ export function computeMasteryPassport(storage = globalThis.localStorage) {
     examChecks,
     direct,
     cases,
+    immersion,
     fluencyAction,
+    workshopCount,
+    hasStudyProgress,
     skills,
     nextAction,
-    hasAnyProgress: (questXp + vocabEvidence + listenCount + speakCount + storiesRead + writingCount + examChecks + direct.completed + cases.completed) > 0
+    hasAnyProgress: hasStudyProgress || immersion.totalSessions > 0 || (questXp + vocabEvidence + listenCount + speakCount + storiesRead + writingCount + examChecks + direct.completed + cases.completed) > 0
   };
 }
 
@@ -222,13 +227,6 @@ export function renderMasteryPassportSection(selectedBandId = 'starter', storage
   const p = computeMasteryPassport(storage);
   const band = ALL_LEVEL_BANDS.find(b => b.id === selectedBandId) || ALL_LEVEL_BANDS[0];
   return `<section class="hub-highway" aria-label="全程度分級學習導航與學習護照">
-    <div class="hub-next-banner">
-      <div>
-        <h2>${esc(p.fluencyAction.title)}</h2>
-        <p>${esc(p.fluencyAction.desc)}</p>
-      </div>
-      <a class="hub-cta-btn" href="${esc(p.fluencyAction.href)}">${esc(p.fluencyAction.cta)}</a>
-    </div>
     <div class="hub-band-header">
       <div>
         <h2>依程度選擇今日三步路線（Pre-A1 → C1）</h2>
@@ -255,6 +253,8 @@ export function renderMasteryPassportSection(selectedBandId = 'starter', storage
       </div>
       <p class="hub-sub"><a href="fluency/#record">新情境表現</a> · 一次盲聽答對 ${p.direct.listening.correct}/${p.direct.listening.total} · 開口自評達標 ${p.direct.speaking.correct}/${p.direct.speaking.total} · 閱讀理解與句證皆對 ${p.direct.reading.correct}/${p.direct.reading.total}</p>
       <p class="hub-sub"><a href="fluency/#cases">英語情境案件</a> · 已結案 ${p.cases.completed}/${p.cases.all} 件 · 三項皆達成 ${p.cases.clear} 件</p>
+      <p class="hub-sub"><a href="fluency/#workshop">語塊與回想</a> · 已完成 ${p.workshopCount} 組</p>
+      <p class="hub-sub"><a href="immersion/">真實美語沉浸實驗室</a> · 新聞 ${p.immersion.newsDone}/${p.immersion.newsTotal} · 雜誌 ${p.immersion.magDone}/${p.immersion.magTotal} · 美劇 ${p.immersion.dramaDone}/${p.immersion.dramaTotal} · 連音 ${p.immersion.jungleDone}/${p.immersion.jungleTotal} · 交心 ${p.immersion.connectDone}/${p.immersion.connectTotal}</p>
       ${p.hasAnyProgress ? `<p class="hub-sub"><a href="${esc(p.nextAction.href)}">${esc(p.nextAction.title)} →</a></p>` : ''}
       <div class="hub-backup-bar">
         <span>💾 跨模組全站備份（包含闖關、字卡、聯想卡、字族、會話、模考與寫作草稿，皆僅儲存在本機瀏覽器）</span>
