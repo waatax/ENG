@@ -1,0 +1,145 @@
+// 從零到近母語主線：教材完整性、紀錄規則、檢核門檻、整合與鏡像。
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { STAGES, STEPS } from '../dist/path/stages.mjs';
+import { UNITS, UNIT_BY_ID, GATE_BY_ID, order, wordCount, cardOf, range, homeView, stageView, unitView, gateView, recallView, methodView } from '../dist/path/views.mjs';
+import { GATES } from '../dist/path/gates.mjs';
+import { splitSpeaker, forSpeech, createAudio } from '../dist/path/audio.mjs';
+import { PATH_KEY, INTERVALS, emptyPath, readPath, updatePath, finishStep, saveDraft, unitIds, unitDone, dueCards, answerCard, recordGate, gateWait, addLog, currentTask, todayPlan, estimate, pathSummary, stageProgress, nextDayAt } from '../dist/path/state.mjs';
+import { STORAGE_KEYS, exportFullSiteBackup, restoreFullSiteBackup, computeMasteryPassport } from '../dist/mastery_passport.mjs';
+import { renderHomeHero, renderPathStrip } from '../dist/home_experience.mjs';
+
+const dist = new URL('../dist/', import.meta.url), site = new URL('../site/dist/', import.meta.url);
+const T0 = new Date(2026, 11, 23, 9).getTime();
+const memory = () => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), m }; };
+const fresh = () => ({ rate: 1, zh: new Set(), g: [], gs: [], gw: [], sayChecks: [], writeChecks: [] });
+const doStage = (s, id, now) => { for (const u of unitIds(id)) for (const t of STEPS) finishStep(s, u, t.id, { pick: 0 }, now); };
+const good = { answers: [true, true, true, false], speak: [true, true, true], write: [true, true, true], words: 200, minWords: 50, listenMode: 'audio' };
+const questions = () => [...UNITS.flatMap(u => [u.gist, u.detail]), ...GATES.flatMap(g => [...g.listen.qs, ...g.read.qs])];
+const plain = text => text.map(r => splitSpeaker(Array.isArray(r) ? r[0] : r).text).join(' ');
+
+test('eight stages each have five complete units and one gate', () => {
+  assert.equal(STAGES.length, 8); assert.equal(UNITS.length, 40); assert.equal(UNIT_BY_ID.size, 40); assert.equal(GATE_BY_ID.size, 8);
+  for (const s of STAGES) for (const id of unitIds(s.id)) {
+    const u = UNIT_BY_ID.get(id); assert.equal(u.stage, s.id);
+    for (const [e, z] of u.text) { assert.match(e, /[A-Za-z]/); assert.match(z, /[\u3400-\u9fff]/, `${id}: ${e}`); }
+    assert.equal(u.chunks.length, 4, id); assert.equal(u.say.points.length, 3, id); assert.equal(u.write.checks.length, 3, id);
+    assert.ok(u.sound.lines.length >= 2 && u.pattern.ex.length === 2, id);
+    assert.ok(wordCount(u.write.model) >= s.minWords, `${id} writing model ${wordCount(u.write.model)} meets ${s.minWords}`);
+  }
+  for (const g of GATES) assert.ok(wordCount(g.write.model) >= g.write.min, g.stage);
+});
+test('texts get longer by stage and gate texts are unseen', () => {
+  const mean = STAGES.map(s => unitIds(s.id).reduce((n, id) => n + wordCount(plain(UNIT_BY_ID.get(id).text)), 0) / 5);
+  for (let i = 1; i < 5; i++) assert.ok(mean[i] > mean[i - 1], `stage ${i + 1}: ${mean.map(Math.round)}`);
+  const seen = UNITS.map(u => plain(u.text)).join(' ');
+  for (const g of GATES) for (const line of [...g.listen.text, ...g.read.text]) { const t = splitSpeaker(line).text; if (wordCount(t) > 6) assert.ok(!seen.includes(t), t); }
+});
+test('questions have distinct options, explanations, and no length giveaway', () => {
+  const qs = questions(); assert.equal(qs.length, 112);
+  for (const q of qs) { assert.equal(new Set(q.o).size, 3, q.q); assert.ok(q.why.length >= 15, q.q); }
+  const longest = qs.filter(q => q.o[0].length > Math.max(q.o[1].length, q.o[2].length)).length;
+  assert.ok(longest / qs.length < 0.4, `correct option is longest in ${longest}/112`);
+  const slots = [0, 0, 0]; for (const q of qs) { const o = order(q); assert.deepEqual([...o].sort(), [0, 1, 2]); assert.deepEqual(o, order(q)); slots[o.indexOf(0)]++; }
+  for (const n of slots) assert.ok(n > 20, `answer slots ${slots}`);
+});
+test('site copy uses no simplified characters in teaching text', () => {
+  const all = JSON.stringify([STAGES, UNITS, GATES]);
+  assert.doesNotMatch(all, /[这们说话时对问开关门见学习认识让应该没边]/u);
+});
+test('recording a step keeps the first answer and schedules chunks for the next day', () => {
+  const s = emptyPath(); s.stage = 's1';
+  assert.equal(finishStep(s, 's1-u1', 'listen', { pick: 2, ok: false }, T0), true);
+  assert.equal(finishStep(s, 's1-u1', 'listen', { pick: 0, ok: true }, T0 + 5), false);
+  assert.equal(s.units['s1-u1'].steps.listen.pick, 2);
+  finishStep(s, 's1-u1', 'sound', {}, T0);
+  assert.equal(dueCards(s, T0).length, 0); assert.equal(dueCards(s, nextDayAt(T0, 1)).length, 4);
+});
+test('spacing advances only on due recall and resets after a miss', () => {
+  const s = emptyPath(); s.stage = 's1'; finishStep(s, 's1-u1', 'sound', {}, T0); const id = 's1-u1-0';
+  assert.equal(answerCard(s, id, true, T0), false);
+  let now = nextDayAt(T0, 1);
+  for (const gap of INTERVALS.slice(1)) { assert.equal(answerCard(s, id, true, now), true); assert.equal(s.cards[id].due, nextDayAt(now, gap)); assert.equal(answerCard(s, id, true, now), false); now = s.cards[id].due; }
+  answerCard(s, id, false, now); assert.equal(s.cards[id].box, 0); assert.equal(s.cards[id].due, nextDayAt(now, 1));
+});
+test('gate needs input, speaking and writing together; passing moves on and never moves back', () => {
+  for (const bad of [{ answers: [true, true, false, false] }, { speak: [true, true, false] }, { write: [true, false, true] }, { words: 49 }]) {
+    const s = emptyPath(); s.stage = 's3'; assert.equal(recordGate(s, 's3', { ...good, ...bad }, T0).pass, false); assert.equal(s.stage, 's3');
+    assert.ok(gateWait(s, 's3', T0 + 1000) > 0); assert.equal(gateWait(s, 's3', nextDayAt(T0, 1)), 0);
+  }
+  const s = emptyPath(); s.stage = 's3'; recordGate(s, 's5', good, T0); assert.equal(s.stage, 's6'); recordGate(s, 's2', good, T0); assert.equal(s.stage, 's6');
+  recordGate(s, 's8', good, T0); assert.equal(s.stage, 's6');
+  recordGate(s, 's5', { ...good, answers: [] }, T0 + 1); assert.ok(s.gates.s5.passedAt);
+});
+test('current task walks steps, units, gate, then open-ended practice', () => {
+  const s = emptyPath(); assert.equal(currentTask(s), null); s.stage = 's8';
+  assert.equal(currentTask(s).href, '#unit/s8-u1/listen'); finishStep(s, 's8-u1', 'listen', {}, T0); assert.equal(currentTask(s).step, 'read');
+  doStage(s, 's8', T0); assert.ok(unitDone(s, 's8-u5')); assert.equal(currentTask(s).type, 'gate');
+  recordGate(s, 's8', good, T0); assert.equal(currentTask(s).type, 'free');
+});
+test('daily plan fits the chosen minutes for new, reviewing and gate-ready learners', () => {
+  for (const minutes of [15, 30, 60, 90]) for (const kind of ['new', 'review', 'gate']) {
+    const s = emptyPath(); s.stage = 's4'; s.minutes = minutes; let now = T0;
+    if (kind === 'review') { finishStep(s, 's4-u1', 'sound', {}, T0); now = nextDayAt(T0, 1); }
+    if (kind === 'gate') doStage(s, 's4', T0);
+    const plan = todayPlan(s, now), sum = plan.reduce((n, p) => n + p.min, 0);
+    assert.ok(plan.every(p => Number.isInteger(p.min) && p.min > 0), JSON.stringify(plan));
+    if (!(kind === 'gate' && minutes < 30)) assert.ok(sum <= minutes, `${minutes}/${kind}: ${sum}`);
+    assert.ok(plan.some(p => ['主線', '檢核'].includes(p.kind)));
+  }
+});
+test('time estimate uses published cumulative hours minus the finished level', () => {
+  const zero = estimate('s1', 60); assert.equal(zero.at(-1).cefr, 'C2'); assert.ok(Math.abs(zero.at(-1).months[1] - 1200 / 30.4) < 0.01);
+  const b1 = estimate('s4', 60)[0]; assert.ok(Math.abs(b1.months[0] - 170 / 30.4) < 0.01); assert.deepEqual(estimate('s8', 30), []);
+  assert.equal(range([2, 5]), '2–5 個月'); assert.equal(range([36, 48]), '3–4 年'); assert.equal(range([14, 24]), '14 個月到 2 年');
+});
+test('log validates amounts and counts toward the current stage only', () => {
+  const s = emptyPath(); assert.equal(addLog(s, 'read', 100, 'x', T0), false); s.stage = 's2';
+  for (const n of [0, -5, NaN, 'abc', 200001]) assert.equal(addLog(s, 'read', n, '', T0), false);
+  assert.equal(addLog(s, 'listen', 601, '', T0), false); assert.ok(addLog(s, 'read', '1200', 'Book', T0)); assert.ok(addLog(s, 'listen', 20, '', T0));
+  assert.equal(stageProgress(s, 's2').words, 1200); assert.equal(stageProgress(s, 's2').minutes, 20); assert.equal(stageProgress(s, 's3').words, 0);
+});
+test('storage survives reload, damaged fields and backup; corrupt or newer data is never overwritten', () => {
+  const st = memory(); updatePath(s => { s.stage = 's2'; finishStep(s, 's2-u1', 'sound', {}, T0); saveDraft(s, 's2-u1', 'Hello'); }, { storage: st, now: T0 });
+  assert.equal(readPath(st).state.units['s2-u1'].draft, 'Hello');
+  assert.ok(STORAGE_KEYS.includes(PATH_KEY)); const copy = memory(); assert.ok(restoreFullSiteBackup(exportFullSiteBackup(st), copy).ok); assert.deepEqual(readPath(copy), readPath(st));
+  for (const raw of ['{oops', JSON.stringify({ version: 99, stage: 's5' })]) { const b = memory(); b.setItem(PATH_KEY, raw); assert.equal(updatePath(s => { s.stage = 's1'; }, { storage: b }).saved, false); assert.equal(b.getItem(PATH_KEY), raw); }
+  const odd = memory(); odd.setItem(PATH_KEY, JSON.stringify({ version: 1, stage: 'zz', units: { 'x': 1, 's1-u1': null }, cards: { 's1-u1-0': null, bad: 1 }, gates: { s1: null }, log: [null, 3], days: 'x' }));
+  const r = readPath(odd).state; assert.equal(r.stage, null); homeView(r); stageView(r, 's1');
+});
+test('every page renders for every unit without missing values', () => {
+  const s = emptyPath(); s.stage = 's1'; const ok = h => assert.doesNotMatch(h, /undefined|\[object|NaN|null/);
+  ok(homeView(emptyPath())); ok(homeView(s)); ok(methodView()); ok(recallView(s, fresh(), T0));
+  for (const x of STAGES) { ok(stageView(s, x.id)); const before = gateView(s, x.id, fresh(), T0); ok(before); assert.ok(!before.includes('正解') && !before.includes('示範'), 'no answers before submit'); assert.ok(!before.includes(splitSpeaker(GATE_BY_ID.get(x.id).listen.text[0]).text.slice(0, 14)), 'script hidden'); }
+  for (const u of UNITS) for (const t of STEPS) ok(unitView(s, u.id, t.id, fresh()));
+  assert.ok(!unitView(s, 's5-u1', 'listen', fresh()).includes('software company'), 'listening hides script');
+  assert.ok(!unitView(s, 's5-u1', 'write', fresh()).includes(UNIT_BY_ID.get('s5-u1').write.model.slice(0, 20)), 'model hidden before writing');
+  doStage(s, 's1', T0); recordGate(s, 's1', good, T0); ok(gateView(s, 's1', { ...fresh(), g: [0, 0, 0, 1], result: s.gates.s1.last }, T0));
+  assert.match(recallView(s, { flip: true }, nextDayAt(T0, 1)), /說出來了/); assert.equal(cardOf('s8-u5-3').unit.id, 's8-u5'); assert.equal(cardOf('bad'), null);
+});
+test('speech text drops stage directions and gives two speakers different voices', () => {
+  assert.equal(forSpeech('It’s QUITE ↘↗ good. （有保留）'), 'It’s quite good.'); assert.equal(forSpeech('ship / sheep'), 'ship, sheep');
+  for (const u of UNITS) for (const l of u.sound.lines) assert.doesNotMatch(forSpeech(l), /[/↗↘→（）\u3400-\u9fff]/, `${u.id}: ${l}`);
+  const said = [], env = { SpeechSynthesisUtterance: class { constructor(t) { this.text = t; } }, speechSynthesis: { cancel() {}, getVoices: () => [{ lang: 'en-US', n: 1 }, { lang: 'en-GB', n: 2 }, { lang: 'zh-TW', n: 3 }], speak(u) { said.push([u.text, u.voice.n]); u.onend(); } } };
+  let done; createAudio(env).play(['A|Hi.', 'B|Hello.', 'A|Bye.'], { onDone: x => { done = x; } }); assert.deepEqual(said, [['Hi.', 1], ['Hello.', 2], ['Bye.', 1]]); assert.equal(done, true);
+  let list = [], wake; const late = []; const slow = { SpeechSynthesisUtterance: env.SpeechSynthesisUtterance, speechSynthesis: { cancel() {}, getVoices: () => list, addEventListener: (_, f) => { wake = f; }, removeEventListener() {}, speak(u) { late.push(u.text); u.onend(); } } };
+  createAudio(slow).play(['Hi.'], { onDone: x => { done = x; } }); assert.deepEqual(late, []); list = [{ lang: 'en-US' }]; wake(); assert.deepEqual(late, ['Hi.']); assert.equal(done, true);
+  const mix = [], both = { ...env, speechSynthesis: { cancel() {}, getVoices: () => [{ lang: 'en-US', n: 'net', localService: false }, { lang: 'en-GB', n: 'local', localService: true }], speak(u) { mix.push(u.voice.n); u.onend(); } } }; createAudio(both).play(['Hi.']); assert.deepEqual(mix, ['local']);
+  assert.equal(createAudio({}).play(['Hi'], { onDone: x => { done = x; } }), false); assert.equal(done, false);
+});
+test('a silent voice reports failure instead of waiting forever', t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  let done = null; const env = { SpeechSynthesisUtterance: class {}, speechSynthesis: { cancel() {}, getVoices: () => [{ lang: 'en-US' }], speak() {} } };
+  createAudio(env).play(['Hi.'], { onDone: x => { done = x; } }); t.mock.timers.tick(14999); assert.equal(done, null); t.mock.timers.tick(1); assert.equal(done, false);
+  done = null; env.speechSynthesis.speak = u => u.onstart(); createAudio(env).play(['Hi.', 'Bye.'], { onDone: x => { done = x; } }); t.mock.timers.tick(20000); t.mock.timers.tick(20000); assert.equal(done, true);
+});
+test('homepage, navigation, passport and offline cache lead to the path', () => {
+  const st = memory(); assert.match(renderHomeHero(), /primary" href="path\/"/);
+  updatePath(s => { s.stage = 's3'; }, { storage: st, now: T0 }); const p = pathSummary(st, T0); assert.equal(p.next.href, 'path/#unit/s3-u1/listen');
+  assert.match(renderHomeHero(null, p), /primary" href="path\/#unit\/s3-u1\/listen"/); assert.match(renderPathStrip(STAGES, p), /stage\/s3" aria-current="step"/); assert.equal(computeMasteryPassport(st).path.started, true);
+  const read = f => readFileSync(new URL(f, dist), 'utf8'), sw = read('sw.js');
+  for (const f of ['start.mjs', 'app.js']) assert.match(read(f), /href="path\/"/, f); assert.match(read('platform_nav.mjs'), /'path\/'/);
+  for (const f of readdirSync(new URL('path/', dist))) { assert.ok(sw.includes(`path/${f}`), `offline ${f}`); assert.ok(readFileSync(new URL('path/' + f, dist)).equals(readFileSync(new URL('path/' + f, site))), `mirror ${f}`); }
+  for (const s of STAGES) for (const [, , h] of s.boosts) { const dir = h.split('#')[0]; if (dir) assert.ok(existsSync(new URL(dir + 'index.html', dist)), h); }
+});

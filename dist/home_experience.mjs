@@ -63,12 +63,17 @@ const iconPaths={
 };
 export const homeIcon=(name)=>`<svg class="home-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name]||iconPaths.spark}</svg>`;
 
-export function renderHomeHero(next) {
+// 主線入口：next 是實戰的下一步，path 是主線摘要（pathSummary）。
+export function renderPathStrip(stages, path) {
+  return `<section class="home-section home-path" aria-labelledby="home-path-heading"><div class="home-section-heading"><div><h2 id="home-path-heading">從零到近母語，八個階段</h2></div><a class="home-text-link" href="path/#method">怎麼設計的 ↗</a></div><ol class="home-path-list">${stages.map(s => `<li><a href="path/#stage/${s.id}"${path?.stage?.id === s.id ? ' aria-current="step"' : ''}><b>${esc(s.cefr)}</b><span>${esc(s.name)}</span></a></li>`).join('')}</ol></section>`;
+}
+export function renderHomeHero(next, path = null) {
+  const started = Boolean(path?.started);
   return `<section class="home-hero" aria-labelledby="home-heading">
-    <div class="home-hero-copy"><h1 id="home-heading">把學過的英文，<br><span class="home-serif">用在真實情境。</span></h1>
-      <p class="home-intro">先聽懂對方說什麼，開口回應，再從英文原文確認細節。做完一輪，換個情境看看自己能不能再做到。</p>
-      ${next ? `<p class="home-today"><span>${esc(next.label)}</span><strong>${esc(next.title)}</strong></p>` : ''}
-      <div class="home-actions"><a class="home-btn primary" href="${next ? esc(next.href) : 'fluency/'}">${next ? esc(next.cta) : '開始聽說讀實戰'} <span aria-hidden="true">→</span></a><a class="home-btn secondary" href="fluency/#plan">設定學習計畫</a></div>
+    <div class="home-hero-copy"><h1 id="home-heading">從第一句英文，<br><span class="home-serif">走到有自己的聲音。</span></h1>
+      <p class="home-intro">八個階段、40 個單元。每個單元用同一篇材料練聽、讀、說、寫，隔天再回想。通過四技檢核，就往下一階段。</p>
+      ${started ? `<p class="home-today"><span>${path.due ? `${path.due} 個語塊待回想` : '主線進度'}</span><strong>${esc(path.next.title)}</strong></p>` : ''}
+      <div class="home-actions"><a class="home-btn primary" href="${started ? esc(path.next.href) : 'path/'}">${started ? '繼續主線' : '選起點，開始學'} <span aria-hidden="true">→</span></a><a class="home-btn secondary" href="${next ? esc(next.href) : 'fluency/'}">${next ? esc(next.cta) : '聽說讀實戰'}</a></div>
       <nav class="home-shortcuts" aria-label="更多學習入口"><a href="immersion/">美語沉浸（新聞・雜誌・美劇・交心）</a><a href="sentences/">短句練習</a><a href="fluency/#cases">情境案件</a><a href="fluency/#workshop">雙語與造句</a><a href="quest/#placement">測程度</a><a href="quest/#quickstart">闖關</a><a href="fluency/#exams">備考</a></nav>
     </div>
     <section class="home-warmup" aria-label="首頁互動暖身"><div class="warmup-top"><span>${homeIcon('spark')} 暖身三題</span></div><div id="home-warmup-body">${renderWarmup()}</div></section>

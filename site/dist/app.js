@@ -744,7 +744,7 @@ function shell(body) {
         </div>
 
         <details class="site-menu" ${typeof window !== 'undefined' && window.innerWidth <= 768 ? '' : 'open'}><summary>學習導覽</summary><nav class="nav" aria-label="主要導覽">
-<a href="#home">⌂ 首頁</a><a href="fluency/">聽說讀實戰</a><a href="#words">Aa 學單字</a><a href="#advanced">◇ C1→C2 精進課程</a><a href="quest/">✦ 玩遊戲</a><a href="#wordaudio">♫ MP3 聽讀</a><a href="mnemonics/">💡 聯想記憶</a><a href="roots/">🌱 字根字族</a><a href="#knowledge">▤ 教材總覽</a><details><summary>課程、練習與工具</summary><button data-toggle-reading-drawer="true">閱讀設定</button>${nav.map(([id,num,label])=>`<a href="#${id}">${label}</a>`).join('')}</details>
+<a href="#home">⌂ 首頁</a><a href="path/">從零到近母語</a><a href="fluency/">聽說讀實戰</a><a href="#words">Aa 學單字</a><a href="#advanced">◇ C1→C2 精進課程</a><a href="quest/">✦ 玩遊戲</a><a href="#wordaudio">♫ MP3 聽讀</a><a href="mnemonics/">💡 聯想記憶</a><a href="roots/">🌱 字根字族</a><a href="#knowledge">▤ 教材總覽</a><details><summary>課程、練習與工具</summary><button data-toggle-reading-drawer="true">閱讀設定</button>${nav.map(([id,num,label])=>`<a href="#${id}">${label}</a>`).join('')}</details>
         </nav></details>
         <div class="side-foot">
           <strong>108課綱・自學教材持續更新</strong><br>

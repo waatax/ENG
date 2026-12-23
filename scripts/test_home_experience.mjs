@@ -43,7 +43,7 @@ test('warm-up history is bounded and included in the actual full-site backup',()
  const copy=memory();assert.ok(restoreFullSiteBackup(exportFullSiteBackup(store),copy).ok);assert.deepEqual(readWarmups(copy),readWarmups(store));
 });
 test('homepage prioritizes direct practice and keeps placement, game and four diagrams',()=>{
- const hero=renderHomeHero();assert.match(hero,/home-btn primary" href="fluency\/"/);assert.match(hero,/href="quest\/#placement"/);assert.match(hero,/href="quest\/#quickstart"/);assert.match(hero,/id="home-warmup-body"/);assert.match(hero,/暖身不判定程度/);
+ const hero=renderHomeHero();assert.match(hero,/home-btn primary" href="path\/"/);assert.match(hero,/home-btn secondary" href="fluency\/"/);assert.match(hero,/href="quest\/#placement"/);assert.match(hero,/href="quest\/#quickstart"/);assert.match(hero,/id="home-warmup-body"/);assert.match(hero,/暖身不判定程度/);
  const discovery=renderHomeDiscovery();for(const id of ['be','time','sentence','argument']){assert.ok(discovery.includes(`data-home-concept="${id}"`));const panel=renderConceptPanel(id);assert.match(panel,/<caption>/);assert.match(panel,/scope="col"/);assert.match(panel,/scope="row"/);assert.match(panel,/<figcaption>/);assert.match(panel,/<details/);assert.ok(!/undefined|\[object Object\]/.test(panel));}
  const html=fs.readFileSync('dist/index.html','utf8');assert.match(html,/home_experience\.css\?v=[\w-]+/);assert.match(html,/start\.mjs\?v=[\w-]+/);
 });

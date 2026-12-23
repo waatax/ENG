@@ -1,5 +1,5 @@
 // Network-first Service Worker for English Quest (caches core HTML/CSS/MJS/JSON shell; never bulk-caches MP3s).
-const CACHE_NAME = 'english-quest-shell-v20261222-immersion';
+const CACHE_NAME = 'english-quest-shell-v20261223-path';
 
 const SENTENCE_SHELL = [
   'sentences/', 'sentences/index.html', 'sentences/sentences.css', 'sentences/app.mjs',
@@ -9,6 +9,8 @@ const SENTENCE_SHELL = [
   'immersion/views.mjs', 'immersion/state.mjs', 'immersion/audio.mjs',
   'immersion/news_data.mjs', 'immersion/magazine_data.mjs', 'immersion/drama_data.mjs',
   'immersion/jungle_data.mjs', 'immersion/connect_data.mjs',
+  'path/', 'path/index.html', 'path/path.css', 'path/app.mjs', 'path/views.mjs', 'path/state.mjs', 'path/stages.mjs', 'path/audio.mjs',
+  'path/units_a.mjs', 'path/units_b.mjs', 'path/units_c.mjs', 'path/gates.mjs',
   'theme.js?v=wa2', 'theme.css?v=wa2', 'brand/favicon.svg',
 ].map(path => new URL(path, self.registration.scope).href);
 

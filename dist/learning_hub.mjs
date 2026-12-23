@@ -1,12 +1,13 @@
 import {vocabularyCatalog,esc} from './vocabulary_card.mjs';
-import {renderHomeHero,renderHomeDiscovery,bindHomeExperience,homeIcon} from './home_experience.mjs?v=imm20261222';
-import {ALL_LEVEL_BANDS,computeMasteryPassport,renderMasteryPassportSection,exportFullSiteBackup,restoreFullSiteBackup} from './mastery_passport.mjs?v=imm20261222';
+import {renderHomeHero,renderPathStrip,renderHomeDiscovery,bindHomeExperience,homeIcon} from './home_experience.mjs?v=path20261223';
+import {STAGES} from './path/stages.mjs';
+import {ALL_LEVEL_BANDS,computeMasteryPassport,renderMasteryPassportSection,exportFullSiteBackup,restoreFullSiteBackup} from './mastery_passport.mjs?v=path20261223';
 import {renderGamificationBanner,claimDailyQuest,toggleGamificationPref,SoundJuice} from './game_juice.mjs?v=game20261208';
 export const levels=[['','全部程度'],['elem_1000','國小'],['jhs_2000','國中'],['shs_3000','高中'],['toeic','TOEIC'],['toefl','TOEFL'],['sat','SAT'],['gre','GRE'],['gmat','GMAT']];
 let tier='',query='',items=null,limit=20,loadError=false,selectedBand='starter';
 export function renderLearningHub(){
  const p=computeMasteryPassport();
- return `<article class="learning-hub home-experience">${renderHomeHero(p.hasStudyProgress ? p.fluencyAction : null)}${renderHomeDiscovery()}
+ return `<article class="learning-hub home-experience">${renderHomeHero(p.hasStudyProgress ? p.fluencyAction : null, p.path)}${renderPathStrip(STAGES, p.path)}${renderHomeDiscovery()}
  <details class="home-picker-toggle home-game-settings"><summary>闖關與遊戲設定</summary>${renderGamificationBanner()}</details>
  <section class="home-section" aria-labelledby="home-tools-heading"><div class="home-section-heading"><div><h2 id="home-tools-heading">學習工具</h2></div><a class="home-text-link" href="#words">學單字與搜尋 ↗</a></div><div class="home-tools">${[['immersion/','compass','真實美語沉浸實驗室','新聞・雜誌・美劇・叢林連音・交心'],['#flashcards','spark','每日單字小遠征','先回想，再看答案 · 中英雙向'],['mnemonics/','leaf','圖像聯想記憶','1,000 字 · 口訣與 MP3'],['roots/','book','字根與字族','500 組 · 看懂單字零件'],['#listening','sound','會話與跟讀','聽懂情境，練習自己說']].map(([href,icon,title,desc])=>`<a class="home-tool" href="${href}"><span>${homeIcon(icon)}</span><strong>${title}</strong><small>${desc}</small></a>`).join('')}</div></section>
  ${renderMasteryPassportSection(selectedBand)}<details class="home-picker-toggle"><summary>搜尋 9,500 張單字卡與雙語例句</summary>${renderWordPicker()}</details><details class="hub-library home-library"><summary>完整教材與其他工具</summary><div class="hub-library-links">${[['#knowledge','知識點與圖解'],['#curriculum108','學年課程'],['#grammar','文法教室'],['#diagnostic','程度檢核'],['#wordaudio','MP3 聽讀'],['#wordpractice','拼字與複習'],['#progress','學習紀錄'],['EN/','全英文學習'],['quest/simulation.html','擬真計時模考']].map(([url,label])=>`<a href="${url}">${label} →</a>`).join('')}</div></details><p class="home-source-note">學習設計參考 <a href="https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors" target="_blank" rel="noopener noreferrer">CEFR 能力描述</a>與 <a href="https://www.edresearch.edu.au/guides-resources/practice-guides/spacing-and-retrieval-practice-guide-full-publication" target="_blank" rel="noopener noreferrer">AERO 提取與間隔練習指南</a>。本站內容不代表官方認證或已驗證的個人學習成效。進度保存在此瀏覽器，可用學習護照匯出備份。</p></article>`;
@@ -35,7 +36,7 @@ export function bindLearningHub(root){hubController?.abort();hubController=new A
    const file=e.target.files[0];if(file.size>8e6){const st=root.querySelector('#hub-backup-status');if(st)st.textContent='備份檔過大，請確認檔案。';return;}
    const res=restoreFullSiteBackup(await file.text());
    const hero=root.querySelector('.home-hero');
-   if(res.ok&&hero){const p=computeMasteryPassport();hero.outerHTML=renderHomeHero(p.hasStudyProgress ? p.fluencyAction : null);}
+   if(res.ok&&hero){const p=computeMasteryPassport();hero.outerHTML=renderHomeHero(p.hasStudyProgress ? p.fluencyAction : null, p.path);const strip=root.querySelector('.home-path');if(strip)strip.outerHTML=renderPathStrip(STAGES,p.path);}
    const hw=root.querySelector('.hub-highway');if(hw)hw.outerHTML=renderMasteryPassportSection(selectedBand);
    const st=root.querySelector('#hub-backup-status');if(st)st.textContent=res.message;
   }

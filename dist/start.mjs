@@ -1,9 +1,9 @@
 // Launch the homepage and advanced course without downloading the legacy lesson/flashcard bundle.
-import {renderLearningHub,renderWordPicker,bindLearningHub} from './learning_hub.mjs?v=imm20261222';
+import {renderLearningHub,renderWordPicker,bindLearningHub} from './learning_hub.mjs?v=path20261223';
 let legacy=false,advancedApi,routeVersion=0;
 const root=document.querySelector('#app');
 const wide=window.matchMedia('(min-width:769px)');
-function shell(content){return `<div class="shell"><aside class="side"><a class="brand" href="#home" style="color:var(--wa-on-solid);text-decoration:none">English<span> Quest.</span></a><details class="site-menu"${wide.matches?' open':''}><summary>學習導覽</summary><nav class="nav"><a href="#home">⌂ 首頁</a><a href="immersion/">美語沉浸實驗室</a><a href="fluency/">聽說讀實戰</a><a href="sentences/">短句練習</a><a href="#words">Aa 學單字</a><a href="quest/">✦ 玩遊戲</a><a href="#jh/path">國中英語</a><a href="#benchmark">🧭 考試對標</a><a href="#advanced">◇ C1→C2 精進課程</a><a href="#wordaudio">♫ MP3 聽讀</a><a href="mnemonics/">💡 聯想記憶</a><a href="roots/">🌱 字根字族</a><a href="#knowledge">▤ 教材與工具</a></nav></details></aside><div class="main-wrapper"><main class="main" id="main-content">${content}</main></div></div>`;}
+function shell(content){return `<div class="shell"><aside class="side"><a class="brand" href="#home" style="color:var(--wa-on-solid);text-decoration:none">English<span> Quest.</span></a><details class="site-menu"${wide.matches?' open':''}><summary>學習導覽</summary><nav class="nav"><a href="#home">⌂ 首頁</a><a href="path/">從零到近母語</a><a href="immersion/">美語沉浸實驗室</a><a href="fluency/">聽說讀實戰</a><a href="sentences/">短句練習</a><a href="#words">Aa 學單字</a><a href="quest/">✦ 玩遊戲</a><a href="#jh/path">國中英語</a><a href="#benchmark">🧭 考試對標</a><a href="#advanced">◇ C1→C2 精進課程</a><a href="#wordaudio">♫ MP3 聽讀</a><a href="mnemonics/">💡 聯想記憶</a><a href="roots/">🌱 字根字族</a><a href="#knowledge">▤ 教材與工具</a></nav></details></aside><div class="main-wrapper"><main class="main" id="main-content">${content}</main></div></div>`;}
 function renderAdvanced(){const main=root.querySelector('.main');main.innerHTML=advancedApi.renderAdvancedCourse();advancedApi.bindAdvancedCourse(root,renderAdvanced);}
 async function route(){
  if(legacy)return;
