@@ -352,6 +352,91 @@ export const EXAM_BY_ID = new Map(EXAM_ATLAS.map(e => [e.id, e]));
 // 慣例：o[0] 為正解（畫面以固定種子重排）；select: 2 時 answer 為 [0, 1]（o[0] 與 o[1] 為正解），wrong 以原索引對應每個干擾選項的具體錯因。
 export const EXAM_SAMPLERS = [
   {
+    id: 'smp-cap', exam: 'cap', tag: '國中會考 CAP・生活公告與跨句推論',
+    select: 1,
+    passage: 'Sunny Pool Summer Hours:\n• Tue–Fri: 6:00 a.m.–8:00 p.m.\n• Sat–Sun: 8:00 a.m.–9:00 p.m.\n• Monday: Closed for cleaning.\nNote: Swim caps are required in all lanes. Lockers need a NT$10 coin (returned after use).',
+    q: 'If Kevin wants to swim at 7:00 a.m. on Saturday, what will happen?',
+    o: [
+      'He will have to wait an hour because the pool opens at eight.',
+      'He can walk straight into the water as long as he wears a swim cap and brings a ten-dollar coin.',
+      'He will find the entire swimming pool closed all day long for its weekly deep-cleaning maintenance.'
+    ],
+    wrong: {
+      1: '週末（Sat–Sun）開放時間是早上 8:00，早上 7:00 還沒開門（6:00 開門是平日 Tue–Fri）。',
+      2: '全天休館清潔是星期一（Monday），不是星期六。'
+    },
+    why: '會考生活圖表題最常考「日期與時段交叉對照」：題目問 Saturday 7:00 a.m.，對應 Sat–Sun 8:00 開門，所以還要等一小時。',
+    cue: '破題線索：先圈題目裡的星期（Saturday）和時間（7:00 a.m.），再回到表格鎖定正確那一列。'
+  },
+  {
+    id: 'smp-gsat', exam: 'gsat', tag: '學測英文 GSAT・篇章結構與指代銜接',
+    select: 1,
+    passage: 'When nocturnal sea turtles hatch on dark beaches, they instinctively crawl toward the brightest horizon—historically, moonlight reflecting off the ocean. ___ As a result, thousands of hatchlings head inland toward parking lots instead of the sea.',
+    q: '選出最適合填入空格、承接前句「天性朝向最亮地平線」並引出後句「結果爬往停車場」的句子：',
+    o: [
+      'Along developed coastlines, however, streetlights now outshine the moon.',
+      'Marine biologists have therefore spent decades tagging adult female sea turtles across several tropical Pacific islands.',
+      'For this reason, daytime beachgoers often volunteer to collect plastic bottles and fishing nets left near dunes.'
+    ],
+    wrong: {
+      1: '標記成年海龜與後句「結果數千隻幼龜爬向停車場（head inland toward parking lots）」毫無因果連結。',
+      2: '白天淨灘撿塑膠瓶跟「夜間光害誤導幼龜方向」沒有直接因果對應。'
+    },
+    why: '學測篇章結構 5 選 4 專考「轉折詞＋關鍵詞指代」：however 翻轉了 historically（過去月光），streetlights 直接點出後句 As a result 幼龜爬往停車場的原因。',
+    cue: '破題線索：盯緊空格前後兩句的邏輯橋（historically → however；streetlights → As a result, parking lots）。'
+  },
+  {
+    id: 'smp-toeic', exam: 'toeic_lr', tag: 'TOEIC L&R Part 7・商務電郵跨句細節',
+    select: 1,
+    passage: 'To: All Warehouse Staff\nFrom: H. Sato, Operations\nDate: October 12\nOur barcode scanner upgrade scheduled for October 15 has been moved to October 19 so that the weekend shipment can clear first. Temporary paper checklists will be placed at Bay 3 starting Monday morning. Please confirm your shift lead received this update by 5 p.m. today.',
+    q: 'Why was the scanner upgrade rescheduled?',
+    o: [
+      'To let the weekend shipment finish without disruption.',
+      'Because several newly purchased handheld barcode scanners had not yet arrived at Bay 3 from the vendor.',
+      'Because warehouse shift leads requested additional Monday morning training sessions on temporary paper checklists.'
+    ],
+    wrong: {
+      1: '原文完全沒說新掃描器還沒到貨，這是把無中生有的職場常識當誘答。',
+      2: '紙本清單是備用措施，並沒有提到主管要求週一加開訓練課。'
+    },
+    why: 'TOEIC Part 7 必考同義換字（paraphrase）：原文 so that the weekend shipment can clear first 直接對應 finish without disruption。',
+    cue: '破題線索：看到題幹 Why，立刻回文找 so that / because / in order to，並提防沒寫出來的「合理腦補」。'
+  },
+  {
+    id: 'smp-toeic-sw', exam: 'toeic_sw', tag: 'TOEIC S&W・口說提出解決方案（Propose a Solution）',
+    select: 1,
+    passage: 'Voicemail: “Hi, this is Carla from Oakridge Events. We booked your conference room for 40 guests this Friday, and we just realized the projector is missing from our confirmation email. Also, five more people RSVP’d, so we now have 45. Could you call me back?”',
+    q: '在 TOEIC Speaking 60 秒解決方案題中，哪一個回覆架構最容易拿滿分（Scale 5）？',
+    o: [
+      '先報身分致意、精準複述兩項需求（投影機與 45 人座位），再提出具體解方與聯絡確認方式。',
+      '立刻花四十秒反覆道歉並詳細解釋公司內部行政人員為何會漏寫投影機，最後才匆忙提到應該沒問題。',
+      '簡短回覆「收到留言，我們星期五現場再看看有沒有空房間和投影機，到時候見。」'
+    ],
+    wrong: {
+      1: '花大半時間過度解釋內部疏失卻漏掉「45 人空間調整方案」，會導致任務完整度扣分。',
+      2: '沒有針對兩項問題給出具體可執行的解決方案，口說長度與資訊密度嚴重不足。'
+    },
+    why: 'TOEIC S&W 解決方案題評分看重「辨識全部問題（2 項都點到）＋具體解方＋專業連貫語流」，不重華麗詞彙。',
+    cue: '破題線索：30 秒準備期迅速寫下四個字：身分 → 複述 2 問題 → 2 解方 → 留聯絡方式。'
+  },
+  {
+    id: 'smp-det', exam: 'det', tag: 'Duolingo DET・高頻詞彙與語境精準填空',
+    select: 1,
+    passage: 'Because the coastal highway floods during king tides, engineers raised the roadbed by two meters to ___ future disruptions to ambulance access.',
+    q: '選出唯一同時符合文法結構與語境邏輯的動詞：',
+    o: [
+      'prevent',
+      'provoke',
+      'postpone'
+    ],
+    wrong: {
+      1: 'provoke 是「挑起、引發」，墊高路面是要避免中斷，不是引發中斷。',
+      2: 'postpone 是「延期（把預定活動改期）」，不能用於形容防範天災造成的交通中斷。'
+    },
+    why: 'DET 的 Fill in the Blanks 與 Interactive Reading 專測高頻學術動詞的語意方向與搭配：prevent disruptions（防範中斷）是最自然搭配。',
+    cue: '破題線索：先看因為→所以（floods → raised the roadbed）的動作目的，再篩掉語意相反或搭配不合的動詞。'
+  },
+  {
     id: 'smp-toefl26', exam: 'toefl_ibt', tag: 'TOEFL iBT 2026 新制・Academic Discussion',
     select: 1,
     passage: 'Professor: Some cities now charge private cars to enter downtown during peak hours and use the revenue to expand bus lanes. Should mid-sized cities adopt this model?\nMaya: Yes—drivers who face no fee rarely change habits, and dedicated bus lanes quickly cut commute times for everyone else.\nDevon: Only if reliable transit exists before the fee begins; otherwise, shift workers with no bus route simply pay a regressive penalty.',
@@ -525,8 +610,66 @@ export const EXAM_SAMPLERS = [
     },
     why: 'LSAT 經典橋接漏洞：前提 1 規範的是「納稅人出資的軟體合約」，前提 2 談「新號誌系統無法公開程式碼」，中間漏掉關鍵連結——「該合約確實是由納稅人出資的」。若否定 A（完全非納稅人出資），整個結論立刻崩塌！',
     cue: '破題線索：LSAT 必要假設可用「否定測試（Negation Test）」驗證：把選項取否定，若原論證瞬間倒塌，就是正解。'
+  },
+  {
+    id: 'smp-opi', exam: 'actfl_opi', tag: 'ACTFL OPI Distinguished・跨文化高難度語域與外交婉拒',
+    select: 1,
+    passage: 'Role-play Scenario: A long-standing overseas partner asks your company to bypass an internal safety audit so a joint product can launch before a holiday trade show. Respond diplomatically while holding a firm boundary.',
+    q: '在 ACTFL OPI Superior→Distinguished 口語測評中，哪一段即席回應最能展現「堅定立場＋維護長期關係＋語域分寸」？',
+    o: [
+      'I share your urgency around the trade show, and our safety audit isn’t something we can waive; let’s see how we can run it in parallel so we protect both the launch and our customers.',
+      'No way, bypassing our safety audit is completely illegal and unethical, so please stop asking us to break our own rules just to make extra holiday sales.',
+      'Okay, I understand you are really excited about the trade show, so maybe we can just skip half of the safety checklist this time and promise to finish it next month.'
+    ],
+    wrong: {
+      1: '雖然守住底線，但用道德訓斥語氣（illegal / unethical / stop asking）正面衝突，會直接破壞長期商業夥伴關係，語用分寸扣分。',
+      2: '直接放棄題目明確要求守住的「firm boundary（安全底線）」，未完成溝通任務。'
+    },
+    why: 'ACTFL Distinguished 級口語考的正是「在壓力下不翻譯、不失態」：先對齊共同目標（urgency around the trade show）、堅定陳述不可退讓的原則（isn’t something we can waive），再馬上轉入解方（run it in parallel）。',
+    cue: '破題線索：高情商立界線三段式——同理目標 → 清楚邊界（不指責人）→ 提出雙贏替代方案。'
   }
 ];
+
+// 美語母語四大高階推理考試（SAT / GRE / GMAT / LSAT）共通 Step-0 解題心法教學課
+export const NATIVE_REASONING_PLAYBOOK = {
+  intro: 'SAT、GRE、GMAT、LSAT 雖然面向大學、研所、商學院與法學院，底層考的卻是同一套「美國受高等教育母語者的精細閱讀與論證思維」。先把這 4 招共通底層心法練成反射，跨考任何一科都能直接遷移！',
+  steps: [
+    {
+      n: '01',
+      title: '拆解論證三層骨幹（Claim・Premise・Assumption）',
+      sharedBy: 'SAT・GRE・GMAT・LSAT 必考',
+      teach: '讀任何一段論述，先不要背細節，立刻用一句話標出：① 作者最後想推銷的結論（Claim，常藏在 therefore / thus / should 之後）；② 支持它的事實前提（Premise）；③ 前提和結論之間「沒明說卻必須成立的隱形橋樑（Assumption）」。',
+      example: '例：前提「加入讀書會的學生分數較高」→ 結論「讀書會提升了分數」→ 隱形橋樑：「這些學生加入前原本程度並沒有比別人高」。'
+    },
+    {
+      n: '02',
+      title: '限定詞與邏輯範圍雷達（Scope & Quantifier Radar）',
+      sharedBy: 'GRE・GMAT・LSAT 殺手級考點',
+      teach: '高階推理題 70% 的錯誤選項都死在「範圍偷換」：把原文的 some / may / often 偷換成 all / must / always；或把「A only if B（必要條件）」誤讀成「If B then A（充分條件）」。',
+      example: '口訣：看到極端詞（only / never / guarantees / exclusively）立刻拉警報；看到 unless 就先改寫成 if not 再讀！'
+    },
+    {
+      n: '03',
+      title: '因果歸因與分母陷阱（Causation & Denominator Audit）',
+      sharedBy: 'SAT 圖表・GMAT CR・GRE 閱讀核心',
+      teach: '看到「A 政策之後 B 數字上升／下降」，大腦自動閃出三個反問：① 同期有沒有別的外部變因？② 會不會是反向因果（B 造成 A）？③ 平均數或百分比的分母（群體組成）是不是悄悄換人了？',
+      example: '例：換 App 後會員平均消費升 18%，若低消費散客全退出了，即使沒人多買一杯咖啡，平均值也會暴衝！'
+    },
+    {
+      n: '04',
+      title: '讓步結構與語氣刻度（Concession & Tone Calibration）',
+      sharedBy: 'Digital SAT・AP Lang・GRE 填空＆閱讀',
+      teach: '母語高階寫作極少非黑即白，常先用 While / Granted / Although 禮貌承認對方有道理，再在主句用 yet / nonetheless / fails to 轉出真正主張。GRE 填空 80% 靠抓出「同向順接 vs 反向轉折」就能鎖定空格正負極！',
+      example: '口訣：讀讓步句時，真正代表作者立場的永遠是「逗號後面那個轉折主句」，而非前面先讓步的那半句。'
+    }
+  ],
+  compare: [
+    { exam: 'Digital SAT R&W', vocab: '中高（語境詞義）', textLen: '極短（一題 25–150 字）', coreFocus: '標準標點句界＋短文證據支持與圖表核對', order: '第 1 站：B2+–C1 必練基石' },
+    { exam: 'GRE Verbal + AW', vocab: '最高（精細近義辨析）', textLen: '短～中（多層讓步長難句）', coreFocus: '雙空三空語意反差、六選二配對、30 分 Issue 論證寫作', order: '第 2 站：C1 攻克學術詞彙與張力' },
+    { exam: 'GMAT Verbal + DI', vocab: '中（商務與科普清晰字）', textLen: '短論證 CR＋中篇商業 RC', coreFocus: '無語法改錯！純考因果漏洞、必要假設、商業數據決策', order: '第 2 站（商管）：C1 攻克商業思辨' },
+    { exam: 'LSAT LR + RC', vocab: '中高（高密度精準概念詞）', textLen: '密集邏輯段落＋雙文比較', coreFocus: '人類閱讀邏輯天花板：條件邏輯、必要／充分假設、嚴密推論', order: '第 3 站（測頂）：C2／近母語終極磨刀石' }
+  ]
+};
 
 export const EXAM_MYTHS = [
   {

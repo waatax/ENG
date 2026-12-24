@@ -1,21 +1,25 @@
-// 全路徑 19 考制全景頁（#exams）與 8 階段學習資料方案頁（#materials）視圖。
+// 全路徑 19 考制全景頁（#exams）、8 階段學習資料方案頁（#materials）、
+// 階段核心突破微課與中式英文診所（stageClinicSection）及單元深度加值（unitBoosterSection）。
 import { STAGES, STAGE_BY_ID, SKILLS } from './stages.mjs';
 import {
   ATLAS_CHECKED_AT, EXAM_AXES, GOAL_TRACKS, EXAM_ATLAS, EXAM_BY_ID,
-  EXAM_SAMPLERS, EXAM_MYTHS, BEYOND_EXAMS_CHECKLIST
+  EXAM_SAMPLERS, EXAM_MYTHS, BEYOND_EXAMS_CHECKLIST, NATIVE_REASONING_PLAYBOOK
 } from './exams_data.mjs';
 import {
   FOUR_STRANDS, BUDGET_TIERS, BLUEPRINT_GOALS, STAGE_MATERIALS, STAGE_MAT_BY_ID,
-  AMERICAN_WRITING_LADDER, AMERICAN_SPEECH_LADDER, EXAM_PREP_KITS, generateStudyBlueprint
+  AMERICAN_WRITING_LADDER, AMERICAN_SPEECH_LADDER, EXAM_PREP_KITS, TRAINING_PLAYBOOKS, generateStudyBlueprint
 } from './materials_data.mjs';
+import { STAGE_CLINICS } from './stage_clinics.mjs';
+import { emptyClinic } from './clinic_state.mjs';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const multiline = s => esc(s).replace(/\n/g, '<br>');
 const hash = s => [...s].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
+const isLatin = s => !/[\u3400-\u9fff]/.test(s) && /[A-Za-z]/.test(s);
 
 export function samplerOrder(item) {
   const a = item.o.map((_, i) => i);
-  let h = hash(item.id + item.q);
+  let h = hash((item.id || '') + item.q + item.o[0]);
   for (let i = a.length - 1; i > 0; i--) {
     h = Math.imul(h ^ (h >>> 13), 1540483477) >>> 0;
     const j = (h >>> 8) % (i + 1);
@@ -40,6 +44,83 @@ const EVIDENCE_META = {
 const TIER_LABEL = { free: '免費', core: '經典書', pro: '進階加速' };
 
 const skillPills = skills => `<span class="mp-skills" aria-label="測驗能力：${skills.map((v, i) => `${SKILL_NAMES[i]}${v ? '有考' : '不考'}`).join('、')}">${skills.map((v, i) => `<i class="${v ? 'on' : 'off'}">${SKILL_NAMES[i]}${v ? '✓' : '—'}</i>`).join('')}</span>`;
+
+function diagnosticQuestion(q, attrName, attrVal, picked) {
+  const done = picked != null;
+  const ok = picked === 0;
+  const wrongNote = done && !ok && q.wrong?.[picked]
+    ? `<p class="mp-wrong-note"><strong>你選的「${esc(q.o[picked])}」錯在哪裡：</strong>${esc(q.wrong[picked])}</p>`
+    : '';
+  return `<fieldset class="mp-q mp-diag-q">
+    <legend>${esc(q.q)}</legend>
+    ${samplerOrder(q).map(i => {
+      const cls = !done ? '' : (i === 0 ? 'ok' : i === picked ? 'no' : '');
+      const mark = done ? (i === 0 ? '<b lang="zh-Hant">正解</b>' : i === picked ? '<b lang="zh-Hant">你的答案</b>' : '') : '';
+      return `<button type="button" class="mp-opt ${cls}" data-${attrName}="${esc(attrVal)}" data-i="${i}" ${done ? 'disabled' : ''} aria-pressed="${i === picked}"${isLatin(q.o[i]) ? ' lang="en"' : ''}><span>${esc(q.o[i])}</span>${mark}</button>`;
+    }).join('')}
+    ${done ? `<div class="mp-sampler-fb ${ok ? 'good' : 'bad'}" role="status" tabindex="-1">
+      <p><strong>${ok ? '✓ 答對了！你已掌握這項遷移考點。' : '還差一點，看看底層語言規則：'}</strong></p>
+      ${wrongNote}
+      <p><strong>正解關鍵：</strong>${esc(q.why)}</p>
+    </div>` : ''}
+  </fieldset>`;
+}
+
+export function unitBoosterSection(unitId, booster, clinic = emptyClinic()) {
+  if (!booster) return '';
+  const rec = clinic?.unitChecks?.[unitId];
+  const picked = rec ? rec.pick : null;
+  return `<section class="mp-booster-box" aria-labelledby="mp-booster-title">
+    <div class="mp-booster-head">
+      <span class="mp-tag">單元深度加值</span>
+      <h2 id="mp-booster-title">語用微講堂・自然美語升級與遷移檢核</h2>
+    </div>
+    <p>${esc(booster.note)}</p>
+    <div class="mp-upgrade-card">
+      <div class="mp-upgrade-row bad"><span class="mp-mark-bad">生硬／中式直譯</span><p lang="en">${esc(booster.upgrade.stiff)}</p></div>
+      <div class="mp-upgrade-row good">
+        <span class="mp-mark-ok">自然美語升級</span>
+        <div class="mp-upgrade-play">
+          <button type="button" class="mp-play" data-play-upgrade="${esc(unitId)}" aria-label="播放自然美語升級句">▶</button>
+          <p lang="en">${esc(booster.upgrade.natural)}</p>
+        </div>
+      </div>
+      <p class="mp-fine">${esc(booster.upgrade.why)}</p>
+    </div>
+    <div class="mp-bonus-chunk">
+      <button type="button" class="mp-play" data-play-bonus="${esc(unitId)}" aria-label="播放額外母語語塊">▶</button>
+      <div><span class="mp-tag">額外母語語塊</span><strong lang="en">${esc(booster.bonusChunk[0])}</strong><small>${esc(booster.bonusChunk[1])}</small></div>
+    </div>
+    <h3>情境遷移小檢核（測測看換成新場景還會不會用）</h3>
+    ${diagnosticQuestion(booster.check, 'unit-pick', unitId, picked)}
+  </section>`;
+}
+
+export function stageClinicSection(stageId, clinic = emptyClinic()) {
+  const c = STAGE_CLINICS[stageId];
+  if (!c) return '';
+  const doneCount = c.checks.filter(q => clinic?.stageChecks?.[q.id]).length;
+  return `<section class="mp-clinic-box" aria-labelledby="mp-clinic-title">
+    <div class="mp-row">
+      <div><span class="mp-tag">階段核心微課 × 中式英文診所</span><h2 id="mp-clinic-title">${esc(c.title)}</h2></div>
+      <span class="mp-fine">診斷題完成 ${doneCount}/${c.checks.length}</span>
+    </div>
+    <p><strong>為什麼多數學習者卡在這階：</strong>${esc(c.bottleneck)}</p>
+    <h3>突破本階三大槓桿</h3>
+    <ol class="mp-30days">${c.levers.map(l => `<li>${esc(l)}</li>`).join('')}</ol>
+    <h3>華語母語者高頻「中式英文 ⇄ 自然美語」對照（點 ▶ 聽自然說法）</h3>
+    <ul class="mp-l1-list">${c.l1Fixes.map((f, idx) => `<li class="mp-l1-item">
+      <div class="mp-l1-pair">
+        <div class="mp-l1-bad"><span class="mp-mark-bad">✕ 常見直譯</span><span lang="en">${esc(f.bad)}</span></div>
+        <div class="mp-l1-good"><button type="button" class="mp-play" data-play-l1="${esc(stageId)}:${idx}" aria-label="播放第 ${idx + 1} 組自然美語">▶</button><div><span class="mp-mark-ok">✓ 自然美語</span><strong lang="en">${esc(f.good)}</strong></div></div>
+      </div>
+      <p class="mp-fine">${esc(f.why)}</p>
+    </li>`).join('')}</ul>
+    <p class="mp-status" id="mp-clinic-audio" role="status"></p>
+    <h3>本階段綜合診斷挑戰（2 題・逐選項錯因解剖）</h3>
+    ${c.checks.map(q => diagnosticQuestion(q, 'clinic-pick', q.id, clinic?.stageChecks?.[q.id]?.pick ?? null)).join('')}
+  </section>`;
+}
 
 export function stageExamPreview(stageId) {
   const mat = STAGE_MAT_BY_ID.get(stageId);
@@ -85,7 +166,7 @@ function renderSamplerCard(item, ans, pending) {
   </article>`;
 }
 
-export function examsView(ui = {}) {
+export function examsView(ui = {}, clinic = emptyClinic()) {
   const trackId = GOAL_TRACKS.some(t => t.id === ui.track) ? ui.track : 'all';
   const axisId = EXAM_AXES.some(a => a.id === ui.axis) ? ui.axis : 'all';
   const track = GOAL_TRACKS.find(t => t.id === trackId);
@@ -100,9 +181,11 @@ export function examsView(ui = {}) {
 
   const samplerIdx = Number.isInteger(ui.samplerIdx) && ui.samplerIdx >= 0 && ui.samplerIdx < EXAM_SAMPLERS.length ? ui.samplerIdx : 0;
   const activeSampler = EXAM_SAMPLERS[samplerIdx];
-  const answers = ui.smpAns || {};
+  const savedAnswers = Object.fromEntries(Object.entries(clinic?.samplers || {}).map(([k, v]) => [k, v.pick]));
+  const answers = { ...savedAnswers, ...(ui.smpAns || {}) };
   const pending = ui.smpPend || {};
   const solvedCount = Object.keys(answers).length;
+  const rightCount = EXAM_SAMPLERS.filter(s => answers[s.id] != null && isSamplerCorrect(s, answers[s.id])).length;
 
   return `<section class="mp-hero">
     <p class="mp-stage-tag">從零到美語／英語母語級・全路徑考試全景圖（${ATLAS_CHECKED_AT} 查核）</p>
@@ -170,10 +253,26 @@ export function examsView(ui = {}) {
     }).join('')}</div>
   </section>
 
+  <section class="mp-playbook-sec" aria-labelledby="ex-playbook-title">
+    <h2 id="ex-playbook-title">美語母語四大推理考（SAT・GRE・GMAT・LSAT）Step-0 共通解題心法課</h2>
+    <p>${esc(NATIVE_REASONING_PLAYBOOK.intro)}</p>
+    <div class="mp-grid-2">${NATIVE_REASONING_PLAYBOOK.steps.map(st => `<article class="mp-info-card">
+      <div class="mp-res-head"><span class="mp-tag">Step ${esc(st.n)}</span><span class="mp-fine">${esc(st.sharedBy)}</span></div>
+      <h3>${esc(st.title)}</h3>
+      <p>${esc(st.teach)}</p>
+      <p class="mp-fine">${esc(st.example)}</p>
+    </article>`).join('')}</div>
+    <h3>四大美語母語考一表對照與建議攻克順序</h3>
+    <div class="mp-scroll"><table class="mp-table">
+      <thead><tr><th scope="col">考試</th><th scope="col">詞彙要求</th><th scope="col">文章長度</th><th scope="col">核心考點</th><th scope="col">建議順序</th></tr></thead>
+      <tbody>${NATIVE_REASONING_PLAYBOOK.compare.map(r => `<tr><th scope="row">${esc(r.exam)}</th><td>${esc(r.vocab)}</td><td>${esc(r.textLen)}</td><td>${esc(r.coreFocus)}</td><td>${esc(r.order)}</td></tr>`).join('')}</tbody>
+    </table></div>
+  </section>
+
   <section class="mp-sampler-sec" aria-labelledby="ex-sampler-title">
     <div class="mp-row">
-      <h2 id="ex-sampler-title">1 題秒懂：SAT・GRE・GMAT・LSAT・TOEFL 2026・IELTS・CPE 到底差在哪？</h2>
-      <span class="mp-fine">已體驗 ${solvedCount} / ${EXAM_SAMPLERS.length} 題（全原創題感體驗，不換算分數）</span>
+      <h2 id="ex-sampler-title">16 考制 1 題秒懂體驗：從國中會考、學測、多益一路體驗到 SAT・GRE・GMAT・LSAT・OPI</h2>
+      <span class="mp-fine">已體驗 ${solvedCount} / ${EXAM_SAMPLERS.length} 題（答對 ${rightCount} 題・全原創體驗不換算分數）</span>
     </div>
     <div class="mp-filter-bar" role="tablist" aria-label="切換體驗考題">${EXAM_SAMPLERS.map((s, idx) => `<button type="button" role="tab" class="mp-pill-btn" data-smp-tab="${idx}" aria-selected="${idx === samplerIdx}">${answers[s.id] != null ? '✓ ' : ''}${esc(s.tag.split('・')[0])}</button>`).join('')}</div>
     ${renderSamplerCard(activeSampler, answers[activeSampler.id], pending[activeSampler.id])}
@@ -195,17 +294,20 @@ export function examsView(ui = {}) {
   </section>`;
 }
 
-export function materialsView(state, ui = {}) {
+export function materialsView(state, ui = {}, clinic = emptyClinic()) {
   const bpStage = STAGE_BY_ID.has(ui.bpStage) ? ui.bpStage : (state.stage || 's1');
   const bpGoal = BLUEPRINT_GOALS.some(g => g.id === ui.bpGoal) ? ui.bpGoal : 'native_c2';
   const bpBudget = BUDGET_TIERS.some(b => b.id === ui.bpBudget) ? ui.bpBudget : 'core';
   const bpMinutes = [30, 60, 90, 120].includes(Number(ui.bpMinutes)) ? Number(ui.bpMinutes) : (state.minutes >= 30 ? state.minutes : 60);
+  const matSkill = ['all', 'listen', 'speak', 'read', 'write', 'vocab'].includes(ui.matSkill) ? ui.matSkill : 'all';
   const bp = generateStudyBlueprint({ stage: bpStage, goal: bpGoal, budget: bpBudget, minutes: bpMinutes });
+  const checkedSet = new Set(clinic?.resources || []);
+  const skillFilters = [['all', '全部技能'], ['listen', '聽力'], ['speak', '口說'], ['read', '閱讀'], ['write', '寫作'], ['vocab', '字彙與搭配']];
 
   return `<section class="mp-hero">
-    <p class="mp-stage-tag">零基礎到母語聽說讀寫・完整學習資料與實戰方案</p>
+    <p class="mp-stage-tag">零基礎到母語聽說讀寫・62 項嚴選資料 × 六大實證訓練 SOP</p>
     <h1>每個階段讀什麼、聽什麼、怎麼練，直接配好</h1>
-    <p>結合 Paul Nation <strong>四股平衡（Four Strands）</strong>、可理解大量輸入與 2026 官方免費資源，依你的起點、目標與預算產生專屬可執行課表——不買一堆永遠翻不完的書。</p>
+    <p>結合 Paul Nation <strong>四股平衡（Four Strands）</strong>、可理解大量輸入與 2026 官方免費資源，依你的起點、目標與預算產生專屬可執行課表，並可勾選追蹤已啟用的教材。</p>
   </section>
 
   <section class="mp-bp-box" aria-labelledby="mat-bp-title">
@@ -249,22 +351,36 @@ export function materialsView(state, ui = {}) {
   </section>
 
   <section aria-labelledby="mat-stages-title">
-    <h2 id="mat-stages-title">從 ${esc(bp.startStage.cefr)} 到 ${esc(bp.stagePlans.at(-1).stage.cefr)}：逐階段推薦學習資料（已依「${esc(bp.budgetObj.label)}」篩選）</h2>
-    <p class="mp-fine">每一項資料都標明「怎麼用才有效」，避免只被動聽看卻沒有語言內化。</p>
-    <div class="mp-stage-plans">${bp.stagePlans.map((sp, idx) => `<details class="mp-stage-plan" ${idx === 0 ? 'open' : ''}>
+    <div class="mp-row">
+      <h2 id="mat-stages-title">從 ${esc(bp.startStage.cefr)} 到 ${esc(bp.stagePlans.at(-1).stage.cefr)}：逐階段推薦學習資料（${esc(bp.budgetObj.label)}）</h2>
+      <span class="mp-fine">已勾選啟用 ${checkedSet.size} 項資料</span>
+    </div>
+    <p class="mp-fine">按技能篩選下方資料，並勾選你已經開始用的資源，進度會保存在這台裝置並納入全站備份。</p>
+    <div class="mp-filter-bar" role="group" aria-label="按技能篩選學習資料">${skillFilters.map(([id, label]) => `<button type="button" class="mp-pill-btn" data-mat-skill="${id}" aria-pressed="${id === matSkill}">${esc(label)}</button>`).join('')}</div>
+    <div class="mp-stage-plans">${bp.stagePlans.map((sp, idx) => {
+      const matRaw = STAGE_MAT_BY_ID.get(sp.stage.id).resources;
+      const filtered = sp.resources.filter(r => matSkill === 'all' || r.skill === matSkill);
+      return `<details class="mp-stage-plan" ${idx === 0 ? 'open' : ''}>
       <summary>
         <span><strong>第 ${sp.stage.n} 階段 ${esc(sp.stage.cefr)}・${esc(sp.stage.name)}</strong><small>目標約 ${sp.stage.words.toLocaleString()} 詞族・閱讀 ${(sp.stage.volume.words / 1000).toLocaleString()}k 字・聆聽 ${sp.stage.volume.hours} 小時</small></span>
-        <span class="mp-road-p">${sp.resources.length} 項資料</span>
+        <span class="mp-road-p">${filtered.length} 項資料</span>
       </summary>
       <div class="mp-stage-plan-body">
         <p><strong>本階核心原則：</strong>${esc(sp.corePrinciple)}</p>
         <p class="mp-fine">${esc(sp.strandNote)}</p>
         ${sp.exams.length ? `<p class="mp-fine"><strong>本階可對標考試：</strong>${sp.exams.map(e => esc(e.short)).join('、')}</p>` : ''}
-        <ul class="mp-res-list">${sp.resources.map(r => `<li>
-          <div class="mp-res-head">
-            <span class="mp-tag">${SKILLS[r.skill] || r.skill}</span>
-            <span class="mp-tag tier-${r.tier}">${TIER_LABEL[r.tier]}</span>
-            <span class="mp-fine">${esc(r.accent)}</span>
+        ${filtered.length ? `<ul class="mp-res-list">${filtered.map(r => {
+          const origIdx = matRaw.indexOf(r);
+          const key = `${sp.stage.id}:${origIdx >= 0 ? origIdx : 0}`;
+          const isChecked = checkedSet.has(key);
+          return `<li class="${isChecked ? 'is-checked' : ''}">
+          <div class="mp-res-top">
+            <div class="mp-res-head">
+              <span class="mp-tag">${SKILLS[r.skill] || r.skill}</span>
+              <span class="mp-tag tier-${r.tier}">${TIER_LABEL[r.tier]}</span>
+              <span class="mp-fine">${esc(r.accent)}</span>
+            </div>
+            <label class="mp-res-check"><input type="checkbox" data-res-toggle="${esc(key)}" ${isChecked ? 'checked' : ''}><span>${isChecked ? '使用中' : '加入書單'}</span></label>
           </div>
           <strong>${esc(r.name)}</strong>
           <p>${esc(r.how)}</p>
@@ -272,9 +388,23 @@ export function materialsView(state, ui = {}) {
             ${r.siteHref ? `<a href="${esc(r.siteHref)}">站內搭配：${esc(r.siteLabel)} →</a>` : ''}
             ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">前往外部資源 ↗</a>` : ''}
           </div>
-        </li>`).join('')}</ul>
+        </li>`;
+        }).join('')}</ul>` : '<p class="mp-fine">本階段在目前篩選條件下沒有對應項目，可切換「全部技能」或調整預算層級。</p>'}
       </div>
-    </details>`).join('')}</div>
+    </details>`;
+    }).join('')}</div>
+  </section>
+
+  <section aria-labelledby="mat-sop-title">
+    <h2 id="mat-sop-title">六大二語習得實證訓練法 SOP（把資料真正練成聽說讀寫實力）</h2>
+    <p class="mp-fine">好教材如果只是被動「看過、聽過」，三週後幾乎留不住。照這六套步驟操作，輸入才會轉成脫口而出的實力：</p>
+    <div class="mp-grid-2">${TRAINING_PLAYBOOKS.map(pb => `<article class="mp-info-card">
+      <div class="mp-res-head"><span class="mp-tag">${esc(pb.badge)}</span><span class="mp-fine">${SKILLS[pb.skill] || pb.skill}</span></div>
+      <h3>${esc(pb.title)}</h3>
+      <p class="mp-fine">${esc(pb.who)}</p>
+      <ol class="mp-30days">${pb.steps.map(st => `<li>${esc(st)}</li>`).join('')}</ol>
+      <p><a href="${esc(pb.siteHref)}">${esc(pb.siteLabel)} →</a></p>
+    </article>`).join('')}</div>
   </section>
 
   <section aria-labelledby="mat-kits-title">

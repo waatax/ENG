@@ -5,6 +5,7 @@ import {SENTENCE_KEY} from './sentences/state.mjs';
 import {IMMERSION_KEY, immersionSummary} from './immersion/state.mjs';
 import {recommendStudy} from './fluency/study_plan.mjs';
 import {PATH_KEY, pathSummary} from './path/state.mjs';
+import {CLINIC_KEY, clinicSummary} from './path/clinic_state.mjs';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export const STORAGE_KEYS = [
@@ -33,7 +34,8 @@ export const STORAGE_KEYS = [
   FLUENCY_KEY,
   SENTENCE_KEY,
   IMMERSION_KEY,
-  PATH_KEY
+  PATH_KEY,
+  CLINIC_KEY
 ];
 
 export const ALL_LEVEL_BANDS = [
@@ -115,6 +117,7 @@ export function computeMasteryPassport(storage = globalThis.localStorage) {
   const fluency = readProgress(storage);
   const immersion = immersionSummary(storage);
   const path = pathSummary(storage);
+  const clinic = clinicSummary(storage);
   const direct = skillSummary(fluency);
   const cases = caseSummary(fluency);
   const next = recommendStudy(fluency);
@@ -179,12 +182,13 @@ export function computeMasteryPassport(storage = globalThis.localStorage) {
     cases,
     immersion,
     path,
+    clinic,
     fluencyAction,
     workshopCount,
     hasStudyProgress,
     skills,
     nextAction,
-    hasAnyProgress: hasStudyProgress || path.started || immersion.totalSessions > 0 || (questXp + vocabEvidence + listenCount + speakCount + storiesRead + writingCount + examChecks + direct.completed + cases.completed) > 0
+    hasAnyProgress: hasStudyProgress || path.started || clinic.unitDone > 0 || clinic.stageDone > 0 || clinic.samplersDone > 0 || clinic.resourcesChecked > 0 || immersion.totalSessions > 0 || (questXp + vocabEvidence + listenCount + speakCount + storiesRead + writingCount + examChecks + direct.completed + cases.completed) > 0
   };
 }
 
@@ -255,7 +259,7 @@ export function renderMasteryPassportSection(selectedBandId = 'starter', storage
       <div class="hub-passport-grid">
         ${p.skills.map(s => `<a class="hub-skill-card" href="${esc(s.href)}"><div class="hub-skill-top"><span>${esc(s.icon)} <strong>${esc(s.name)}</strong></span><b>${s.count} <small>${esc(s.unit)}</small></b></div><small>${esc(s.desc)}</small></a>`).join('')}
       </div>
-      <p class="hub-sub"><a href="path/">從零到近母語主線</a> · 完成單元 ${p.path.unitsDone}/${p.path.unitsTotal} · 通過檢核 ${p.path.gatesPassed}/8 · 待回想 ${p.path.due}</p>
+      <p class="hub-sub"><a href="path/">從零到近母語主線</a> · 完成單元 ${p.path.unitsDone}/${p.path.unitsTotal} · 通過檢核 ${p.path.gatesPassed}/8 · 遷移與診所 ${p.clinic.unitDone + p.clinic.stageDone}/56 · 考題體驗 ${p.clinic.samplersDone}/16 · 待回想 ${p.path.due}</p>
       <p class="hub-sub"><a href="fluency/#record">新情境表現</a> · 一次盲聽答對 ${p.direct.listening.correct}/${p.direct.listening.total} · 開口自評達標 ${p.direct.speaking.correct}/${p.direct.speaking.total} · 閱讀理解與句證皆對 ${p.direct.reading.correct}/${p.direct.reading.total}</p>
       <p class="hub-sub"><a href="fluency/#cases">英語情境案件</a> · 已結案 ${p.cases.completed}/${p.cases.all} 件 · 三項皆達成 ${p.cases.clear} 件</p>
       <p class="hub-sub"><a href="fluency/#workshop">語塊與回想</a> · 已完成 ${p.workshopCount} 組</p>

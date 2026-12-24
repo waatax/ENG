@@ -36,6 +36,8 @@ export const STAGE_MATERIALS = [
       { skill: 'read', name: 'Unite for Literacy（免費有聲圖畫書庫）', tier: 'free', accent: '美式', how: '每天讀 2 本極短圖畫書：第一遍只聽看圖、第二遍手指跟著文字朗讀。', url: 'https://www.uniteforliteracy.com/', siteHref: '#stage/s1', siteLabel: '主線 Pre-A1 五單元' },
       { skill: 'speak', name: '本站短句核心 30 ＋ Pre-A1 跟讀', tier: 'free', accent: '美式', how: '每次挑 3 句生存短句，聽完立刻關文字替換主詞說出自己的句子。', siteHref: '../sentences/', siteLabel: '英語短句練習' },
       { skill: 'vocab', name: '國小高頻 300–600 字圖像與語音卡', tier: 'free', accent: '美式', how: '每天 10 字，務必「聽聲音→說意思→看中文說英文」，不抄寫十遍。', siteHref: '../#wordaudio/elementary-001', siteLabel: '國小核心 MP3 字卡' },
+      { skill: 'listen', name: 'Sounds American（美式英語子母音動畫教學）', tier: 'free', accent: '美式', how: '每支影片 3 分鐘專講一個美式音素的舌位與氣流，特別適合從零打好發音底子。', url: 'https://www.youtube.com/@SoundsAmerican', siteHref: '../quest/#practice', siteLabel: '最小對立音聽辨練習' },
+      { skill: 'read', name: 'Oxford Owl Free eBook Library（分級有聲童書）', tier: 'free', accent: '國際', how: '免費註冊後依年齡與自然拼讀階段挑書，邊點音檔邊跟讀完整短句。', url: 'https://www.oxfordowl.co.uk/', siteHref: '../quest/#stories', siteLabel: 'Pre-A1 分級共讀故事' },
       { skill: 'write', name: 'Essential Grammar in Use（Cambridge，Raymond Murphy）', tier: 'core', accent: '英美通用', how: '左頁圖解、右頁練習；此階只做前 20 單元（be 動詞、現在簡單、基本疑問句）。', url: 'https://www.cambridge.org/elt', siteHref: '../#grammar', siteLabel: '本站圖解文法教室' }
     ]
   },
@@ -49,6 +51,8 @@ export const STAGE_MATERIALS = [
       { skill: 'listen', name: 'News in Levels（Level 1 慢速短新聞）', tier: 'free', accent: '國際', how: '先盲聽兩遍抓主角與事件，再看文稿跟讀一遍，每天 1 則。', url: 'https://www.newsinlevels.com/', siteHref: '../fluency/#band/starter', siteLabel: '聽說讀實戰：起步' },
       { skill: 'vocab', name: 'New General Service List (NGSL) 核心高頻詞表', tier: 'free', accent: '英美通用', how: '優先掌握覆蓋日常英文 90% 的前 1,000 詞，配例句做雙向回想。', url: 'https://www.newgeneralservicelist.com/', siteHref: '../mnemonics/', siteLabel: '1,000 字聯想記憶與 MP3' },
       { skill: 'speak', name: '生活 300 句情境對話與留白開口', tier: 'free', accent: '美式', how: '聽中文提示後趁空白說出英文，錄音回聽自己有沒有漏掉 be 動詞與字尾 -s。', siteHref: '../sentences/', siteLabel: '生活 300 句與對話' },
+      { skill: 'listen', name: 'Randall’s ESL Cyber Listening Lab（Easy 級生活聽力）', tier: 'free', accent: '美式', how: '選 Easy 級真實美式日常短對話（餐廳、買票、預約），先盲聽答題再對照逐字稿。', url: 'https://www.esl-lab.com/', siteHref: '../#listening', siteLabel: '通勤會話四步開口練' },
+      { skill: 'write', name: 'British Council LearnEnglish（A1 Writing 範例與練習）', tier: 'free', accent: '國際', how: '練寫自我介紹、邀請訊息與簡短電郵，每篇附句型重點與自我檢查題。', url: 'https://learnenglish.britishcouncil.org/skills/writing/a1-writing', siteHref: '#stage/s2', siteLabel: '主線 A1 五單元寫作' },
       { skill: 'read', name: 'Oxford Bookworms Starter / Penguin Readers Level 1', tier: 'core', accent: '英美通用', how: '圖書館借閱或購買附音檔版本，一週讀完 1 本薄書，建立閱讀耐力。', url: 'https://elt.oup.com/' },
       { skill: 'speak', name: '基礎發音與簡單對話語伴（Tandem / 社群交換）', tier: 'pro', accent: '美式', how: '每週 1 次 15 分鐘純用 A1 句型聊今天吃了什麼、週末計畫，重點是克服怕錯。' }
     ]
@@ -63,6 +67,8 @@ export const STAGE_MATERIALS = [
       { skill: 'listen', name: 'ELLLO（3,000+ 真實各國口音短對話與逐字稿）', tier: 'free', accent: '國際', how: '選 Level 2–3（A2），先答測驗題再開文字稿，提早適應自然停頓與不同口音。', url: 'https://elllo.org/', siteHref: '../quest/#practice', siteLabel: '三速連音聽寫工坊' },
       { skill: 'vocab', name: '500 組字根字族＋國中 2,000 核心字', tier: 'free', accent: '美式', how: '開始用複合詞與常見字首（un-, re-, pre-）成串記憶，每天雙向回想 15 張。', siteHref: '../roots/', siteLabel: '500 組字根與字族' },
       { skill: 'write', name: 'Basic Grammar in Use（美式版，Murphy）＋每日 50 字英文日記', tier: 'core', accent: '美式', how: '每天用 5 句話寫今天發生的一件事，檢查過去式動詞與時間連接詞（first, then, finally）。', url: 'https://www.cambridge.org/elt', siteHref: '../#jh/path', siteLabel: '國中六學期句型路線' },
+      { skill: 'read', name: 'ReadWorks（免費美式分級科普與故事文章）', tier: 'free', accent: '美式', how: '選 Grade 2–4 美式學校閱讀素材（約 A2 難度），附音檔與理解測驗，穩步拉長篇幅。', url: 'https://www.readworks.org/', siteHref: '../quest/#stories', siteLabel: 'A2 分級閱讀與點字即查' },
+      { skill: 'speak', name: '4/3/2 自我錄音講故事練習（每天 5 分鐘）', tier: 'free', accent: '美式', how: '選昨天發生的一件事，先講 2 分鐘、再濃縮重講 1 分半、最後流暢講 1 分鐘，錄音檢視過去式。', siteHref: '#stage/s3', siteLabel: '主線 A2 口說與錄音單元' },
       { skill: 'read', name: '心測中心會考歷屆試題 ／ Cambridge A2 Key 樣題', tier: 'free', accent: '國際', how: '用來體檢 A2 聽讀盲點；但務必另補口說錄音與 50 字短文。', url: 'https://cap.rcpet.edu.tw/examination.html', siteHref: '../#benchmark/cap', siteLabel: '會考對標羅盤與快篩' }
     ]
   },
@@ -77,6 +83,8 @@ export const STAGE_MATERIALS = [
       { skill: 'speak', name: 'American Accent Training（Ann Cook）＋ YouGlish 查真實發音', tier: 'core', accent: '美式', how: '開始系統練美式句重音、Flap-T 與語調起伏；遇到新語塊就上 YouGlish 聽 5 個美國母語者怎麼念。', url: 'https://youglish.com/', siteHref: '../immersion/#jungle', siteLabel: '24 組美式叢林連音解碼' },
       { skill: 'write', name: 'Grammar in Use Intermediate（Murphy，美式版）＋段落三層結構', tier: 'core', accent: '美式', how: '徹底掌握現在完成式、關係子句與條件句；每週寫 2 篇 80–120 字段落（主題句→理由與例子→小結）。', url: 'https://www.cambridge.org/elt', siteHref: '#stage/s4', siteLabel: '主線 B1 寫作修稿單元' },
       { skill: 'vocab', name: 'Oxford Learner’s Dictionary ／ Merriam-Webster（開始轉英英）', tier: 'free', accent: '美式', how: '查字時先看簡明英文定義與 2 個例句，把整串搭配（如 make a decision）收進回想庫。', url: 'https://www.merriam-webster.com/', siteHref: '../#flashcards', siteLabel: '每日單字雙向小遠征' },
+      { skill: 'listen', name: 'TED-Ed（5 分鐘美式動畫科普短片）', tier: 'free', accent: '美式', how: '主題有趣且敘事清楚；先無字幕聽一次抓三個關鍵詞，再開英文字幕核對連音與生字。', url: 'https://ed.ted.com/', siteHref: '../fluency/#band/intermediate', siteLabel: '聽說讀實戰：進階任務' },
+      { skill: 'read', name: 'Breaking News English（Level 3–4 多速新聞精泛讀）', tier: 'free', accent: '國際', how: '同一則新聞提供 5 種語速與閱讀等級，非常適合從 B1 平順過渡到正常新聞英文。', url: 'https://breakingnewsenglish.com/', siteHref: '../immersion/#news', siteLabel: '美語新聞解碼室' },
       { skill: 'speak', name: '每週 1 次 30 分鐘真人對談（iTalki / 英語口說社團）', tier: 'pro', accent: '美式', how: '每次課前先準備 1 個 2 分鐘故事，請對方只記下 3 個最影響理解的錯誤，課後修正重說一次。' }
     ]
   },
@@ -91,7 +99,9 @@ export const STAGE_MATERIALS = [
       { skill: 'read', name: 'Khan Academy（用英文學經濟、歷史或科學）', tier: 'free', accent: '美式', how: '「用英文學知識」是最自然的學術詞彙沉浸法，同時幫未來 TOEFL／SAT 累積跨學科背景。', url: 'https://www.khanacademy.org/', siteHref: '../#benchmark/gsat', siteLabel: '學測／多益對標羅盤' },
       { skill: 'write', name: 'Purdue OWL 免費美式寫作指南 ＋ *They Say / I Say*（Graff & Birkenstein）', tier: 'core', accent: '美式', how: '學會用英文引用他人觀點、讓步轉折與提出主張，告別中式直線作文。', url: 'https://owl.purdue.edu/', siteHref: '../#benchmark/gsat', siteLabel: '作文評分與自評工坊' },
       { skill: 'vocab', name: 'Academic Word List (AWL) 570 學術詞族 ＋ Word Power Made Easy', tier: 'core', accent: '美式', how: '透過希臘拉丁字根系統擴充學術與職場核心詞彙，直接拉升閱讀與托福／雅思寫作。', url: 'https://www.wgtn.ac.nz/lals/resources/academicwordlist', siteHref: '../roots/', siteLabel: '拉丁希臘字根字族庫' },
-      { skill: 'speak', name: '美劇精聽跟讀（*Friends* / *Modern Family* 單集 3 分鐘精拆）', tier: 'free', accent: '美式', how: '每週只精拆 3 分鐘：先盲聽、再拆解弱讀與潛台詞、最後靜音替主角配音。', siteHref: '../immersion/#drama', siteLabel: '美劇實境劇場與配音' }
+      { skill: 'speak', name: '美劇精聽跟讀（*Friends* / *Modern Family* 單集 3 分鐘精拆）', tier: 'free', accent: '美式', how: '每週只精拆 3 分鐘：先盲聽、再拆解弱讀與潛台詞、最後靜音替主角配音。', siteHref: '../immersion/#drama', siteLabel: '美劇實境劇場與配音' },
+      { skill: 'vocab', name: 'Ozdic 搭配詞典（English Collocation Dictionary）', tier: 'free', accent: '英美通用', how: '寫 B2 報告或學測／多益寫作卡住時，查名詞最常搭哪個動詞與形容詞（如 heavy rain、high fee）。', url: 'https://ozdic.com/', siteHref: '../#flashcards', siteLabel: '高中與多益字卡回想' },
+      { skill: 'listen', name: 'NPR Life Kit（15 分鐘實用生活美語播客，全集附逐字稿）', tier: 'free', accent: '美式', how: '談理財、睡眠、職場溝通等貼近真實生活的主題，語速自然且每集官網免費附完整文字稿。', url: 'https://www.npr.org/lifekit', siteHref: '../immersion/#jungle', siteLabel: '叢林語音解碼室' }
     ]
   },
   {
@@ -105,6 +115,8 @@ export const STAGE_MATERIALS = [
       { skill: 'write', name: '《The Elements of Style》(Strunk & White) ＋《On Writing Well》(Zinsser)', tier: 'core', accent: '美式', how: '美式非虛構寫作聖經！邊讀邊拿自己過去寫的 5 篇英文文章出來「刪掉一半冗詞」。', siteHref: '../#advanced', siteLabel: 'C1→C2 精進課程（兩輪修稿）' },
       { skill: 'vocab', name: 'Longman Collocations Dictionary ＋ Merriam-Webster 同義詞辨析欄', tier: 'core', accent: '美式', how: '不再只問「這個字中文是什麼」，改成問「它和另外三個近義詞在語氣、對象與搭配上有何不同」。', url: 'https://www.merriam-webster.com/', siteHref: '../EN/', siteLabel: '純英釋義思考訓練' },
       { skill: 'read', name: 'College Board Bluebook ＋ Khan Academy Official Digital SAT（全免費）', tier: 'free', accent: '美式', how: '跨入美語母語閱讀推理的第一套必備官方免費教材，精練標點規範與實證證據題。', url: 'https://www.khanacademy.org/digital-sat', siteHref: '../#benchmark/sat', siteLabel: 'SAT 對標羅盤與快篩' },
+      { skill: 'write', name: 'Grammar Girl’s Quick and Dirty Tips（美式語法與修辭細節）', tier: 'free', accent: '美式', how: '專解美式母語者自己也常猶豫的標點、修飾語與修辭選擇（who vs whom、破折號與分號）。', url: 'https://www.quickanddirtytips.com/grammar-girl/', siteHref: '#stage/s6', siteLabel: '主線 C1 修辭與寫作單元' },
+      { skill: 'listen', name: 'MIT OpenCourseWare / Yale Open Courses（完整美國大學公開課）', tier: 'free', accent: '美式', how: '挑一門你有興趣的心理學或歷史課聽 20 分鐘講座，練習抓講者結構與限定條件並口頭摘要。', url: 'https://ocw.mit.edu/', siteHref: '../fluency/#band/advanced', siteLabel: '學術講座筆記與轉述實戰' },
       { skill: 'speak', name: 'Toastmasters 英語演講會 ／ 專業母語編輯批改寫作', tier: 'pro', accent: '美式', how: '在真實聽眾前即席回應（Table Topics）與做 5 分鐘演講；每月找專業編輯精改 2 篇長文。', url: 'https://www.toastmasters.org/' }
     ]
   },
@@ -119,6 +131,8 @@ export const STAGE_MATERIALS = [
       { skill: 'read', name: 'ETS GRE POWERPREP ＋ GMAC Official Starter Kit（官方免費）', tier: 'free', accent: '美式', how: '用 GRE 精練多層讓步與語意精確，用 GMAT 精練因果漏洞與商業決策推理，錯題必做「錯因分類」。', url: 'https://www.ets.org/gre/test-takers/general-test/prepare/powerprep.html', siteHref: '../#benchmark/gre', siteLabel: 'GRE／GMAT 對標羅盤' },
       { skill: 'listen', name: '高密度美劇與思辨播客（*The West Wing*, *Succession*, *EconTalk*, *Intelligence Squared* 辯論）', tier: 'free', accent: '美式', how: '聽快速語鋒交錯、反諷、弦外之音與即席反駁；暫停後自己替下一位講者接話。', siteHref: '../immersion/#drama', siteLabel: '高密度美劇與潛台詞' },
       { skill: 'vocab', name: 'COCA（當代美式英語語料庫）＋ 個人語塊回想庫', tier: 'free', accent: '美式', how: '遇到猶豫的用法（例如該用 in regard to 還是 with respect to），直接查美國母語者真實語頻與語域分布。', url: 'https://www.english-corpora.org/coca/', siteHref: '../immersion/#recall', siteLabel: '自適應間隔回想庫' },
+      { skill: 'listen', name: 'Intelligence Squared / Open to Debate（美英高水準公開辯論）', tier: 'free', accent: '美式', how: '聽頂尖學者即席交鋒、反駁與搶話節奏；挑一段 2 分鐘論點練「先替反方說到最好再反駁」。', url: 'https://opentodebate.org/', siteHref: '#stage/s7', siteLabel: '主線 C2 辯論與弦外之音' },
+      { skill: 'read', name: 'Lit2Go（免費公版英美短篇小說與高音質朗讀）', tier: 'free', accent: '美式', how: '邊聽邊讀 O. Henry、Edgar Allan Poe、Kate Chopin 等經典短篇，專練反諷與人物潛台詞。', url: 'https://etc.usf.edu/lit2go/', siteHref: '../#advanced', siteLabel: 'C1→C2 精進課程' },
       { skill: 'write', name: 'Cambridge C2 Proficiency (CPE) 官方全真題本 ＋ 寫作一對一精批', tier: 'pro', accent: '國際', how: '照 4 小時官方節奏完成 Use of English 與雙文體寫作，找 C2 考官或母語編輯逐句審閱語域分寸。', url: 'https://www.cambridgeenglish.org/exams-and-tests/proficiency/' }
     ]
   },
@@ -132,6 +146,8 @@ export const STAGE_MATERIALS = [
       { skill: 'write', name: '《The Sense of Style》(Steven Pinker) ＋《Draft No. 4》(John McPhee)', tier: 'core', accent: '美式', how: '從認知科學理解「知識詛咒（Curse of Knowledge）」與古典清晰文風，建立辨識度極高的個人英語筆調。', siteHref: '../#masterclass', siteLabel: '高階寫作作品工坊' },
       { skill: 'read', name: 'Project Gutenberg ／ 當代英美經典散文與小說（George Orwell, Joan Didion, E.B. White）', tier: 'free', accent: '美式', how: '挑一位你欣賞的作者，精讀其散文集，大聲朗讀體會句子長短節奏，再模仿其結構寫自己的主題。', url: 'https://www.gutenberg.org/', siteHref: '#stage/s8', siteLabel: '主線第 8 階段（近母語）' },
       { skill: 'listen', name: 'LibriVox 多口音有聲書 ＋ 美式脫口秀／喜劇（Stand-up Comedy）與即時圓桌對談', tier: 'free', accent: '美式', how: '聽喜劇演員靠雙關、文化典故、節奏停頓抖包袱；能不看字幕笑出來，代表語用與文化輸入已真正內化。', url: 'https://librivox.org/', siteHref: '../immersion/#connect', siteLabel: '高情商交心與三層語域' },
+      { skill: 'read', name: 'Longform / Arts & Letters Daily（當代英美深度非虛構精選入口）', tier: 'free', accent: '美式', how: '每天挑 1 篇深度人物側寫或文化評論精讀，拆解作家怎麼用短句、比喻與回扣建立辨識度。', url: 'https://www.aldaily.com/', siteHref: '../immersion/#magazine', siteLabel: '英美雜誌長文工坊' },
+      { skill: 'vocab', name: 'Merriam-Webster Thesaurus ＋ Synonym Discussion（近義詞微差專欄）', tier: 'free', accent: '美式', how: '專讀條目下方的「Choose the Right Synonym」專欄，掌握近母語級用字的溫度、分寸與歷史典故。', url: 'https://www.merriam-webster.com/thesaurus', siteHref: '../immersion/#recall', siteLabel: '個人語塊間隔回想庫' },
       { skill: 'speak', name: 'ACTFL OPI 官方認證口語測評 ＋ 英文公開演講／播客／跨國主導會議', tier: 'pro', accent: '美式', how: '把英文當作正式專業輸出媒介（發表英文長文、錄製英文對談、主導高難度協商），定期接受真實母語受眾檢驗。', url: 'https://www.actfl.org/assessments/postsecondary-assessments/opi' }
     ]
   }
@@ -151,6 +167,76 @@ export const AMERICAN_SPEECH_LADDER = [
   { step: 2, level: 'A2–B1', title: '單字重音、母音弱化（Schwa /ə/）與節奏', tools: 'Clear Speech、American Accent Training（Ann Cook）', how: '美語是重音節拍語言：重音拉長提高，非重音弱化成 /ə/，語流才會自然好聽。' },
   { step: 3, level: 'B1–C1', title: '叢林連音與語音省併（Connected Speech）', tools: 'YouGlish、NPR、本站「叢林語音解碼室」24 組語料', how: '練會 Flap-T（water→wadder）、子音連母音、H 消音與 gonna / shoulda / whadja，盲聽美劇不再一團糊。' },
   { step: 4, level: 'C1–近母語', title: '語調、停頓、潛台詞與三層語域', tools: '美劇靜音配音、Toastmasters、ACTFL OPI、本站「日常與交心」', how: '同樣一句話能用升降調與停頓傳達禮貌保留、幽默自嘲或堅定立界線，聽得懂言外之意。' }
+];
+
+// 六大二語習得實證訓練法 SOP（怎麼把上面所有教材真正轉化成母語級聽說讀寫）
+export const TRAINING_PLAYBOOKS = [
+  {
+    id: 'pb-listen', skill: 'listen', badge: '聽力解碼',
+    title: '盲聽三遍循環法（Vandergrift & Goh 後設認知聽力）',
+    who: '從 A1 慢速新聞到 C2 美劇新聞皆適用，徹底戒掉英中雙字幕依賴。',
+    steps: [
+      '第 1 遍【完全盲聽】：不看任何字幕，只抓「誰、發生什麼事、態度偏正還是負」，用關鍵字記下 3 條脈絡。',
+      '第 2 遍【驗證與標記】：再盲聽一次補齊漏聽細節，並特別標出「明明聲音很熟卻聽成一團糊」的時間點。',
+      '第 3 遍【對稿解碼】：打開英文稿，專查剛才糊成一團的連音與弱讀（如 Flap-T、gonna、of 弱讀），關稿再重聽一次到耳朵完全聽清。'
+    ],
+    siteHref: '../immersion/#jungle', siteLabel: '立即去叢林語音解碼室實作'
+  },
+  {
+    id: 'pb-echo', skill: 'speak', badge: '語音內化',
+    title: '回聲跟讀（Echoing）× 影子跟讀（Shadowing）雙階練法',
+    who: '解決「聽得懂卻唸得像機器人、沒有美式重音起伏」的核心訓練。',
+    steps: [
+      '前段先用【回聲法（Echoing）】：聽完母語者 1 句（約 5–8 字）→ 按暫停、在腦中讓那句的聲音回響 2 秒 → 原封不動模仿其重音與語調說出來。',
+      '熟悉後升級【影子法（Shadowing）】：不看文字，慢母語者半拍同步跟說 60 秒片段，重點抓「句重音、連音與換氣停頓」。',
+      '每週錄音對比原音 1 次，每次只鎖定改善 1 個現象（例如字尾子音或問句升調），絕不一次改十個。'
+    ],
+    siteHref: '../immersion/#drama', siteLabel: '去美劇實境劇場靜音配音'
+  },
+  {
+    id: 'pb-432', skill: 'speak', badge: '流利加速',
+    title: '改良 4/3/2 口說重述法（兼顧流利度與準確度）',
+    who: '適合克服「開口想半天、每講三字就 um / uh 停頓」的中級與進階學習者。',
+    steps: [
+      '選一個熟悉主題（或剛讀完的一篇短文），不寫逐字稿，只寫 3 個英文關鍵字。',
+      '第 1 輪【完整表達】：用 2–3 分鐘盡量把內容講完並錄音，先不中斷糾錯。',
+      '回聽 30 秒抓出 1 個最卡的句型或時態漏洞，對照示範修正後，第 2 輪縮短 25% 時間重講一次——既保留準確度，語速也明顯變順。'
+    ],
+    siteHref: '#stage/s4', siteLabel: '去主線單元練兩輪開口說'
+  },
+  {
+    id: 'pb-read', skill: 'read', badge: '閱讀雙軌',
+    title: '98% 快樂泛讀 × 20% 精讀 X 光（Extensive + Intensive）',
+    who: '依照 Nation (2006) 詞彙覆蓋率研究，一次打通閱讀速度與 GRE／SAT 深度拆解。',
+    steps: [
+      '【80% 泛讀時間】：選每頁生字不超過 2–4 個（認識 95–98%）的書或文章，強迫自己「不查字典讀完一章」，靠大量復現養出自動詞彙庫。',
+      '【20% 精讀時間】：每週挑 1–2 篇高密度短文（The Economist / Aeon / SAT / GRE），畫出主幹主詞動詞、讓步轉折與隱含假設。',
+      '讀完闔上文章，用英文寫或說出 3 句話摘要（作者主張什麼？舉了什麼證據？哪裡有保留？）。'
+    ],
+    siteHref: '../immersion/#magazine', siteLabel: '去雜誌長文工坊開修辭 X 光'
+  },
+  {
+    id: 'pb-write', skill: 'write', badge: '修稿工程',
+    title: '兩輪獨立修稿 SOP（告別中式翻譯腔與冗詞）',
+    who: '從學測／托福／雅思作文一路通殺到 C2 職場專業郵件與期刊投稿。',
+    steps: [
+      '第 1 輪【先寫完不卡字】：一口氣把初稿寫完，只求立場清楚、例子具體，不要每寫一句就停下來查高級單字。',
+      '冷卻 20 小時後進入第 2 輪【三刀修稿】：第一刀砍掉暖機空話（In today’s modern world...）；第二刀把抽象名詞換回有力動詞；第三刀檢查主詞一致、冠詞與中式雙連接詞。',
+      '大聲把定稿從頭唸一遍——唸起來會咬舌或斷氣的句子，幾乎都是應該拆短或重排的句子。'
+    ],
+    siteHref: '../#advanced', siteLabel: '去 C1→C2 精進課程練兩輪修稿'
+  },
+  {
+    id: 'pb-spaced', skill: 'vocab', badge: '長期留存',
+    title: '語塊間隔提取 × 高信心錯因日誌（1→3→7→14→30→60 天）',
+    who: '徹底取代「考前硬背單字書、考完三天全忘光」的低效輸入習慣。',
+    steps: [
+      '永遠收錄「帶上下文的語塊（如 shed light on / put a pin in it）」而非孤立單字，並寫下觸發它使用的中文情境。',
+      '練習時務必「看中文情境 → 自己先開口說出英文 → 再翻面核對」（主動提取效果遠勝重複畫重點）。',
+      '做考試題目時特別標記「很確定卻答錯（高信心錯誤）」，寫下 1 句錯因心法，依 1、3、7、14、30 天間隔回收直到穩固。'
+    ],
+    siteHref: '#recall', siteLabel: '打開主線間隔回想庫'
+  }
 ];
 
 export const EXAM_PREP_KITS = [

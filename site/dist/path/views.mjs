@@ -5,7 +5,9 @@ import { UNITS_C } from './units_c.mjs';
 import { GATES } from './gates.mjs';
 import { splitSpeaker } from './audio.mjs';
 import { MINUTES, estimate, stageProgress, todayPlan, unitDone, unitIds, dueCards, gateWait, currentTask } from './state.mjs';
-import { stageExamPreview, examsView, materialsView } from './exams_views.mjs';
+import { UNIT_BOOSTERS } from './unit_boosters.mjs';
+import { emptyClinic } from './clinic_state.mjs';
+import { stageExamPreview, stageClinicSection, unitBoosterSection, examsView, materialsView } from './exams_views.mjs';
 
 export { examsView, materialsView };
 
@@ -76,7 +78,7 @@ export function homeView(s, now = Date.now()) {
 const meter = (label, v, max, unit) => `<div class="mp-meter"><span>${label}</span><progress max="${max}" value="${Math.min(v, max)}" aria-label="${label}"></progress><b>${v.toLocaleString()} / ${max.toLocaleString()} ${unit}</b></div>`;
 const gateLine = l => `上次讀聽答對 ${l.correct}/4，說${l.speak ? '達成' : '未達成'}，寫${l.write ? '達成' : '未達成'}。`;
 
-export function stageView(s, id) {
+export function stageView(s, id, clinic = emptyClinic()) {
   const x = STAGE_BY_ID.get(id), p = stageProgress(s, id), g = s.gates[id], here = s.stage === id;
   return `<p><a href="#home">← 全程路線</a></p>
   <section class="mp-hero"><p class="mp-stage-tag">第 ${x.n} 階段　${x.cefr}</p><h1>${esc(x.name)}</h1><p>${esc(x.goal)}</p>${here ? '' : `<p><button type="button" class="mp-btn ghost" data-start="${id}">改從這個階段學</button></p>`}</section>
@@ -85,6 +87,7 @@ export function stageView(s, id) {
     const u = UNIT_BY_ID.get(uid), n = STEPS.filter(t => s.units[uid]?.steps[t.id]).length;
     return `<li><a href="#unit/${uid}"><span class="mp-num">${unitDone(s, uid) ? '✓' : uid.slice(-1)}</span><span><strong lang="en">${esc(u.title)}</strong><small>${esc(u.zh)}。${esc(u.can)}</small></span><span class="mp-road-p">${n}/5 步</span></a></li>`;
   }).join('')}</ol></section>
+  ${stageClinicSection(id, clinic)}
   <section class="mp-gate-box"><h2>升級檢核</h2><p>用沒看過的材料測四項能力。讀聽 4 題至少對 3 題，說與寫的自評要全部達成。已經有這個程度，可以直接挑戰。</p>${g?.last?.at ? `<p>${g.passedAt ? '<strong>已通過。</strong>' : gateLine(g.last)}</p>` : ''}<p><a class="mp-btn" href="#gate/${id}">${g?.passedAt ? '再做一次檢核' : '做升級檢核'}</a></p></section>
   <section><h2>累積份量</h2>${meter('大量閱讀', p.words, x.volume.words, '字')}${meter('大量聆聽', p.minutes, x.volume.hours * 60, '分')}${meter('回想穩固的語塊', p.solid, p.totalCards, '個')}
   ${here ? `<form class="mp-log"><p>記一筆站外的閱聽</p><label>類型<select name="kind"><option value="read">讀（字數）</option><option value="listen">聽（分鐘）</option></select></label><label>份量<input name="amount" type="number" min="1" max="200000" inputmode="numeric" required></label><label>內容<input name="title" maxlength="80" placeholder="書名或節目"></label><button class="mp-btn">記下來</button></form>` : ''}<p class="mp-fine">一頁平裝書大約 250 字。份量目標與字彙規劃（累計約 ${x.words.toLocaleString()} 個詞族）是本站的規劃值。</p></section>
@@ -116,9 +119,10 @@ const stepViews = {
     ${ui.gist != null ? next(u, 'listen') : ''}`,
   read: (u, ui) => `<h2>讀原文，找細節</h2><p>先試著看懂，卡住的句子再看中文。</p>${player(ui.rate, '<button type="button" class="mp-btn ghost" data-zh-all>全部顯示中文</button>')}${status(ui)}
     ${lines(u.text, { shown: ui.zh })}${question(u.detail, 'detail', ui.detail)}${ui.detail != null ? next(u, 'read') : ''}`,
-  sound: (u, ui, rec) => `<h2>${esc(u.sound.t)}</h2><p>${esc(u.sound.tip)}</p><ul class="mp-sound">${u.sound.lines.map((l, i) => soundRow('play-sound', i, en(l))).join('')}</ul>${status(ui)}
+  sound: (u, ui, rec, _x, clinic) => `<h2>${esc(u.sound.t)}</h2><p>${esc(u.sound.tip)}</p><ul class="mp-sound">${u.sound.lines.map((l, i) => soundRow('play-sound', i, en(l))).join('')}</ul>${status(ui)}
     <h2>句型：${esc(u.pattern.p)}</h2><p>${esc(u.pattern.tip)}</p><ul class="mp-ex">${u.pattern.ex.map(([e, z]) => `<li>${en(e)}<small>${esc(z)}</small></li>`).join('')}</ul>
     <h2>四個語塊</h2><p>每句跟讀兩次，再遮住英文、看中文說一次。明天起會排進回想。</p><ul class="mp-sound">${u.chunks.map(([e, z], i) => soundRow('play-chunk', i, `${en(e)}<small>${esc(z)}</small>`)).join('')}</ul>
+    ${unitBoosterSection(u.id, UNIT_BOOSTERS[u.id], clinic)}
     ${rec.steps.sound ? next(u, 'sound') : '<p><button type="button" class="mp-btn" data-done="sound">都跟讀過了</button></p>'}`,
   say: (u, ui, rec) => `<h2>換你開口</h2><p class="mp-task">${esc(u.say.task)}</p>${recorder(ui)}
     ${ui.said || rec.steps.say ? `<h3>要點</h3>${checks(u.say.points, 'say', ui.sayChecks)}<div class="mp-model"><h3>示範說法</h3><p lang="en">${esc(u.say.model)}</p><button type="button" class="mp-btn ghost" data-play-model="say">▶ 聽示範</button></div>${status(ui)}<p>示範只是其中一種說法。挑一個要改的地方，再說一次。</p>${rec.steps.say ? next(u, 'say') : '<p><button type="button" class="mp-btn" data-done="say">第二次也說完了</button></p>'}` : '<p><button type="button" class="mp-btn" data-said>我說完了，看要點</button></p>'}`,
@@ -128,11 +132,11 @@ const stepViews = {
     ${ui.wrote || rec.steps.write ? `<h3>用這三點修稿</h3>${checks(u.write.checks, 'write', ui.writeChecks)}<details class="mp-model"><summary>看示範</summary><p lang="en">${esc(u.write.model)}</p></details>${rec.steps.write ? next(u, 'write') : '<p><button type="button" class="mp-btn" data-done="write">修好了</button></p>'}` : `<p><button type="button" class="mp-btn" data-wrote ${wordCount(text) >= x.minWords ? '' : 'disabled'}>寫完了，開始修稿</button></p>`}`;
   }
 };
-export function unitView(s, id, step, ui) {
+export function unitView(s, id, step, ui, clinic = emptyClinic()) {
   const u = UNIT_BY_ID.get(id), rec = s.units[id] || { steps: {}, draft: '' }, x = STAGE_BY_ID.get(u.stage);
   return `<p><a href="#stage/${u.stage}">← 第 ${x.n} 階段　${x.cefr}</a></p><header class="mp-unit"><h1 lang="en">${esc(u.title)}</h1><p>${esc(u.can)}</p></header>
   <nav class="mp-steps" aria-label="單元步驟">${STEPS.map(t => `<a href="#unit/${id}/${t.id}" ${t.id === step ? 'aria-current="step"' : ''} class="${rec.steps[t.id] ? 'done' : ''}">${t.label}${rec.steps[t.id] ? '<span aria-hidden="true"> ✓</span><span class="mp-sr">（已完成）</span>' : ''}</a>`).join('')}</nav>
-  <section class="mp-body">${stepViews[step](u, ui, rec, x)}</section>`;
+  <section class="mp-body">${stepViews[step](u, ui, rec, x, clinic)}</section>`;
 }
 
 export function gateView(s, id, ui, now = Date.now()) {

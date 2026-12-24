@@ -34,14 +34,29 @@
 | `dist/exam_benchmark_data.mjs`、`dist/exam_benchmark.mjs` | `#benchmark` 的 CEFR 對標階梯擴充納入 TOEFL 2026（1–6 制）、IELTS、Cambridge 五階、DET、ACT/AP、LSAT/OPI；為 SAT、GRE、GMAT 補齊 2026 官方免費資源與避坑重點，並串連 `path/#exams` 與 `path/#materials`。 |
 | 首頁與導覽整合 | `dist/home_experience.mjs`、`dist/learning_hub.mjs`、`dist/start.mjs`、`dist/app.js`、`dist/index.html`、`dist/path/index.html`、`dist/sw.js` 全面串接並更新離線快取與快取版本 `roadmap20261224`。 |
 
+## 第二輪深度教學擴充（2026-12-24，全面新增 +25% 至 +60% 優質教學內容）
+
+| 教學維度 | 擴充前 | 擴充後 | 實質增幅 | 新增位置 |
+|---|---|---|---|---|
+| 40 單元互動評量題（主線單元） | 80 題 | **120 題**（+40 題情境遷移檢核，全附錯因） | **+50.0%** | `dist/path/unit_boosters.mjs` |
+| 主線全部互動診斷題（單元＋檢核＋階段診所） | 112 題 | **168 題**（+40 單元遷移＋16 階段診斷） | **+50.0%** | `unit_boosters.mjs`、`stage_clinics.mjs` |
+| 單元高頻語塊／母語搭配（含朗讀） | 160 組 | **200 組**（+40 組母語高頻搭配語塊） | **+25.0%** | `dist/path/unit_boosters.mjs` |
+| 生硬直譯 ⇄ 自然美語升級對照（含朗讀） | 0 組 | **72 組**（40 單元升級＋32 階段中式英文診所） | **全新建立** | `unit_boosters.mjs`、`stage_clinics.mjs` |
+| 考制題感即時體驗題庫（含逐選項錯因） | 10 題 | **16 題**（補齊會考／學測／多益聽讀＆說寫／DET／ACTFL OPI） | **+60.0%** | `dist/path/exams_data.mjs` |
+| 美語母語四大推理考 Step-0 共通心法課 | 0 單元 | **4 大心法模組＋一表對照矩陣** | **全新建立** | `dist/path/exams_data.mjs` |
+| 八階段精選學習資料（支援技能篩選與書單勾選） | 46 項 | **62 項**（涵蓋免費／經典書／進階加速） | **+34.8%** | `dist/path/materials_data.mjs` |
+| 二語習得實證訓練法 SOP（盲聽／跟讀／4-3-2／雙軌閱讀／兩輪修稿／間隔提取） | 0 套 | **6 套完整實作步驟指南** | **全新建立** | `dist/path/materials_data.mjs` |
+
+進度紀錄存於獨立鍵值 `eq_path_clinic_v1`（[clinic_state.mjs](../../dist/path/clinic_state.mjs)），已納入 `STORAGE_KEYS` 全站學習護照備份與離線快取 `sw.js`，與原有 `eq_path_v1` 完全相容。
+
 ## C｜驗證紀錄（2026-12-24）與邊界限制
 
 | 檢查項目 | 結果 |
 |---|---|
-| 完整自動化測試 `node --test scripts/test_*.mjs` | **471 / 471 通過**（含新增 `test_exam_roadmap.mjs` 6 項測試） |
+| 完整自動化測試 `node --test scripts/test_*.mjs` | **474 / 474 通過**（含 `test_exam_roadmap.mjs` 9 項完整測試） |
 | 題庫與音訊稽核（`audit_quest_quality.mjs`、`validate_mnemonic_release.mjs`） | 全部通過 |
 | 真實 Chrome 多解析度檢查（13 頁 × 320／390／768／1280px） | 零水平溢出、所有觸控目標 ≥ 43px、零主控台錯誤 |
-| 互動 E2E 與亮／暗主題實拍（`path/#exams`、`path/#materials`、`#benchmark`） | 19 考制篩選、GRE 六選二體驗、四股配速 90 分鐘與全免費預算篩選、15 列擴充 CEFR 階梯均通過並視覺複核 |
+| 互動 E2E 與亮／暗主題實拍（`#unit/s5-u1/sound`、`#stage/s5`、`#exams`、`#materials`、`#benchmark`） | 40 單元遷移檢核持久化、8 階段診所錯因解析、16 考制體驗與 ACTFL OPI 存檔、62 項書單勾選與 6 套訓練 SOP、亮暗雙主題截圖全數通過 |
 | `dist/` ↔ `site/dist/` 位元同步 | 100% Byte-for-Byte 一致 |
 
 ### 邊界與限制

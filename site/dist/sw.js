@@ -1,5 +1,5 @@
 // Network-first Service Worker for English Quest (caches core HTML/CSS/MJS/JSON shell; never bulk-caches MP3s).
-const CACHE_NAME = 'english-quest-shell-v20261224-roadmap';
+const CACHE_NAME = 'english-quest-shell-v20261224-boost';
 
 const SENTENCE_SHELL = [
   'sentences/', 'sentences/index.html', 'sentences/sentences.css', 'sentences/app.mjs',
@@ -12,6 +12,7 @@ const SENTENCE_SHELL = [
   'path/', 'path/index.html', 'path/path.css', 'path/app.mjs', 'path/views.mjs', 'path/state.mjs', 'path/stages.mjs', 'path/audio.mjs',
   'path/units_a.mjs', 'path/units_b.mjs', 'path/units_c.mjs', 'path/gates.mjs',
   'path/exams_data.mjs', 'path/materials_data.mjs', 'path/exams_views.mjs',
+  'path/unit_boosters.mjs', 'path/stage_clinics.mjs', 'path/clinic_state.mjs',
   'theme.js?v=wa2', 'theme.css?v=wa2', 'brand/favicon.svg',
 ].map(path => new URL(path, self.registration.scope).href);
 

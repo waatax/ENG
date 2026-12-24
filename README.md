@@ -6,8 +6,9 @@
 
 - **分清三條能力軸線，不再越級硬刷題**：完整對照 **19 項從零到近母語的關鍵英美考試**——「語言四技認證軸」（Cambridge YLE、TOEFL Primary/Junior、國中會考、GEPT、統測、學測、TOEIC L&R、TOEIC S&W、Duolingo DET、**TOEFL iBT 2026 1–6 自適應新制**、IELTS、Cambridge A2 Key → C2 Proficiency）、「美語母語推理與修辭軸」（**Digital SAT R&W**、**Enhanced ACT 2025–2026**、**AP English Language**、**GRE Verbal + Analytical Writing Issue**、**GMAT Verbal + Data Insights（已除 SC/AWA）**、**LSAT 邏輯閱讀與寫作**）與「口語語用測頂軸」（**ACTFL OPI / OPIc Superior → Distinguished**）。
 - **依目標一鍵濾出必考與可跳過考制**：提供五大實戰路線（全部全景、美國大學本科、美國研所／MBA／法學院、台灣升學與外商職場、四技滿貫直達 C2／近母語），每張考制卡明確標示四技覆蓋矩陣（聽／說／讀／寫）、官方 CEFR 依據、2026 最新結構與測驗盲點。
-- **10 題型即時互動體驗（全原創＋逐選項錯因解剖）**：1 題秒懂 TOEFL 2026 學術討論、IELTS True/False/Not Given、Cambridge C2 精準搭配、Digital SAT 證據題、Enhanced ACT 簡潔標點、AP Lang 修辭分析、GRE 六選二與 Issue 論證架構、GMAT 商業批判推理、LSAT 必要假設。
-- **八階段學習資料與個人化方案產生器**：結合 Paul Nation Four Strands 四股平衡，依「起點（Pre-A1 → 近母語）× 目標 × 預算（全免費／精省經典書／完整加速）× 每日時間（30–120 分）」即時產出每日配速、前 30 天行動清單（可一鍵複製）、逐階段資料與 11 大考制官方免費資料包＋美語語音／美式寫作四階書單。
+- **16 題型即時互動體驗（全原創＋逐選項錯因解剖）**：覆蓋國中會考、學測篇章結構、TOEIC L&R、TOEIC S&W、Duolingo DET、TOEFL 2026 學術討論、IELTS True/False/Not Given、Cambridge C2 精準搭配、Digital SAT 證據題、Enhanced ACT 簡潔標點、AP Lang 修辭分析、GRE 六選二與 Issue 論證架構、GMAT 商業批判推理、LSAT 必要假設、ACTFL OPI 外交婉拒，並附 **SAT・GRE・GMAT・LSAT Step-0 四大共通推理心法課**。
+- **全 40 單元深度語用升級（+25% 語塊／+50% 單元評量題）× 8 階段中式英文診所**：每個單元於「音與句型」新增語用微講堂、生硬直譯 ⇄ 自然美語對照（附發音）、額外母語語塊與 1 題情境遷移檢核（+40 題）；每個階段頁新增核心突破微課、4 組華語 L1 干擾診斷（共 32 組附發音）與 2 題階段綜合診斷（+16 題），進度以 `eq_path_clinic_v1` 納入全站備份。
+- **八階段 62 項分級學習資料 × 六大實證訓練 SOP × 個人化方案產生器**：結合 Paul Nation Four Strands 四股平衡，依「起點 × 目標 × 預算 × 每日時間」即時產出每日配速、前 30 天行動清單（可一鍵複製）、按技能篩選與勾選追蹤的 62 項教材、11 大考制官方免費資料包，以及盲聽三遍法／回聲與影子跟讀／改良 4-3-2 口說／98% 泛讀精讀雙軌／兩輪修稿／間隔提取 6 套實作 SOP。
 
 研究依據、2026-12-24 官方事實查核與驗證紀錄見 [全路徑考試與資料方案規格](docs/redesign/ZERO-TO-NATIVE-EXAMS-MATERIALS-2026-12-24.md)。
 

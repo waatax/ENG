@@ -205,6 +205,35 @@
 .mp-bullet li{margin-bottom:.35rem}
 .mp-avoid{background:var(--wa-yamabuki-1);color:var(--wa-yamabuki-9);padding:.65rem .85rem;border-radius:.55rem;font-size:.92rem}
 .mp-myths{display:grid;gap:.6rem}
+
+/* 單元深度加值與八階段中式英文診所 */
+.mp-booster-box,.mp-clinic-box{background:var(--wa-card);border:1px solid var(--wa-line-strong);border-radius:.85rem;padding:1.2rem;margin:1.6rem 0}
+.mp-booster-head h2,.mp-clinic-box h2{margin-top:.35rem}
+.mp-upgrade-card{background:var(--wa-wash);border-radius:.65rem;padding:.85rem 1rem;margin:.9rem 0;display:grid;gap:.55rem}
+.mp-upgrade-row{display:grid;gap:.2rem}
+.mp-upgrade-row p{margin:0;color:var(--wa-ink)}
+.mp-upgrade-row.bad p{color:var(--wa-muted);text-decoration:line-through}
+.mp-upgrade-play{display:flex;align-items:center;gap:.65rem}
+.mp-mark-bad,.mp-mark-ok{display:inline-block;width:fit-content;font-size:.78rem;font-weight:700;padding:.1rem .5rem;border-radius:99px}
+.mp-mark-bad{background:var(--wa-akane-1);color:var(--wa-akane-9)}
+.mp-mark-ok{background:var(--wa-wakatake-1);color:var(--wa-wakatake-9)}
+.mp-bonus-chunk{display:flex;align-items:center;gap:.75rem;padding:.75rem .9rem;background:var(--wa-wakatake-1);border:1px solid var(--wa-wakatake-3);border-radius:.65rem;margin-bottom:1.1rem}
+.mp-bonus-chunk strong{display:block;font-size:1.05rem;margin-top:.15rem}
+.mp-bonus-chunk small{display:block;color:var(--wa-wakatake-9)}
+.mp-l1-list{list-style:none;margin:.5rem 0 1rem;padding:0;display:grid;gap:.75rem}
+.mp-l1-item{background:var(--wa-wash);border-radius:.65rem;padding:.85rem .95rem}
+.mp-l1-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.6rem;margin-bottom:.45rem}
+.mp-l1-bad{display:grid;gap:.2rem;align-content:start}
+.mp-l1-bad span[lang="en"]{color:var(--wa-muted);text-decoration:line-through}
+.mp-l1-good{display:flex;align-items:flex-start;gap:.6rem}
+.mp-l1-good strong{display:block;margin-top:.15rem}
+.mp-res-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem}
+.mp-res-check{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;font-size:.86rem;font-weight:600;color:var(--wa-wakatake-7);cursor:pointer}
+.mp-res-check input{width:1.15rem;height:1.15rem;accent-color:var(--wa-wakatake-5)}
+.mp-res-list li.is-checked{border:1px solid var(--wa-wakatake-3);background:var(--wa-wakatake-1)}
+.mp-diag-q{margin-top:.8rem}
+.mp-playbook-sec{background:var(--wa-wash);border-radius:.85rem;padding:1.25rem}
+.mp-playbook-sec .mp-info-card{background:var(--wa-card)}
 @media(max-width:30rem){
   .mp-meter{grid-template-columns:1fr auto}
   .path-page .mp-meter progress{grid-column:1/-1;grid-row:2}

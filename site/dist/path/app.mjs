@@ -4,10 +4,14 @@ import { readPath, updatePath, finishStep, saveDraft, saveGateDraft, answerCard,
 import { UNIT_BY_ID, GATE_BY_ID, homeView, stageView, unitView, gateView, gateReady, recallView, methodView, examsView, materialsView, cardOf, wordCount } from './views.mjs';
 import { EXAM_SAMPLERS } from './exams_data.mjs';
 import { generateStudyBlueprint } from './materials_data.mjs';
+import { UNIT_BOOSTERS } from './unit_boosters.mjs';
+import { STAGE_CLINICS } from './stage_clinics.mjs';
+import { readClinic, updateClinic, recordUnitCheck, recordStageCheck, recordSamplerAnswer, toggleResourceDone } from './clinic_state.mjs';
+import { isSamplerCorrect } from './exams_views.mjs';
 
 const $ = s => document.querySelector(s);
 const main = $('#main'), live = $('#mp-live'), audio = createAudio();
-const fresh = () => ({ rate: 1, zh: new Set(), g: [], gs: [], gw: [], sayChecks: [], writeChecks: [], track: 'all', axis: 'all', samplerIdx: 0, smpAns: {}, smpPend: {} });
+const fresh = () => ({ rate: 1, zh: new Set(), g: [], gs: [], gw: [], sayChecks: [], writeChecks: [], track: 'all', axis: 'all', matSkill: 'all', samplerIdx: 0, smpAns: {}, smpPend: {} });
 const three = a => [0, 1, 2].map(i => Boolean(a[i]));
 let ui = fresh(), route = null, recorder = null, timer = 0, pendingSave = null;
 const announce = t => { live.textContent = ''; setTimeout(() => { live.textContent = t; }, 30); };
@@ -29,8 +33,8 @@ function selectorOf(a) {
   return [...a.attributes].filter(x => x.name.startsWith('data-')).map(x => `[${x.name}="${CSS.escape(x.value)}"]`).join('');
 }
 function render(focusMain = false) {
-  const r = resolve(), had = main.contains(document.activeElement), sel = selectorOf(document.activeElement), s = r.state;
-  main.innerHTML = { home: () => homeView(s), stage: () => stageView(s, r.id), unit: () => unitView(s, r.id, r.step, ui), gate: () => gateView(s, r.id, ui), recall: () => recallView(s, ui), exams: () => examsView(ui), materials: () => materialsView(s, ui), method: methodView }[r.page]();
+  const r = resolve(), had = main.contains(document.activeElement), sel = selectorOf(document.activeElement), s = r.state, { state: clinic } = readClinic();
+  main.innerHTML = { home: () => homeView(s), stage: () => stageView(s, r.id, clinic), unit: () => unitView(s, r.id, r.step, ui, clinic), gate: () => gateView(s, r.id, ui), recall: () => recallView(s, ui), exams: () => examsView(ui, clinic), materials: () => materialsView(s, ui, clinic), method: methodView }[r.page]();
   const due = dueCards(s).length;
   $('#mp-due').hidden = !due; $('#mp-due').textContent = due;
   const tab = ['recall', 'method', 'exams', 'materials'].includes(r.page) ? r.page : 'home';
@@ -105,6 +109,33 @@ const actions = {
   playLine: (v, r) => play([script(r)[v]]),
   playSound: (v, r) => play(UNIT_BY_ID.get(r.id).sound.lines[v].split(' / '), { rate: 0.85 }),
   playChunk: (v, r) => play([UNIT_BY_ID.get(r.id).chunks[v][0]], { rate: 0.9 }),
+  playUpgrade: v => { const b = UNIT_BOOSTERS[v]; if (b) play([b.upgrade.natural], { rate: 0.92 }); },
+  playBonus: v => { const b = UNIT_BOOSTERS[v]; if (b) play([b.bonusChunk[0]], { rate: 0.92 }); },
+  playL1: v => {
+    const [sid, idx] = String(v).split(':');
+    const fix = STAGE_CLINICS[sid]?.l1Fixes?.[Number(idx)];
+    if (!fix) return;
+    audio.play([fix.good], {
+      rate: 0.92,
+      onDone: ok => {
+        const el = $('#mp-clinic-audio');
+        if (el) el.textContent = ok ? '' : '聲音沒有播出，請確認系統已安裝英文語音。';
+      }
+    });
+  },
+  unitPick: (uid, _, b) => {
+    const i = Number(b.dataset.i);
+    updateClinic((c, now) => recordUnitCheck(c, uid, i, now));
+    render();
+    announce(i === 0 ? '答對了' : '已顯示錯因解析');
+  },
+  clinicPick: (cid, _, b) => {
+    const i = Number(b.dataset.i);
+    updateClinic((c, now) => recordStageCheck(c, cid, i, now));
+    render();
+    announce(i === 0 ? '答對了' : '已顯示錯因解析');
+  },
+  matSkill: v => { ui.matSkill = v; render(); },
   playModel: (_, r) => play([UNIT_BY_ID.get(r.id).say.model]),
   playCard: () => play([cardOf(ui.card).en]),
   textMode: () => { audio.stop(); ui.text = true; render(); },
@@ -139,7 +170,8 @@ const actions = {
   smpTab: v => { ui.samplerIdx = Number(v); render(); },
   smpPick: (id, _, b) => {
     const item = EXAM_SAMPLERS.find(x => x.id === id);
-    if (!item || ui.smpAns[id] != null) return;
+    const { state: clinic } = readClinic();
+    if (!item || ui.smpAns[id] != null || clinic.samplers[id]) return;
     const i = Number(b.dataset.i);
     if (item.select === 2) {
       const cur = ui.smpPend[id] || [];
@@ -148,6 +180,7 @@ const actions = {
       return;
     }
     ui.smpAns[id] = i;
+    updateClinic((c, now) => recordSamplerAnswer(c, id, i, isSamplerCorrect(item, i), now));
     render();
     announce(i === 0 ? '答對了' : '已顯示解說與破題心法');
   },
@@ -155,9 +188,11 @@ const actions = {
     const item = EXAM_SAMPLERS.find(x => x.id === id);
     const cur = ui.smpPend[id] || [];
     if (!item || item.select !== 2 || cur.length !== 2) return;
-    ui.smpAns[id] = [...cur].sort((a, b) => a - b);
+    const sorted = [...cur].sort((a, b) => a - b);
+    ui.smpAns[id] = sorted;
+    updateClinic((c, now) => recordSamplerAnswer(c, id, sorted, isSamplerCorrect(item, sorted), now));
     render();
-    announce(ui.smpAns[id].includes(0) && ui.smpAns[id].includes(1) ? '兩個正解都答對了' : '已顯示六選二解說');
+    announce(isSamplerCorrect(item, sorted) ? '兩個正解都答對了' : '已顯示六選二解說');
   },
   copyBlueprint: async (_, r) => {
     const bp = generateStudyBlueprint({
@@ -184,6 +219,12 @@ main.addEventListener('click', e => {
   if (key) actions[key](b.dataset[key], resolve(), b);
 });
 main.addEventListener('change', e => {
+  const resKey = e.target.dataset.resToggle;
+  if (resKey) {
+    updateClinic(c => toggleResourceDone(c, resKey));
+    render();
+    return;
+  }
   const bpField = e.target.dataset.bpField;
   if (bpField) {
     ui[bpField] = bpField === 'bpMinutes' ? Number(e.target.value) : e.target.value;
