@@ -1,5 +1,16 @@
 # English Quest 英語學習平台
 
+## 2026-12-24 從小白到英美母語聽說讀寫：19 項英美考試全景與八階段學習資料方案
+
+從首頁或主線進入 [全路徑英美考試全景（`path/#exams`）](https://waatax.github.io/ENG/path/#exams) 與 [八階段學習資料與個人方案（`path/#materials`）](https://waatax.github.io/ENG/path/#materials)，同步升級 [考試對標羅盤（`#benchmark`）](https://waatax.github.io/ENG/#benchmark)：
+
+- **分清三條能力軸線，不再越級硬刷題**：完整對照 **19 項從零到近母語的關鍵英美考試**——「語言四技認證軸」（Cambridge YLE、TOEFL Primary/Junior、國中會考、GEPT、統測、學測、TOEIC L&R、TOEIC S&W、Duolingo DET、**TOEFL iBT 2026 1–6 自適應新制**、IELTS、Cambridge A2 Key → C2 Proficiency）、「美語母語推理與修辭軸」（**Digital SAT R&W**、**Enhanced ACT 2025–2026**、**AP English Language**、**GRE Verbal + Analytical Writing Issue**、**GMAT Verbal + Data Insights（已除 SC/AWA）**、**LSAT 邏輯閱讀與寫作**）與「口語語用測頂軸」（**ACTFL OPI / OPIc Superior → Distinguished**）。
+- **依目標一鍵濾出必考與可跳過考制**：提供五大實戰路線（全部全景、美國大學本科、美國研所／MBA／法學院、台灣升學與外商職場、四技滿貫直達 C2／近母語），每張考制卡明確標示四技覆蓋矩陣（聽／說／讀／寫）、官方 CEFR 依據、2026 最新結構與測驗盲點。
+- **10 題型即時互動體驗（全原創＋逐選項錯因解剖）**：1 題秒懂 TOEFL 2026 學術討論、IELTS True/False/Not Given、Cambridge C2 精準搭配、Digital SAT 證據題、Enhanced ACT 簡潔標點、AP Lang 修辭分析、GRE 六選二與 Issue 論證架構、GMAT 商業批判推理、LSAT 必要假設。
+- **八階段學習資料與個人化方案產生器**：結合 Paul Nation Four Strands 四股平衡，依「起點（Pre-A1 → 近母語）× 目標 × 預算（全免費／精省經典書／完整加速）× 每日時間（30–120 分）」即時產出每日配速、前 30 天行動清單（可一鍵複製）、逐階段資料與 11 大考制官方免費資料包＋美語語音／美式寫作四階書單。
+
+研究依據、2026-12-24 官方事實查核與驗證紀錄見 [全路徑考試與資料方案規格](docs/redesign/ZERO-TO-NATIVE-EXAMS-MATERIALS-2026-12-24.md)。
+
 ## 2026-12-22 真實美語沉浸實驗室（新聞・雜誌・美劇・叢林連音・交心交流）
 
 從首頁「美語沉浸（新聞・雜誌・美劇・交心）」或 [`/immersion/`](https://waatax.github.io/ENG/immersion/) 進入。以二語習得科學（Paul Nation Four Strands、Cauldwell & Field 溫室→叢林連音解碼、Vandergrift & Goh 後設盲聽循環、Taguchi 語用學與自適應間隔回想）打造五大實戰館：

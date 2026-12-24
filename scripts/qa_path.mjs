@@ -48,7 +48,7 @@ try {
   if (!/^start.*end/.test(probe) || outcome !== '題目出現') problems.push('語音沒有完整播放');
   }
 
-  const pages = [['', heading], ...['', '#stage/s5', '#unit/s5-u1/listen', '#unit/s5-u1/read', '#unit/s5-u1/sound', '#unit/s5-u1/say', '#unit/s5-u1/write', '#gate/s7', '#recall', '#method'].map(h => ['path/' + h, heading])];
+  const pages = [['', heading], ['#benchmark', heading], ...['', '#exams', '#materials', '#stage/s5', '#unit/s5-u1/listen', '#unit/s5-u1/read', '#unit/s5-u1/sound', '#unit/s5-u1/say', '#unit/s5-u1/write', '#gate/s7', '#recall', '#method'].map(h => ['path/' + h, heading])];
   if (part === 'layout') for (const width of [320, 390, 768, 1280]) {
     await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 768 });
     for (const [url, ready] of pages) {

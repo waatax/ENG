@@ -360,7 +360,7 @@ test('route, navigation, backup key, stylesheet, branch deep links and cache key
   const app = fs.readFileSync('dist/app.js', 'utf8');
   const index = fs.readFileSync('dist/index.html', 'utf8');
   const start = fs.readFileSync('dist/start.mjs', 'utf8');
-  assert.match(app, /import \{renderExamBenchmark, bindExamBenchmark\} from '\.\/exam_benchmark\.mjs\?v=fluency20261208'/);
+  assert.match(app, /import \{renderExamBenchmark, bindExamBenchmark\} from '\.\/exam_benchmark\.mjs\?v=roadmap20261224'/);
   assert.match(app, /benchmark: renderExamBenchmark/);
   assert.match(app, /bindExamBenchmark\(root\)/);
   assert.match(app, /\['benchmark', '14', '🧭 考試對標羅盤'\]/);

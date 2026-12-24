@@ -2,6 +2,7 @@
 // 題目全部為本站原創，依官方題型設計，不是官方試題；正確率不換算正式分數。
 
 export const CHECKED_AT = '2026-11-28';
+export const FULL_LADDER_CHECKED_AT = '2026-12-24';
 
 export const CEFR_LEVELS = ['Pre-A1', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
@@ -216,8 +217,11 @@ export const BENCH_EXAMS = [
       {label: 'College Board：Reading and Writing 內容', url: 'https://satsuite.collegeboard.org/sat/whats-on-the-test/reading-writing'}
     ],
     official: [
-      {label: 'College Board：Bluebook 全真練習測驗', url: 'https://satsuite.collegeboard.org/practice/practice-tests', note: '免費，在正式考試用的 Bluebook 上做適性全真測驗；另有可下載的紙本（非適性）版本。'}
+      {label: 'College Board：Bluebook 全真練習測驗', url: 'https://satsuite.collegeboard.org/practice/practice-tests', note: '免費，在正式考試用的 Bluebook 上做適性全真測驗；另有可下載的紙本（非適性）版本。'},
+      {label: 'Khan Academy：Official Digital SAT Prep', url: 'https://www.khanacademy.org/digital-sat', note: '官方合作免費課程，涵蓋所有 R&W 四大題型分難度練習。'},
+      {label: 'College Board：Educator Question Bank', url: 'https://satsuitequestionbank.collegeboard.org/', note: '官方公開題庫，可依四領域與難度篩選大量真題。'}
     ],
+    prepNote: '先達 B2+–C1 閱讀底氣再進題型。主軸用 Bluebook 全真模考＋Khan Academy＋Erica Meltzer Digital SAT 閱讀與文法指南；勿拿 2023 年前紙本長文題當主要節奏。',
     practice: {
       craft: {label: 'SAT 考試遠征', href: 'quest/#exams/sat'},
       information: {label: 'Digital SAT 分支', href: 'quest/#learn/b-sat'},
@@ -252,8 +256,10 @@ export const BENCH_EXAMS = [
       {label: 'ETS：GRE General Test 結構', url: 'https://www.ets.org/gre/score-users/about/general-test/content-structure.html'}
     ],
     official: [
-      {label: 'ETS：POWERPREP 免費模考', url: 'https://www.ets.org/gre/test-takers/general-test/prepare/powerprep.html', note: '免費 POWERPREP Online，可選計時或不計時；需建立 ETS 帳號。'}
+      {label: 'ETS：POWERPREP 免費模考', url: 'https://www.ets.org/gre/test-takers/general-test/prepare/powerprep.html', note: '免費 POWERPREP Online，可選計時或不計時；需建立 ETS 帳號。'},
+      {label: 'ETS：Analytical Writing 官方公開 Issue 題庫', url: 'https://www.ets.org/gre/test-takers/general-test/prepare/content/analytical-writing.html', note: 'GRE 英文另含 30 分鐘 Analyze an Issue（已取消 Argument），所有考題皆出自官方公開題庫。'}
     ],
+    prepNote: '先具 C1 閱讀與字根基礎再練 GRE。只以 ETS Official Guide／Verbal Practice Questions 邏輯為準，勿孤立硬背中文翻譯字表；搭配 30 分鐘 Issue 讓步論證練習。',
     practice: {
       completion: {label: 'GRE 考試遠征', href: 'quest/#exams/gre'},
       equivalence: {label: 'GRE Verbal 分支', href: 'quest/#learn/b-gre'},
@@ -288,6 +294,7 @@ export const BENCH_EXAMS = [
     official: [
       {label: 'GMAC：Official Starter Kit＋Practice Exams 1 & 2', url: 'https://www.mba.com/exam-prep/gmat-official-starter-kit-practice-exams-1-and-2-free', note: '註冊 mba.com 帳號後免費，兩回全真模考。'}
     ],
+    prepNote: '新版 GMAT Verbal 已完全移除 Sentence Correction（語法改錯）與 AWA 作文，集中考 Critical Reasoning 與 Reading Comprehension，另可搭配 Data Insights 多源推理（MSR）。請遠離 2023 年前 SC 舊教材。',
     practice: {
       critical: {label: 'GMAT 考試遠征', href: 'quest/#exams/gmat'},
       reading: {label: 'GMAT 批判推理分支', href: 'quest/#learn/b-gmat'},
@@ -331,6 +338,58 @@ export const GEPT_ROW = {
   ],
   source: {label: '語言訓練測驗中心 LTTC', url: 'https://www.lttc.ntu.edu.tw/'}
 };
+
+// 2026-12-24 擴充：補齊從零到母語級的國際四技與美語推理對照列（TOEFL 2026 1–6、IELTS、Cambridge A2–C2、DET、ACTFL OPI、ACT、AP Lang、LSAT）。
+export const EXTRA_LADDER_ROWS = [
+  {
+    id: 'toefl26', short: 'TOEFL 26', name: 'TOEFL iBT（2026 自適應 1–6 制）', icon: '🗽', accent: '#1d4ed8',
+    cefr: [
+      {from: 'A1', to: 'A1', kind: 'official', label: '1.0–1.5'},
+      {from: 'A2', to: 'A2', kind: 'official', label: '2.0–2.5'},
+      {from: 'B1', to: 'B1', kind: 'official', label: '3.0–3.5'},
+      {from: 'B2', to: 'B2', kind: 'official', label: '4.0–4.5'},
+      {from: 'C1', to: 'C1', kind: 'official', label: '5.0–5.5'},
+      {from: 'C2', to: 'C2', kind: 'official', label: '6.0'}
+    ]
+  },
+  {
+    id: 'ielts', short: 'IELTS', name: '雅思 Academic / General', icon: '🌍', accent: '#b91c1c',
+    cefr: [
+      {from: 'B1', to: 'B1', kind: 'official', label: '4.0–5.0'},
+      {from: 'B2', to: 'B2', kind: 'official', label: '5.5–6.5'},
+      {from: 'C1', to: 'C1', kind: 'official', label: '7.0–8.0'},
+      {from: 'C2', to: 'C2', kind: 'official', label: '8.5–9.0'}
+    ]
+  },
+  {
+    id: 'cambridge', short: '劍橋五階', name: 'Cambridge English（KET→CPE）', icon: '🏅', accent: '#0f766e',
+    cefr: [
+      {from: 'Pre-A1', to: 'A1', kind: 'official', label: 'YLE'},
+      {from: 'A2', to: 'A2', kind: 'official', label: 'Key'},
+      {from: 'B1', to: 'B1', kind: 'official', label: 'PET'},
+      {from: 'B2', to: 'B2', kind: 'official', label: 'FCE'},
+      {from: 'C1', to: 'C1', kind: 'official', label: 'CAE'},
+      {from: 'C2', to: 'C2', kind: 'official', label: 'CPE'}
+    ]
+  },
+  {
+    id: 'det', short: 'DET', name: 'Duolingo English Test', icon: '🦉', accent: '#15803d',
+    cefr: [
+      {from: 'B1', to: 'B1', kind: 'official', label: '60–95'},
+      {from: 'B2', to: 'B2', kind: 'official', label: '100–125'},
+      {from: 'C1', to: 'C1', kind: 'official', label: '130–150'},
+      {from: 'C2', to: 'C2', kind: 'official', label: '155–160'}
+    ]
+  },
+  {
+    id: 'act_ap', short: 'ACT / AP', name: 'Enhanced ACT & AP English Lang', icon: '✒️', accent: '#6d28d9',
+    cefr: [{from: 'B2', to: 'C1', kind: 'none', label: '建議 B2+–C1 起'}]
+  },
+  {
+    id: 'lsat_opi', short: 'LSAT / OPI', name: 'LSAT 邏輯閱讀 & ACTFL OPI 口語', icon: '⚖️', accent: '#9a3412',
+    cefr: [{from: 'C2', to: 'C2', kind: 'none', label: 'C2／近母語測頂'}]
+  }
+];
 
 // 四卷間隔逐步拉長，與錯題回收的 1→3→7→14→30 天同一個道理：隔得越久再測，越能看出真正留下來的。
 // gapHours：距離「前一卷完成」多久之後開始，才算延後保留的比較；提早做仍可當練習。

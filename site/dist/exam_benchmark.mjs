@@ -1,9 +1,9 @@
 // 考試對標羅盤：選考試 → 看官方格式與得分地圖 → 6 題快篩（附把握度）→ 錯題間隔回收 → 週計畫 → 考前心態。
 // 依據：提取練習、間隔、交錯、先測效應、高信心錯誤修正、自我決定論與執行意圖。不換算正式分數。
 import {
-  BENCH_EXAMS, BENCH_ITEMS, CEFR_LEVELS, EVIDENCE_KINDS, GEPT_ROW, GUIDED_HOURS, GUIDED_HOURS_SOURCE,
-  SKILL_LABELS, CHECKED_AT, EXAM_PACE, MIXED_PRACTICE, FORM_PLAN, itemsFor, examById
-} from './exam_benchmark_data.mjs?v=write20261130';
+  BENCH_EXAMS, BENCH_ITEMS, CEFR_LEVELS, EVIDENCE_KINDS, GEPT_ROW, EXTRA_LADDER_ROWS, GUIDED_HOURS, GUIDED_HOURS_SOURCE,
+  SKILL_LABELS, CHECKED_AT, FULL_LADDER_CHECKED_AT, EXAM_PACE, MIXED_PRACTICE, FORM_PLAN, itemsFor, examById
+} from './exam_benchmark_data.mjs?v=roadmap20261224';
 import {writingPanel, bindWriting, resetWritingUi, WRITING_EXAMS} from './exam_writing.mjs?v=more20261130';
 import {scheduleRecall} from './recall.mjs';
 import {speak, stopAudio} from './audio.mjs';
@@ -359,10 +359,10 @@ function todayStrip(state, now) {
 }
 
 function ladder(state) {
-  const rows = [...BENCH_EXAMS, GEPT_ROW];
+  const rows = [...BENCH_EXAMS, GEPT_ROW, ...EXTRA_LADDER_ROWS];
   const col = level => CEFR_LEVELS.indexOf(level) + 2;
   return `<section class="bench-card bench-ladder-card" aria-labelledby="bench-ladder-title">
-    <div class="bench-card-head"><h2 id="bench-ladder-title">CEFR 對標階梯</h2><p>同一把尺看不同考試。實線是官方對照，虛線是本站估計，點線是開始題型訓練前建議的閱讀程度。</p></div>
+    <div class="bench-card-head"><h2 id="bench-ladder-title">CEFR 對標階梯（從零到母語級全考試總覽）</h2><p>同一把尺看台灣升學、職場、國際四技認證與美語母語推理考試。實線是官方對照，虛線是本站估計，點線是建議先備程度。</p></div>
     <div class="bench-ladder" role="list" aria-label="各考試與 CEFR 等級對照">
       <div class="bench-ladder-row bench-ladder-head" aria-hidden="true"><span>考試</span>${CEFR_LEVELS.map(l => `<span>${l}</span>`).join('')}</div>
       ${rows.map(row => {
@@ -377,7 +377,8 @@ function ladder(state) {
       }).join('')}
     </div>
     <ul class="bench-legend">${Object.entries(EVIDENCE_KINDS).map(([k, v]) => `<li><i class="kind-${k}" aria-hidden="true"></i><strong>${v.label}</strong>：${v.note}</li>`).join('')}</ul>
-    <p class="bench-fine">TOEIC 依 ETS 對照研究（聽力、閱讀各有最低分，總分為相加）；GEPT 依 LTTC 公布的級數對照。會考、統測、學測、SAT、GRE、GMAT 沒有官方 CEFR 對照，本站不換算。<a href="${GUIDED_HOURS_SOURCE.url}" target="_blank" rel="noopener">升一級約需多少時數 ↗</a></p>
+    <p class="bench-fine">TOEIC 依 ETS 對照研究（聽力、閱讀各有最低分，總分為相加）；GEPT 依 LTTC 公布的級數對照；TOEFL iBT（2026 1–6 制）、IELTS、Cambridge（KET→CPE）與 DET 均依官方公開 CEFR 對照（${FULL_LADDER_CHECKED_AT} 查核）。會考、統測、學測、SAT、ACT、AP、GRE、GMAT、LSAT 沒有官方 CEFR 對照，本站不換算。<a href="${GUIDED_HOURS_SOURCE.url}" target="_blank" rel="noopener">升一級約需多少時數 ↗</a></p>
+    <p class="bench-actions"><a class="btn secondary small" href="path/#exams">看完整 19 項英美考試全景＋10 題型體驗 →</a> <a class="btn quiet small" href="path/#materials">產生我的八階段學習資料方案 →</a></p>
   </section>`;
 }
 
@@ -402,6 +403,7 @@ function examProfile(exam) {
       </div>
     </div>
     <p class="bench-pace"><strong>時間配置建議：</strong>${esc(EXAM_PACE[exam.id])}</p>
+    ${exam.prepNote ? `<p class="bench-pace"><strong>2026 學習資料與避坑重點：</strong>${esc(exam.prepNote)} <a href="path/#materials">查看完整書單與 30 天方案 →</a></p>` : ''}
     <p class="bench-sources">官方資料（${CHECKED_AT} 查核）：${exam.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ↗</a>`).join('')}</p>
     ${officialHtml(exam)}
   </section>`;
@@ -620,7 +622,7 @@ function body(state, now = Date.now()) {
         : examProfile(exam) + ladder(state);
   return `<header class="bench-hero">
       <div><p class="bench-eyebrow">考試對標羅盤</p><h1>先看懂考什麼，再決定怎麼練</h1>
-      <p>選一個考試，看官方格式與分數從哪裡來；用 6 題快篩找出弱項，錯題隔天回收，再照週計畫練。題目全部原創，不換算正式分數。</p><a class="bench-inline" href="fluency/#exams/${exam.id}">先練可帶進考場的聽說讀能力 →</a></div>
+      <p>選一個考試，看官方格式與分數從哪裡來；用 6 題快篩找出弱項，錯題隔天回收，再照週計畫練。題目全部原創，不換算正式分數。</p><p><a class="bench-inline" href="path/#exams">看從零到母語全部 19 項考試全景（含 TOEFL 2026・IELTS・CPE・LSAT）→</a>・<a class="bench-inline" href="path/#materials">八階段學習資料方案 →</a>・<a class="bench-inline" href="fluency/#exams/${exam.id}">練可帶進考場的聽說讀能力 →</a></p></div>
       <ul class="bench-facts"><li>官方格式 ${CHECKED_AT} 查核</li><li>A→D 四卷・隔天／一週／再兩週</li><li>錯題 1→3→7→14→30 天回收</li></ul>
     </header>
     ${examPicker(state)}

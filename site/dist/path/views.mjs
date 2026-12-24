@@ -5,6 +5,9 @@ import { UNITS_C } from './units_c.mjs';
 import { GATES } from './gates.mjs';
 import { splitSpeaker } from './audio.mjs';
 import { MINUTES, estimate, stageProgress, todayPlan, unitDone, unitIds, dueCards, gateWait, currentTask } from './state.mjs';
+import { stageExamPreview, examsView, materialsView } from './exams_views.mjs';
+
+export { examsView, materialsView };
 
 export const UNITS = [...UNITS_A, ...UNITS_B, ...UNITS_C];
 export const UNIT_BY_ID = new Map(UNITS.map(u => [u.id, u]));
@@ -58,12 +61,12 @@ function road(s) {
 
 export function homeView(s, now = Date.now()) {
   if (!s.stage) {
-    return `<section class="mp-hero"><h1>從零到近母語，一條路走完</h1><p>八個階段，40 個單元。每個單元用同一篇材料練聽、讀、說、寫，隔天再回想。每階段最後有四技升級檢核。</p></section>
+    return `<section class="mp-hero"><h1>從零到近母語，一條路走完</h1><p>八個階段，40 個單元。每個單元用同一篇材料練聽、讀、說、寫，隔天再回想。每階段最後有四技升級檢核，並串接全路徑 19 項英美考試與專屬學習資料方案。</p><div class="mp-actions-row"><a class="mp-btn ghost" href="#exams">看 19 項英美考試全景（含 SAT／GRE／GMAT）</a><a class="mp-btn ghost" href="#materials">產生我的學習資料方案</a></div></section>
     <section><h2>選一個起點</h2><p>看看下面哪一項你還做不到，就從那裡開始。選得太簡單也沒關係，直接做升級檢核就能跳級。</p><div class="mp-pick">${STAGES.map(x => `<button type="button" data-start="${x.id}"><strong>${x.cefr}　${x.name}</strong><small>${esc(x.can.speak)}</small></button>`).join('')}</div><p><a href="../quest/#placement">不確定？先做程度檢測</a></p></section>`;
   }
   const stage = STAGE_BY_ID.get(s.stage), plan = todayPlan(s, now), est = estimate(s.stage, s.minutes), task = currentTask(s);
   const cta = task.type === 'unit' ? `繼續第 ${task.id.slice(-1)} 單元：${task.label}` : task.type === 'gate' ? '開始升級檢核' : '看持續練習';
-  return `<section class="mp-hero"><p class="mp-stage-tag">第 ${stage.n} 階段　${stage.cefr}</p><h1>${esc(stage.name)}</h1><p>${esc(stage.goal)}</p><p><a class="mp-btn" href="${task.href}">${cta}</a></p></section>
+  return `<section class="mp-hero"><p class="mp-stage-tag">第 ${stage.n} 階段　${stage.cefr}</p><h1>${esc(stage.name)}</h1><p>${esc(stage.goal)}</p><div class="mp-actions-row"><a class="mp-btn" href="${task.href}">${cta}</a><a class="mp-btn ghost" href="#exams">19 項英美考試全景</a><a class="mp-btn ghost" href="#materials">學習資料與方案</a></div></section>
   <section><div class="mp-row"><h2>今天的安排</h2><div class="mp-seg" role="group" aria-label="每天練習時間">${MINUTES.map(m => `<button type="button" data-minutes="${m}" aria-pressed="${m === s.minutes}">${m} 分</button>`).join('')}</div></div>
   <ol class="mp-plan">${plan.map(p => `<li><a href="${esc(p.href)}"><span class="mp-kind">${p.kind}</span><span><strong>${esc(p.title)}</strong>${p.note ? `<small>${esc(p.note)}</small>` : ''}</span><span class="mp-min">${p.min} 分</span></a></li>`).join('')}</ol></section>
   <section><h2>全程路線</h2>${road(s)}</section>
@@ -85,7 +88,8 @@ export function stageView(s, id) {
   <section class="mp-gate-box"><h2>升級檢核</h2><p>用沒看過的材料測四項能力。讀聽 4 題至少對 3 題，說與寫的自評要全部達成。已經有這個程度，可以直接挑戰。</p>${g?.last?.at ? `<p>${g.passedAt ? '<strong>已通過。</strong>' : gateLine(g.last)}</p>` : ''}<p><a class="mp-btn" href="#gate/${id}">${g?.passedAt ? '再做一次檢核' : '做升級檢核'}</a></p></section>
   <section><h2>累積份量</h2>${meter('大量閱讀', p.words, x.volume.words, '字')}${meter('大量聆聽', p.minutes, x.volume.hours * 60, '分')}${meter('回想穩固的語塊', p.solid, p.totalCards, '個')}
   ${here ? `<form class="mp-log"><p>記一筆站外的閱聽</p><label>類型<select name="kind"><option value="read">讀（字數）</option><option value="listen">聽（分鐘）</option></select></label><label>份量<input name="amount" type="number" min="1" max="200000" inputmode="numeric" required></label><label>內容<input name="title" maxlength="80" placeholder="書名或節目"></label><button class="mp-btn">記下來</button></form>` : ''}<p class="mp-fine">一頁平裝書大約 250 字。份量目標與字彙規劃（累計約 ${x.words.toLocaleString()} 個詞族）是本站的規劃值。</p></section>
-  <section class="mp-two"><div><h2>站內補強</h2><ul class="mp-links">${x.boosts.map(([k, t, h, w]) => `<li><a href="../${h}"><strong>${SKILLS[k]}｜${esc(t)}</strong><small>${esc(w)}</small></a></li>`).join('')}</ul></div><div><h2>站外素材</h2><ul class="mp-links">${x.outside.map(([t, h, w]) => `<li><a href="${h}" target="_blank" rel="noopener noreferrer"><strong>${esc(t)} ↗</strong><small>${esc(w)}</small></a></li>`).join('')}</ul></div></section>`;
+  <section class="mp-two"><div><h2>站內補強</h2><ul class="mp-links">${x.boosts.map(([k, t, h, w]) => `<li><a href="../${h}"><strong>${SKILLS[k]}｜${esc(t)}</strong><small>${esc(w)}</small></a></li>`).join('')}</ul></div><div><h2>站外素材</h2><ul class="mp-links">${x.outside.map(([t, h, w]) => `<li><a href="${h}" target="_blank" rel="noopener noreferrer"><strong>${esc(t)} ↗</strong><small>${esc(w)}</small></a></li>`).join('')}</ul></div></section>
+  ${stageExamPreview(id)}`;
 }
 
 const lines = (text, { zh = true, shown = new Set() } = {}) => `<div class="mp-text">${text.map((row, i) => {

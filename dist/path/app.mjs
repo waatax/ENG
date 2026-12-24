@@ -1,11 +1,13 @@
 import { STEPS, STAGE_BY_ID } from './stages.mjs';
 import { createAudio } from './audio.mjs';
 import { readPath, updatePath, finishStep, saveDraft, saveGateDraft, answerCard, dueCards, recordGate, addLog, nextStep, MINUTES } from './state.mjs';
-import { UNIT_BY_ID, GATE_BY_ID, homeView, stageView, unitView, gateView, gateReady, recallView, methodView, cardOf, wordCount } from './views.mjs';
+import { UNIT_BY_ID, GATE_BY_ID, homeView, stageView, unitView, gateView, gateReady, recallView, methodView, examsView, materialsView, cardOf, wordCount } from './views.mjs';
+import { EXAM_SAMPLERS } from './exams_data.mjs';
+import { generateStudyBlueprint } from './materials_data.mjs';
 
 const $ = s => document.querySelector(s);
 const main = $('#main'), live = $('#mp-live'), audio = createAudio();
-const fresh = () => ({ rate: 1, zh: new Set(), g: [], gs: [], gw: [], sayChecks: [], writeChecks: [] });
+const fresh = () => ({ rate: 1, zh: new Set(), g: [], gs: [], gw: [], sayChecks: [], writeChecks: [], track: 'all', axis: 'all', samplerIdx: 0, smpAns: {}, smpPend: {} });
 const three = a => [0, 1, 2].map(i => Boolean(a[i]));
 let ui = fresh(), route = null, recorder = null, timer = 0, pendingSave = null;
 const announce = t => { live.textContent = ''; setTimeout(() => { live.textContent = t; }, 30); };
@@ -19,7 +21,7 @@ function resolve() {
   const [page = 'home', id, want] = location.hash.slice(1).split('/'), { state } = readPath();
   if (page === 'unit' && UNIT_BY_ID.has(id)) return { page, id, state, step: STEPS.some(s => s.id === want) ? want : nextStep(state, id)?.id || 'listen' };
   if ((page === 'stage' || page === 'gate') && STAGE_BY_ID.has(id)) return { page, id, state };
-  return { page: page === 'recall' || page === 'method' ? page : 'home', state };
+  return { page: ['recall', 'method', 'exams', 'materials'].includes(page) ? page : 'home', state };
 }
 function selectorOf(a) {
   if (!a || a === main || !main.contains(a)) return '';
@@ -28,12 +30,12 @@ function selectorOf(a) {
 }
 function render(focusMain = false) {
   const r = resolve(), had = main.contains(document.activeElement), sel = selectorOf(document.activeElement), s = r.state;
-  main.innerHTML = { home: () => homeView(s), stage: () => stageView(s, r.id), unit: () => unitView(s, r.id, r.step, ui), gate: () => gateView(s, r.id, ui), recall: () => recallView(s, ui), method: methodView }[r.page]();
+  main.innerHTML = { home: () => homeView(s), stage: () => stageView(s, r.id), unit: () => unitView(s, r.id, r.step, ui), gate: () => gateView(s, r.id, ui), recall: () => recallView(s, ui), exams: () => examsView(ui), materials: () => materialsView(s, ui), method: methodView }[r.page]();
   const due = dueCards(s).length;
   $('#mp-due').hidden = !due; $('#mp-due').textContent = due;
-  const tab = ['recall', 'method'].includes(r.page) ? r.page : 'home';
+  const tab = ['recall', 'method', 'exams', 'materials'].includes(r.page) ? r.page : 'home';
   document.querySelectorAll('.mp-nav a').forEach(l => { if (l.hash === '#' + tab) l.setAttribute('aria-current', 'page'); else l.removeAttribute('aria-current'); });
-  document.title = `${{ unit: () => UNIT_BY_ID.get(r.id).title, stage: () => STAGE_BY_ID.get(r.id).name, gate: () => '升級檢核', recall: () => '回想', method: () => '設計說明', home: () => '從零到近母語' }[r.page]()}｜English Quest`;
+  document.title = `${{ unit: () => UNIT_BY_ID.get(r.id).title, stage: () => STAGE_BY_ID.get(r.id).name, gate: () => '升級檢核', recall: () => '回想', exams: () => '全路徑英美考試全景', materials: () => '學習資料與個人方案', method: () => '設計說明', home: () => '從零到近母語' }[r.page]()}｜English Quest`;
   if (focusMain) { scrollTo(0, 0); main.focus({ preventScroll: true }); return; }
   if (!had) return;
   // 重繪後把焦點放回原控制項；它已停用或消失時，移到解說或主要內容。
@@ -131,7 +133,49 @@ const actions = {
     render(); $('#mp-result').scrollIntoView(); $('#mp-result').focus({ preventScroll: true });
   },
   flip: (_, r) => { ui.card = dueCards(r.state)[0]; ui.flip = true; render(); },
-  answer: v => { commit((s, now) => answerCard(s, ui.card, v === '1', now)); audio.stop(); ui.card = null; ui.flip = false; ui.audioNote = ''; render(); }
+  answer: v => { commit((s, now) => answerCard(s, ui.card, v === '1', now)); audio.stop(); ui.card = null; ui.flip = false; ui.audioNote = ''; render(); },
+  exTrack: v => { ui.track = v; render(); },
+  exAxis: v => { ui.axis = v; render(); },
+  smpTab: v => { ui.samplerIdx = Number(v); render(); },
+  smpPick: (id, _, b) => {
+    const item = EXAM_SAMPLERS.find(x => x.id === id);
+    if (!item || ui.smpAns[id] != null) return;
+    const i = Number(b.dataset.i);
+    if (item.select === 2) {
+      const cur = ui.smpPend[id] || [];
+      ui.smpPend[id] = cur.includes(i) ? cur.filter(x => x !== i) : cur.length < 2 ? [...cur, i] : cur;
+      render();
+      return;
+    }
+    ui.smpAns[id] = i;
+    render();
+    announce(i === 0 ? '答對了' : '已顯示解說與破題心法');
+  },
+  smpSubmit: id => {
+    const item = EXAM_SAMPLERS.find(x => x.id === id);
+    const cur = ui.smpPend[id] || [];
+    if (!item || item.select !== 2 || cur.length !== 2) return;
+    ui.smpAns[id] = [...cur].sort((a, b) => a - b);
+    render();
+    announce(ui.smpAns[id].includes(0) && ui.smpAns[id].includes(1) ? '兩個正解都答對了' : '已顯示六選二解說');
+  },
+  copyBlueprint: async (_, r) => {
+    const bp = generateStudyBlueprint({
+      stage: ui.bpStage || r.state.stage || 's1',
+      goal: ui.bpGoal || 'native_c2',
+      budget: ui.bpBudget || 'core',
+      minutes: ui.bpMinutes || (r.state.minutes >= 30 ? r.state.minutes : 60)
+    });
+    try {
+      await navigator.clipboard.writeText(bp.plainText);
+      ui.copyNote = '已複製你的專屬學習與考試方案，可直接貼到筆記本！';
+    } catch {
+      ui.copyNote = '瀏覽器不允許自動複製，可直接截圖或列印此頁保存。';
+    }
+    const el = $('#mp-copy-status');
+    if (el) el.textContent = ui.copyNote; else render();
+    announce(ui.copyNote);
+  }
 };
 main.addEventListener('click', e => {
   const b = e.target.closest('button');
@@ -140,6 +184,13 @@ main.addEventListener('click', e => {
   if (key) actions[key](b.dataset[key], resolve(), b);
 });
 main.addEventListener('change', e => {
+  const bpField = e.target.dataset.bpField;
+  if (bpField) {
+    ui[bpField] = bpField === 'bpMinutes' ? Number(e.target.value) : e.target.value;
+    ui.copyNote = '';
+    render();
+    return;
+  }
   const k = e.target.dataset.check;
   if (!k) return;
   const r = resolve(), list = { say: ui.sayChecks, write: ui.writeChecks, gspeak: ui.gs, gwrite: ui.gw }[k];
