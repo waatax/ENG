@@ -1,9 +1,9 @@
 import { STEPS, STAGE_BY_ID } from './stages.mjs';
 import { createAudio } from './audio.mjs';
-import { readPath, updatePath, finishStep, saveDraft, saveGateDraft, answerCard, dueCards, recordGate, addLog, nextStep, MINUTES } from './state.mjs';
-import { UNIT_BY_ID, GATE_BY_ID, homeView, stageView, unitView, gateView, gateReady, recallView, methodView, examsView, materialsView, cardOf, wordCount } from './views.mjs';
+import { readPath, updatePath, finishStep, saveDraft, saveGateDraft, answerCard, dueCards, saveDictation, recordGate, addLog, nextStep, MINUTES } from './state.mjs';
+import { UNIT_BY_ID, gateForm, homeView, stageView, unitView, gateView, gateReady, recallView, methodView, examsView, materialsView, cardOf, wordCount } from './views.mjs';
 import { EXAM_SAMPLERS } from './exams_data.mjs';
-import { generateStudyBlueprint } from './materials_data.mjs';
+import { dictationLine, compare } from './dictation.mjs';
 import { UNIT_BOOSTERS } from './unit_boosters.mjs';
 import { STAGE_CLINICS } from './stage_clinics.mjs';
 import { readClinic, updateClinic, recordUnitCheck, recordStageCheck, recordSamplerAnswer, toggleResourceDone } from './clinic_state.mjs';
@@ -11,7 +11,7 @@ import { isSamplerCorrect } from './exams_views.mjs';
 
 const $ = s => document.querySelector(s);
 const main = $('#main'), live = $('#mp-live'), audio = createAudio();
-const fresh = () => ({ rate: 1, zh: new Set(), g: [], gs: [], gw: [], sayChecks: [], writeChecks: [], track: 'all', axis: 'all', matSkill: 'all', samplerIdx: 0, smpAns: {}, smpPend: {} });
+const fresh = () => ({ rate: 1, zh: new Set(), g: [], gs: [], gw: [], sayChecks: [], writeChecks: [], track: 'all', samplerIdx: 0, smpAns: {}, smpPend: {} });
 const three = a => [0, 1, 2].map(i => Boolean(a[i]));
 let ui = fresh(), route = null, recorder = null, timer = 0, pendingSave = null;
 const announce = t => { live.textContent = ''; setTimeout(() => { live.textContent = t; }, 30); };
@@ -34,12 +34,12 @@ function selectorOf(a) {
 }
 function render(focusMain = false) {
   const r = resolve(), had = main.contains(document.activeElement), sel = selectorOf(document.activeElement), s = r.state, { state: clinic } = readClinic();
-  main.innerHTML = { home: () => homeView(s), stage: () => stageView(s, r.id, clinic), unit: () => unitView(s, r.id, r.step, ui, clinic), gate: () => gateView(s, r.id, ui), recall: () => recallView(s, ui), exams: () => examsView(ui, clinic), materials: () => materialsView(s, ui, clinic), method: methodView }[r.page]();
+  main.innerHTML = { home: () => homeView(s), stage: () => stageView(s, r.id, clinic), unit: () => unitView(s, r.id, r.step, ui, clinic), gate: () => gateView(s, r.id, ui), recall: () => recallView(s, ui), exams: () => examsView(ui, clinic), materials: () => materialsView(s, id => UNIT_BY_ID.get(id), clinic), method: methodView }[r.page]();
   const due = dueCards(s).length;
   $('#mp-due').hidden = !due; $('#mp-due').textContent = due;
   const tab = ['recall', 'method', 'exams', 'materials'].includes(r.page) ? r.page : 'home';
   document.querySelectorAll('.mp-nav a').forEach(l => { if (l.hash === '#' + tab) l.setAttribute('aria-current', 'page'); else l.removeAttribute('aria-current'); });
-  document.title = `${{ unit: () => UNIT_BY_ID.get(r.id).title, stage: () => STAGE_BY_ID.get(r.id).name, gate: () => '升級檢核', recall: () => '回想', exams: () => '全路徑英美考試全景', materials: () => '學習資料與個人方案', method: () => '設計說明', home: () => '從零到近母語' }[r.page]()}｜English Quest`;
+  document.title = `${{ unit: () => UNIT_BY_ID.get(r.id).title, stage: () => STAGE_BY_ID.get(r.id).name, gate: () => '升級檢核', recall: () => '回想', exams: () => '考試對照', materials: () => '教材地圖', method: () => '設計說明', home: () => '從零到近母語' }[r.page]()}｜English Quest`;
   if (focusMain) { scrollTo(0, 0); main.focus({ preventScroll: true }); return; }
   if (!had) return;
   // 重繪後把焦點放回原控制項；它已停用或消失時，移到解說或主要內容。
@@ -53,8 +53,9 @@ function navigate() {
   if (ui.audioUrl) URL.revokeObjectURL(ui.audioUrl);
   route = location.hash; stopRecording(); ui = fresh();
   const r = resolve(), st = r.page === 'unit' ? r.state.units[r.id]?.steps || {} : {};
-  if (st.listen) ui.gist = st.listen.pick;
-  if (st.read) ui.detail = st.read.pick;
+  const redo = location.hash.endsWith('/redo');
+  if (st.listen && !(redo && r.step === 'listen')) ui.gist = st.listen.pick;
+  if (st.read && !(redo && r.step === 'read')) ui.detail = st.read.pick;
   ui.sayChecks = [...(st.say?.checks || [])]; ui.writeChecks = [...(st.write?.checks || [])];
   render(true);
 }
@@ -77,7 +78,7 @@ function play(lines, { track = false, rate = ui.rate } = {}) {
   });
   if (started && track) note('播放中');
 }
-const script = r => r.page === 'unit' ? UNIT_BY_ID.get(r.id).text.map(t => t[0]) : GATE_BY_ID.get(r.id).listen.text;
+const script = r => r.page === 'unit' ? UNIT_BY_ID.get(r.id).text.map(t => t[0]) : gateForm(r.state, r.id, Boolean(ui.result)).listen.text;
 const recNote = t => { const el = $('.mp-rec small'); if (el) el.textContent = t; announce(t); };
 async function toggleRecord() {
   if (recorder?.state === 'recording') { recorder.stop(); return; }
@@ -135,7 +136,16 @@ const actions = {
     render();
     announce(i === 0 ? '答對了' : '已顯示錯因解析');
   },
-  matSkill: v => { ui.matSkill = v; render(); },
+  playDict: (_, r) => play([dictationLine(UNIT_BY_ID.get(r.id)).text]),
+  dictCheck: (_, r) => {
+    const text = $('#mp-dict').value;
+    if (!text.trim()) { announce('先打出你聽到的字'); $('#mp-dict').focus(); return; }
+    ui.dictText = text; ui.dictDone = true;
+    const result = compare(dictationLine(UNIT_BY_ID.get(r.id)).text, text);
+    commit((s, now) => saveDictation(s, r.id, result, now));
+    render(); $('#mp-dict-out').focus({ preventScroll: true });
+  },
+  dictAgain: () => { ui.dictText = ''; ui.dictDone = false; render(); $('#mp-dict').focus(); },
   playModel: (_, r) => play([UNIT_BY_ID.get(r.id).say.model]),
   playCard: () => play([cardOf(ui.card).en]),
   textMode: () => { audio.stop(); ui.text = true; render(); },
@@ -159,14 +169,15 @@ const actions = {
   submitGate: (_, r) => {
     flush(); audio.stop();
     const text = gateText(r);
-    if (!gateReady(r.id, ui, text)) return;
-    ui.result = commit((s, now) => recordGate(s, r.id, { answers: [0, 1, 2, 3].map(i => ui.g[i] === 0), speak: three(ui.gs), write: three(ui.gw), words: wordCount(text), minWords: GATE_BY_ID.get(r.id).write.min, listenMode: ui.text ? 'text' : ui.heard ? 'audio' : 'none' }, now)).result;
+    const g = gateForm(r.state, r.id);
+    if (!gateReady(g, ui, text)) return;
+    ui.draft = text;
+    ui.result = commit((s, now) => recordGate(s, r.id, { answers: [0, 1, 2, 3].map(i => ui.g[i] === 0), speak: three(ui.gs), write: three(ui.gw), words: wordCount(text), minWords: g.write.min, text, listenMode: ui.text ? 'text' : ui.heard ? 'audio' : 'none' }, now)).result;
     render(); $('#mp-result').scrollIntoView(); $('#mp-result').focus({ preventScroll: true });
   },
   flip: (_, r) => { ui.card = dueCards(r.state)[0]; ui.flip = true; render(); },
   answer: v => { commit((s, now) => answerCard(s, ui.card, v === '1', now)); audio.stop(); ui.card = null; ui.flip = false; ui.audioNote = ''; render(); },
   exTrack: v => { ui.track = v; render(); },
-  exAxis: v => { ui.axis = v; render(); },
   smpTab: v => { ui.samplerIdx = Number(v); render(); },
   smpPick: (id, _, b) => {
     const item = EXAM_SAMPLERS.find(x => x.id === id);
@@ -193,23 +204,6 @@ const actions = {
     updateClinic((c, now) => recordSamplerAnswer(c, id, sorted, isSamplerCorrect(item, sorted), now));
     render();
     announce(isSamplerCorrect(item, sorted) ? '兩個正解都答對了' : '已顯示六選二解說');
-  },
-  copyBlueprint: async (_, r) => {
-    const bp = generateStudyBlueprint({
-      stage: ui.bpStage || r.state.stage || 's1',
-      goal: ui.bpGoal || 'native_c2',
-      budget: ui.bpBudget || 'core',
-      minutes: ui.bpMinutes || (r.state.minutes >= 30 ? r.state.minutes : 60)
-    });
-    try {
-      await navigator.clipboard.writeText(bp.plainText);
-      ui.copyNote = '已複製你的專屬學習與考試方案，可直接貼到筆記本！';
-    } catch {
-      ui.copyNote = '瀏覽器不允許自動複製，可直接截圖或列印此頁保存。';
-    }
-    const el = $('#mp-copy-status');
-    if (el) el.textContent = ui.copyNote; else render();
-    announce(ui.copyNote);
   }
 };
 main.addEventListener('click', e => {
@@ -225,13 +219,6 @@ main.addEventListener('change', e => {
     render();
     return;
   }
-  const bpField = e.target.dataset.bpField;
-  if (bpField) {
-    ui[bpField] = bpField === 'bpMinutes' ? Number(e.target.value) : e.target.value;
-    ui.copyNote = '';
-    render();
-    return;
-  }
   const k = e.target.dataset.check;
   if (!k) return;
   const r = resolve(), list = { say: ui.sayChecks, write: ui.writeChecks, gspeak: ui.gs, gwrite: ui.gw }[k];
@@ -239,13 +226,15 @@ main.addEventListener('change', e => {
   if (r.page === 'unit' && r.state.units[r.id]?.steps[k]) commit(s => { s.units[r.id].steps[k].checks = three(list); });
 });
 function flush() { if (pendingSave) { clearTimeout(timer); const f = pendingSave; pendingSave = null; f(); } }
+main.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.target.id === 'mp-dict') { e.preventDefault(); $('[data-dict-check]')?.click(); } });
 main.addEventListener('input', e => {
+  if (e.target.id === 'mp-dict') { ui.dictText = e.target.value; return; }
   if (e.target.id !== 'mp-draft') return;
   const r = resolve(), text = ui.draft = e.target.value;
   $('#mp-count').textContent = wordCount(text);
   $('#mp-saved').textContent = '';
   if (r.page === 'unit') { const b = $('[data-wrote]'); if (b) b.disabled = wordCount(text) < STAGE_BY_ID.get(UNIT_BY_ID.get(r.id).stage).minWords; }
-  else { const ok = gateReady(r.id, ui, text); $('[data-submit-gate]').disabled = !ok; $('#mp-need').hidden = ok; }
+  else { const ok = gateReady(gateForm(r.state, r.id), ui, text); $('[data-submit-gate]').disabled = !ok; $('#mp-need').hidden = ok; }
   clearTimeout(timer);
   pendingSave = () => { const { saved } = commit(s => (r.page === 'unit' ? saveDraft : saveGateDraft)(s, r.id, text)), el = $('#mp-saved'); if (el) el.textContent = saved ? '草稿已保存' : '無法保存草稿'; };
   timer = setTimeout(flush, 400);

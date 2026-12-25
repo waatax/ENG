@@ -1,11 +1,12 @@
 // 主線紀錄：單元步驟、語塊間隔回想、升級檢核、閱聽量。只存在此瀏覽器，並納入全站備份。
 import { STAGES, STAGE_BY_ID, STEPS } from './stages.mjs';
+import { UNIT_LINKS } from './links.mjs';
 export const PATH_KEY = 'eq_path_v1';
 export const PATH_VERSION = 1;
 export const DAY = 86400000;
 export const INTERVALS = [1, 3, 7, 14, 30, 60];
 export const MINUTES = [15, 30, 60, 90];
-export const UNITS_PER_STAGE = 5;
+export const UNITS_PER_STAGE = 6;
 export const CARDS_PER_UNIT = 4;
 export const RETRY_DAYS = 1;
 export const unitIds = stage => Array.from({ length: UNITS_PER_STAGE }, (_, i) => `${stage}-u${i + 1}`);
@@ -30,11 +31,12 @@ export function readPath(storage = store()) {
   if (STAGE_BY_ID.has(v.stage)) s.stage = v.stage;
   if (MINUTES.includes(v.minutes)) s.minutes = v.minutes;
   for (const [id, u] of Object.entries(obj(v.units))) {
-    if (!/^s[1-8]-u[1-5]$/.test(id)) continue;
+    if (!/^s[1-8]-u[1-6]$/.test(id)) continue;
     const rec = obj(u);
     s.units[id] = { steps: Object.fromEntries(Object.entries(obj(rec.steps)).filter(([k, x]) => STEPS.some(t => t.id === k) && num(obj(x).at) > 0)), draft: typeof rec.draft === 'string' ? rec.draft.slice(0, 6000) : '' };
+    const d = obj(rec.dict); if (num(d.total) > 0) s.units[id].dict = { right: Math.min(d.total, Math.max(0, num(d.right))), total: d.total, at: num(d.at) };
   }
-  for (const [id, c] of Object.entries(obj(v.cards))) if (/^s[1-8]-u[1-5]-[0-3]$/.test(id)) s.cards[id] = { box: Math.min(INTERVALS.length, Math.max(0, Math.floor(num(c?.box)))), due: num(c?.due), hits: Math.max(0, num(c?.hits)), misses: Math.max(0, num(c?.misses)) };
+  for (const [id, c] of Object.entries(obj(v.cards))) if (/^s[1-8]-u[1-6]-[0-3]$/.test(id)) s.cards[id] = { box: Math.min(INTERVALS.length, Math.max(0, Math.floor(num(c?.box)))), due: num(c?.due), hits: Math.max(0, num(c?.hits)), misses: Math.max(0, num(c?.misses)) };
   for (const [id, g] of Object.entries(obj(v.gates))) if (STAGE_BY_ID.has(id)) s.gates[id] = { passedAt: num(g?.passedAt), last: obj(g?.last), tries: Math.max(0, num(g?.tries)), draft: typeof g?.draft === 'string' ? g.draft.slice(0, 6000) : '' };
   s.log = (Array.isArray(v.log) ? v.log : []).filter(e => e && ['read', 'listen'].includes(e.kind) && num(e.amount) > 0 && STAGE_BY_ID.has(e.stage)).slice(-1000).map(e => ({ at: num(e.at), kind: e.kind, amount: e.amount, stage: e.stage, title: String(e.title || '').slice(0, 80) }));
   s.days = [...new Set((Array.isArray(v.days) ? v.days : []).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)))].sort().slice(-400);
@@ -54,11 +56,15 @@ export function finishStep(s, id, step, info = {}, now = Date.now()) {
   if (!STEPS.some(x => x.id === step)) return false;
   const u = unitOf(s, id), first = !u.steps[step];
   // 保留第一次作答結果，重做不會改寫。
-  u.steps[step] = first ? { ...info, at: now } : { ...u.steps[step], again: now };
+  u.steps[step] = first ? { ...info, at: now } : { ...u.steps[step], again: now, ...(info.ok ? { fixed: true } : {}) };
   if (step === 'sound' && first) for (let i = 0; i < CARDS_PER_UNIT; i++) s.cards[`${id}-${i}`] ??= { box: 0, due: nextDayAt(now, 1), hits: 0, misses: 0 };
   touch(s, now);
   return first;
 }
+// 聽寫只留最好的一次。
+export function saveDictation(s, id, r, now = Date.now()) { const u = unitOf(s, id); if (!u.dict || r.right > u.dict.right) u.dict = { right: r.right, total: r.total, at: now }; touch(s, now); }
+// 第一次答錯、還沒重做答對的讀聽題。
+export const missedSteps = s => STAGES.flatMap(x => unitIds(x.id)).flatMap(id => ['listen', 'read'].filter(k => s.units[id]?.steps[k]?.ok === false && !s.units[id].steps[k].fixed).map(k => [id, k]));
 export const saveGateDraft = (s, id, text) => { (s.gates[id] ??= { passedAt: 0, last: {}, tries: 0, draft: '' }).draft = String(text).slice(0, 6000); };
 export const saveDraft = (s, id, text) => { unitOf(s, id).draft = String(text).slice(0, 6000); };
 export const unitDone = (s, id) => STEPS.every(x => s.units[id]?.steps[x.id]);
@@ -93,7 +99,7 @@ export function recordGate(s, stageId, r, now = Date.now()) {
   const correct = r.answers.filter(Boolean).length;
   const need = { input: correct >= 3, speak: r.speak.length === 3 && r.speak.every(Boolean), write: r.write.length === 3 && r.write.every(Boolean) && r.words >= r.minWords };
   const pass = need.input && need.speak && need.write;
-  g.tries++; g.last = { at: now, correct, ...need, listenMode: r.listenMode, pass };
+  g.tries++; g.last = { at: now, correct, ...need, listenMode: r.listenMode, pass, text: String(r.text || '').slice(0, 6000) }; g.draft = '';
   if (pass && !g.passedAt) {
     g.passedAt = now;
     const i = STAGES.findIndex(x => x.id === stageId), cur = STAGES.findIndex(x => x.id === s.stage);
@@ -129,7 +135,8 @@ export function todayPlan(s, now = Date.now()) {
     out.push({ kind: '主線', title: `第 ${main.id.slice(-1)} 單元：${take.map(x => x.label).join('、')}`, min: used, href: main.href }); left -= used;
   } else if (main.type === 'gate') { out.push({ kind: '檢核', title: `${stage.cefr} 升級檢核`, min: main.min, href: main.href }); left -= main.min; }
   if (left >= 5) {
-    const b = stage.boosts[Math.floor(nextDayAt(now, 0) / DAY + 0.5) % stage.boosts.length], m = left >= 25 ? 15 : left >= 12 ? Math.floor(left / 2) : left;
+    // 單元進行中，補強用該單元對應的教材；其餘時候用階段的通用補強。
+    const pool = main.type === 'unit' ? UNIT_LINKS[main.id].map(([h, t, w]) => [null, t, h, w]) : stage.boosts, b = pool[Math.floor(nextDayAt(now, 0) / DAY + 0.5) % pool.length], m = left >= 25 ? 15 : left >= 12 ? Math.floor(left / 2) : left;
     out.push({ kind: '補強', title: b[1], note: b[3], min: m, href: '../' + b[2] }); left -= m;
   }
   if (left >= 5) out.push({ kind: '閱聽', title: '讀或聽你喜歡的內容，再記下份量', min: left, href: `#stage/${s.stage}` });

@@ -128,7 +128,6 @@
 .mp-two-btn{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
 
 /* 全路徑考試全景與學習資料方案 */
-.mp-actions-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.8rem}
 .mp-grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.8rem}
 .mp-grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:.8rem}
 .mp-info-card,.mp-exam-card,.mp-track-box,.mp-bp-box,.mp-sampler-card,.mp-stage-extra{background:var(--wa-card);border:1px solid var(--wa-line);border-radius:.8rem;padding:1.1rem}
@@ -161,10 +160,6 @@
 .mp-skills i{font-style:normal;font-size:.78rem;font-weight:700;padding:.1rem .4rem;border-radius:.35rem}
 .mp-skills i.on{background:var(--wa-wakatake-1);color:var(--wa-wakatake-9)}
 .mp-skills i.off{background:var(--wa-wash);color:var(--wa-faint)}
-.mp-exam-dl{margin:0;display:grid;gap:.4rem;font-size:.93rem}
-.mp-exam-dl div{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:.5rem}
-.mp-exam-dl dt{font-weight:700;color:var(--wa-muted)}
-.mp-exam-dl dd{margin:0}
 .mp-exam-links{margin-top:auto;padding-top:.5rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between}
 .mp-ext-link{font-size:.88rem;min-height:44px;display:inline-flex;align-items:center}
 
@@ -175,13 +170,6 @@
 .mp-sampler-fb.bad{border-color:var(--wa-akane-3);background:var(--wa-akane-1)}
 .mp-wrong-note{color:var(--wa-akane-9)}
 
-.mp-bp-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.75rem;margin-bottom:.6rem}
-.mp-bp-controls label{display:grid;gap:.25rem;font-size:.88rem;font-weight:600;color:var(--wa-ink)}
-.mp-strands{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11.5rem),1fr));gap:.6rem;margin-bottom:1rem}
-.mp-strand{background:var(--wa-wash);border-radius:.6rem;padding:.75rem .85rem}
-.mp-strand-top{display:flex;justify-content:space-between;gap:.4rem;align-items:baseline;margin-bottom:.25rem}
-.mp-strand-top b{color:var(--wa-wakatake-7)}
-.mp-inline-chip{display:inline-block;padding:.18rem .55rem;margin:.15rem .25rem .15rem 0;border-radius:99px;background:var(--wa-wakatake-1);color:var(--wa-wakatake-9);text-decoration:none;font-size:.88rem;font-weight:600}
 .mp-30days{padding-left:1.3rem;margin:.4rem 0 1rem}
 .mp-30days li{margin-bottom:.4rem}
 
@@ -193,18 +181,6 @@
 .mp-stage-plan-body{padding:0 1rem 1rem;border-top:1px solid var(--wa-line)}
 .mp-res-list,.mp-res-mini,.mp-ladder{list-style:none;margin:.6rem 0 0;padding:0;display:grid;gap:.65rem}
 .mp-res-list li,.mp-ladder li{background:var(--wa-wash);border-radius:.6rem;padding:.8rem .95rem}
-.mp-res-head{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-bottom:.3rem}
-.mp-res-links{display:flex;flex-wrap:wrap;gap:1rem;font-size:.9rem}
-.mp-res-mini li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.65rem;align-items:start;padding:.45rem 0;border-bottom:1px solid var(--wa-line)}
-.mp-res-mini li:last-child{border-bottom:0}
-.mp-res-mini small{display:block}
-.mp-chip-list{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 .8rem}
-.mp-chip{display:inline-flex;flex-direction:column;padding:.4rem .75rem;border:1px solid var(--wa-line-strong);border-radius:.6rem;background:var(--wa-wash);text-decoration:none;min-height:44px;justify-content:center}
-.mp-chip small{color:var(--wa-muted);font-size:.78rem}
-.mp-bullet{padding-left:1.25rem;margin:.4rem 0 .9rem}
-.mp-bullet li{margin-bottom:.35rem}
-.mp-avoid{background:var(--wa-yamabuki-1);color:var(--wa-yamabuki-9);padding:.65rem .85rem;border-radius:.55rem;font-size:.92rem}
-.mp-myths{display:grid;gap:.6rem}
 
 /* 單元深度加值與八階段中式英文診所 */
 .mp-booster-box,.mp-clinic-box{background:var(--wa-card);border:1px solid var(--wa-line-strong);border-radius:.85rem;padding:1.2rem;margin:1.6rem 0}
@@ -232,8 +208,6 @@
 .mp-res-check input{width:1.15rem;height:1.15rem;accent-color:var(--wa-wakatake-5)}
 .mp-res-list li.is-checked{border:1px solid var(--wa-wakatake-3);background:var(--wa-wakatake-1)}
 .mp-diag-q{margin-top:.8rem}
-.mp-playbook-sec{background:var(--wa-wash);border-radius:.85rem;padding:1.25rem}
-.mp-playbook-sec .mp-info-card{background:var(--wa-card)}
 @media(max-width:30rem){
   .mp-meter{grid-template-columns:1fr auto}
   .path-page .mp-meter progress{grid-column:1/-1;grid-row:2}
@@ -241,5 +215,8 @@
   .path-page .mp-plan a{gap:.6rem}
   .mp-kind{min-width:2.4rem}
   .mp-nav a{padding:0 .45rem;font-size:.92rem}
-  .mp-exam-dl div{grid-template-columns:1fr;gap:.1rem}
 }
+.mp-dict,.mp-after{border-top:1px solid var(--wa-line);padding-top:1rem;margin:1.4rem 0}
+.mp-input{width:100%;min-height:48px;padding:.6rem .8rem;font:inherit;color:var(--wa-ink);background:var(--wa-card);border:1px solid var(--wa-line-strong);border-radius:.6rem;margin-bottom:.8rem}
+.mp-dict-out mark{background:none;color:var(--wa-akane-9);font-weight:700;text-decoration:underline;text-underline-offset:.25em}
+.mp-map{padding-left:0;list-style:none;display:grid;gap:1rem}

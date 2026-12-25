@@ -1,5 +1,5 @@
 // 主線的真實 Chrome 檢查：語音播放、四種寬度、亮暗主題、站內補強連結。
-// 用法：node scripts/qa_path.mjs audio|layout|links|shots [截圖資料夾]，四段可平行執行。
+// 用法：node scripts/qa_path.mjs audio|layout|links|shots|flow [截圖資料夾]，各段可平行執行。
 // 無頭 Chrome 的網路聲線不會播放，測 audio 時設 EQ_HEADED=1。
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -7,9 +7,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { STAGES } from '../dist/path/stages.mjs';
+import { UNIT_LINKS } from '../dist/path/links.mjs';
 
 const chrome = process.env.EQ_CHROME_PATH || ['C:/Program Files/Google/Chrome/Application/chrome.exe', '/usr/bin/google-chrome', '/usr/bin/chromium'].find(existsSync);
-const part = process.argv[2] || 'layout', port = 49231 + ['audio', 'layout', 'links', 'shots'].indexOf(part), base = `http://127.0.0.1:${port}/`, shots = part === 'shots' && (process.argv[3] || 'docs/redesign/verification/path20261223');
+const part = process.argv[2] || 'layout', port = 49231 + 10 * Number(process.env.EQ_PART || 0) + ['audio', 'layout', 'links', 'shots', 'flow'].indexOf(part), base = `http://127.0.0.1:${port}/`, shots = part === 'shots' && (process.argv[3] || 'docs/redesign/verification/path20261225');
 if (shots) mkdirSync(shots, { recursive: true });
 const profile = mkdtempSync(join(tmpdir(), 'eq-path-'));
 const server = spawn(process.execPath, ['scripts/preview_listening.cjs'], { env: { ...process.env, EQ_PREVIEW_PORT: port }, stdio: 'ignore', windowsHide: true });
@@ -48,7 +49,7 @@ try {
   if (!/^start.*end/.test(probe) || outcome !== '題目出現') problems.push('語音沒有完整播放');
   }
 
-  const pages = [['', heading], ['#benchmark', heading], ...['', '#exams', '#materials', '#stage/s5', '#unit/s5-u1/listen', '#unit/s5-u1/read', '#unit/s5-u1/sound', '#unit/s5-u1/say', '#unit/s5-u1/write', '#gate/s7', '#recall', '#method'].map(h => ['path/' + h, heading])];
+  const pages = [['', heading], ['#benchmark', heading], ...['', '#exams', '#materials', '#stage/s5', '#unit/s5-u1/listen', '#unit/s5-u1/read', '#unit/s5-u1/sound', '#unit/s5-u1/say', '#unit/s5-u1/write', '#gate/s7', '#unit/s8-u6/read', '#recall', '#method'].map(h => ['path/' + h, heading])];
   if (part === 'layout') for (const width of [320, 390, 768, 1280]) {
     await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 768 });
     for (const [url, ready] of pages) {
@@ -58,10 +59,30 @@ try {
       if (r.small.length) problems.push(`${width}px ${url} 觸控目標過小：${[...new Set(r.small)]}`);
     }
   }
-  const shot = async (name, url, width, theme) => { await send('Emulation.setDeviceMetricsOverride', { width, height: width < 700 ? 844 : 900, deviceScaleFactor: 1, mobile: width < 700 }); await run(`localStorage.eq_reading_theme='${theme}'`); await open(url, heading); await wait(300); writeFileSync(join(shots, name + '.png'), Buffer.from((await send('Page.captureScreenshot', { format: 'png' })).result.data, 'base64')); };
-  if (shots) { await shot('home-1280', '', 1280, 'light'); await shot('home-390', '', 390, 'light'); await shot('path-390', 'path/', 390, 'light'); await shot('stage-1280', 'path/#stage/s5', 1280, 'light'); await shot('read-390', 'path/#unit/s5-u1/read', 390, 'dark'); await shot('gate-768', 'path/#gate/s7', 768, 'light'); }
+  const shot = async (name, url, width, theme, to) => { await send('Emulation.setDeviceMetricsOverride', { width, height: width < 700 ? 844 : 900, deviceScaleFactor: 1, mobile: width < 700 }); await run(`localStorage.eq_reading_theme='${theme}'`); await open(url, heading); await wait(300); if (to) { await run(`document.querySelector('${to}').scrollIntoView({block:'start',behavior:'instant'})`); await wait(200); } writeFileSync(join(shots, name + '.png'), Buffer.from((await send('Page.captureScreenshot', { format: 'png' })).result.data, 'base64')); };
+  if (shots) { await shot('home-1280', '', 1280, 'light'); await shot('home-390', '', 390, 'light'); await shot('path-390', 'path/', 390, 'light'); await shot('stage-1280', 'path/#stage/s5', 1280, 'light'); await shot('read-390', 'path/#unit/s5-u1/read', 390, 'dark'); await shot('gate-768', 'path/#gate/s7', 768, 'light'); await shot('map-390', 'path/#materials', 390, 'light'); await shot('exams-1280', 'path/#exams', 1280, 'dark'); await shot('dictation-390', 'path/#unit/s5-u1/listen', 390, 'light', '.mp-dict'); await shot('stage-res-390', 'path/#stage/s3', 390, 'light', '.mp-res-list'); }
 
-  const links = [...new Set(STAGES.flatMap(s => s.boosts.map(b => b[2])))];
+  // 實際操作：聽寫、錯題重做、檢核 B 卷、教材地圖勾選。
+  if (part === 'flow') {
+    const check = async (what, code) => { const v = await run(code); console.log((v === true ? '通過  ' : '失敗  ') + what); if (v !== true) problems.push(`${what}：${JSON.stringify(v)}`); };
+    const go = async (hash, f) => { await open('path/' + hash, heading); await wait(200); if (f) await f(); };
+    await run(`const {emptyPath,finishStep,recordGate}=await import('/path/state.mjs');const s=emptyPath();s.stage='s1';finishStep(s,'s1-u6','listen',{pick:1,ok:false});recordGate(s,'s2',{answers:[],speak:[],write:[],words:0,minWords:25,text:'My old answer.',listenMode:'none'},Date.now()-2*864e5);localStorage.eq_path_v1=JSON.stringify(s);`);
+    await go('#recall'); await check('答錯的題目列在回想頁', `return !!document.querySelector('a[href="#unit/s1-u6/listen/redo"]')`);
+    await go('#unit/s1-u6/listen/redo'); await check('重做時不顯示上次答案', `return !document.querySelector('.mp-opt.ok,.mp-opt.no')`);
+    await run(`document.querySelector('[data-text-mode]').click()`); await wait(100);
+    await run(`[...document.querySelectorAll('[data-pick=gist]')].find(b=>b.textContent.includes('買一頂帽子')).click()`); await wait(150);
+    await go('#recall'); await check('答對後從清單移除', `return !document.querySelector('a[href$="/redo"]')`);
+    await go('#unit/s1-u6/listen'); await check('聽寫出現且句子未外洩', `return !!document.querySelector('#mp-dict')&&!document.querySelector('main').innerText.includes('ten dollars')`);
+    await run(`const i=document.querySelector('#mp-dict');i.focus();i.value='its ten dollar';i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))`); await wait(150);
+    await check('按 Enter 核對，只標出漏掉的字', `return [...document.querySelectorAll('.mp-dict-out mark')].map(x=>x.textContent).join()==='dollars.'&&document.activeElement.id==='mp-dict-out'||document.querySelector('.mp-dict')?.innerText`);
+    await run(`document.querySelector('[data-dict-again]').click()`); await wait(100);
+    await run(`const i=document.querySelector('#mp-dict');i.value='It is ten dollars';i.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('[data-dict-check]').click()`); await wait(150);
+    await check('全對，最好成績已保存', `return document.querySelector('.mp-dict').innerText.includes('全部正確')&&JSON.parse(localStorage.eq_path_v1).units['s1-u6'].dict.right===3`);
+    await go('#gate/s2'); await check('重考換 B 卷，看得到上次寫的短文，草稿是空的', `const t=document.querySelector('main').textContent;return t.includes('邀請朋友週末')&&t.includes('My old answer.')&&document.querySelector('#mp-draft').value===''`);
+    await go('#materials'); await run(`document.querySelector('[data-res-toggle]').click()`); await wait(100);
+    await check('教材地圖勾選已保存，48 個單元都在', `return document.querySelector('[data-res-toggle]').checked&&document.querySelectorAll('.mp-map a[href^="#unit/"]').length===48`);
+  }
+  const links = [...new Set([...STAGES.flatMap(s => s.boosts.map(b => b[2])), ...Object.values(UNIT_LINKS).flat().map(l => l[0])])].filter((_, i) => i % Number(process.env.EQ_OF || 1) === Number(process.env.EQ_PART || 0));
   if (part === 'links') for (const l of links) { try { await open(l, `document.querySelector('h1,h2')&&!/載入中|正在開啟/.test(document.querySelector('main')?.innerText.slice(0,80)||'')`); await wait(250); console.log(l.padEnd(32), await run(`return [...document.querySelectorAll('main h1, main h2, h1')].map(h=>h.textContent.trim()).filter(Boolean)[0]+' | '+location.hash`)); } catch (e) { problems.push(l + ' ' + e.message); } }
   await Promise.race([send('Browser.close'), wait(2000)]);
 } catch (e) { problems.push(e.message); } finally {

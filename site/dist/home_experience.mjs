@@ -65,16 +65,16 @@ export const homeIcon=(name)=>`<svg class="home-icon" width="24" height="24" vie
 
 // 主線入口：next 是實戰的下一步，path 是主線摘要（pathSummary）。
 export function renderPathStrip(stages, path) {
-  return `<section class="home-section home-path" aria-labelledby="home-path-heading"><div class="home-section-heading"><div><h2 id="home-path-heading">從零到近母語，八個階段</h2></div><div class="home-path-links"><a class="home-text-link" href="path/#exams">19 項英美考試全景 ↗</a><a class="home-text-link" href="path/#materials">八階段學習資料方案 ↗</a><a class="home-text-link" href="path/#method">怎麼設計的 ↗</a></div></div><ol class="home-path-list">${stages.map(s => `<li><a href="path/#stage/${s.id}"${path?.stage?.id === s.id ? ' aria-current="step"' : ''}><b>${esc(s.cefr)}</b><span>${esc(s.name)}</span></a></li>`).join('')}</ol></section>`;
+  return `<section class="home-section home-path" aria-labelledby="home-path-heading"><div class="home-section-heading"><div><h2 id="home-path-heading">從零到近母語，八個階段</h2></div><div class="home-path-links"><a class="home-text-link" href="path/#materials">教材地圖 ↗</a><a class="home-text-link" href="path/#method">怎麼設計的 ↗</a></div></div><ol class="home-path-list">${stages.map(s => `<li><a href="path/#stage/${s.id}"${path?.stage?.id === s.id ? ' aria-current="step"' : ''}><b>${esc(s.cefr)}</b><span>${esc(s.name)}</span></a></li>`).join('')}</ol></section>`;
 }
 export function renderHomeHero(next, path = null) {
   const started = Boolean(path?.started);
   return `<section class="home-hero" aria-labelledby="home-heading">
     <div class="home-hero-copy"><h1 id="home-heading">從第一句英文，<br><span class="home-serif">走到有自己的聲音。</span></h1>
-      <p class="home-intro">八個階段、40 個單元。每個單元用同一篇材料練聽、讀、說、寫，隔天再回想；完整串接從零到母語級的 19 項英美考試（含 SAT／GRE／GMAT／TOEFL 2026／CPE／LSAT）與學習資料方案。</p>
+      <p class="home-intro">八個階段、48 個單元。每個單元練聽、讀、說、寫，再接上站內對應的教材，隔天回想。通過四技檢核，就往下一階段。</p>
       ${started ? `<p class="home-today"><span>${path.due ? `${path.due} 個語塊待回想` : '主線進度'}</span><strong>${esc(path.next.title)}</strong></p>` : ''}
       <div class="home-actions"><a class="home-btn primary" href="${started ? esc(path.next.href) : 'path/'}">${started ? '繼續主線' : '選起點，開始學'} <span aria-hidden="true">→</span></a><a class="home-btn secondary" href="${next ? esc(next.href) : 'fluency/'}">${next ? esc(next.cta) : '聽說讀實戰'}</a></div>
-      <nav class="home-shortcuts" aria-label="更多學習入口"><a href="path/#exams">19 項英美考試全景</a><a href="path/#materials">學習資料與方案</a><a href="immersion/">美語沉浸（新聞・雜誌・美劇・交心）</a><a href="sentences/">短句練習</a><a href="fluency/#cases">情境案件</a><a href="quest/#placement">測程度</a><a href="quest/#quickstart">闖關</a><a href="#benchmark">考試對標羅盤</a></nav>
+      <nav class="home-shortcuts" aria-label="更多學習入口"><a href="immersion/">美語沉浸（新聞・雜誌・美劇・交心）</a><a href="sentences/">短句練習</a><a href="fluency/#cases">情境案件</a><a href="quest/#placement">測程度</a><a href="quest/#quickstart">闖關</a><a href="path/#exams">考試對照</a></nav>
     </div>
     <section class="home-warmup" aria-label="首頁互動暖身"><div class="warmup-top"><span>${homeIcon('spark')} 暖身三題</span></div><div id="home-warmup-body">${renderWarmup()}</div></section>
   </section>`;

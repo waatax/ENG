@@ -1,22 +1,11 @@
-// 八階段核心突破微課 × 華語學習者「中式英文 ⇄ 自然美語」診所（Pre-A1 → 近母語）。
-// 每個階段包含：核心瓶頸剖析（bottleneck）、三大突破槓桿（levers）、4 組高頻 L1 干擾診斷對照（l1Fixes，共 32 組）、
-// 以及 2 題階段綜合診斷挑戰（checks，共 16 題；o[0] 為正解，畫面依固定種子重排，每個干擾選項皆附錯因 wrong）。
-
+// 八階段的常見直譯對照：每階段 2–4 組對照（bad 是錯誤示範）與 2 題診斷。o[0] 為正解，wrong 說明各錯誤選項。
 export const STAGE_CLINICS = {
   s1: {
     stageId: 's1',
-    title: 'Pre-A1 突破微課：先連上聲音與基本句骨架',
-    bottleneck: '80% 零基礎卡在「用注音或中文諧音硬記字母」，結果看到新字念不出來、聽到慢速句子也抓不到節奏。',
-    levers: [
-      '先分清最致命的 5 組音（/ɪ/ vs /iː/、/æ/ vs /ɛ/、/θ/ vs /s/、/l/ vs /r/、/v/ vs /w/），不靠中文硬套。',
-      '每句英文都先找「誰（主詞）＋動詞」：描寫身分或狀態一定要補 be 動詞（am / is / are）。',
-      '從第一週就背「完整短句（chunks）」而非孤立單字，並大聲朗讀出來。'
-    ],
     l1Fixes: [
       { bad: 'I happy today.', good: 'I’m happy today.', why: '中文「我很開心」不需動詞，但英文形容詞 happy 前面必須補 be 動詞 am。' },
       { bad: 'I very like apples.', good: 'I really like apples.', why: 'very 修飾形容詞／副詞（very good），修飾動詞 like 要用 really 或 a lot（放句尾）。' },
-      { bad: 'Open the light, please.', good: 'Turn on the light, please.', why: '電器開關英文用 turn on / turn off；open 用在門、窗、書本或盒子。' },
-      { bad: 'My brother has ten years.', good: 'My brother is ten.', why: '英文說年齡永遠用 be 動詞（is ten），不用 have / has。' }
+      { bad: 'Open the light, please.', good: 'Turn on the light, please.', why: '電器開關英文用 turn on / turn off；open 用在門、窗、書本或盒子。' }
     ],
     checks: [
       {
@@ -43,18 +32,10 @@ export const STAGE_CLINICS = {
   },
   s2: {
     stageId: 's2',
-    title: 'A1 突破微課：建立時態直覺與生活問答節奏',
-    bottleneck: '很多 A1 學習者看得懂單字，卻在問句漏掉 do/does、第三人稱忘記加 -s，或把「我沒有時間」講成 I no time。',
-    levers: [
-      '把一般動詞問句（Do you...? / Does he...?）與 be 動詞問句（Are you...? / Is it...?）徹底分家。',
-      '練習用「時間詞決定動詞樣子」：every day → 原形／-s，right now → be + V-ing。',
-      '開始讀 95% 都看得懂的繪本與分級短文，每天累積 10–15 分鐘無查字閱讀。'
-    ],
     l1Fixes: [
       { bad: 'Is she work at a bank?', good: 'Does she work at a bank?', why: '句中有一般動詞 work，問習慣要用助動詞 Does，不能拿 Is 來開頭。' },
       { bad: 'Yesterday I am very busy.', good: 'Yesterday I was very busy.', why: '時間詞是 yesterday（昨天），be 動詞 am 必須跟著變成過去式 was。' },
-      { bad: 'I don’t have many money.', good: 'I don’t have much money.', why: 'money 是不可數名詞，搭配 much 或 a lot of；many 只配可數複數名詞。' },
-      { bad: 'How does it look like?', good: 'What does it look like?', why: '問長相外觀用 What ... look like?；若用 How 則不要加 like（How does it look?）。' }
+      { bad: 'I don’t have many money.', good: 'I don’t have much money.', why: 'money 是不可數名詞，搭配 much 或 a lot of；many 只配可數複數名詞。' }
     ],
     checks: [
       {
@@ -81,13 +62,6 @@ export const STAGE_CLINICS = {
   },
   s3: {
     stageId: 's3',
-    title: 'A2 突破微課：告別雙重連接詞，把一件事說完整',
-    bottleneck: 'A2 邁向 B1 最大的門檻是「中式句子結構干擾」（Because... so... / Although... but...），以及情緒分詞 -ed / -ing 顛倒。',
-    levers: [
-      '記死一條鐵律：英文一句裡「Because 與 so 二選一」、「Although 與 but 二選一」，絕不同時出現。',
-      '區分「讓人覺得……（-ing）」與「自己感到……（-ed）」：The class is interesting; I am interested.',
-      '練習連續開口 30–45 秒交代完整事件：先背景 → 再轉折問題 → 最後解決與心得。'
-    ],
     l1Fixes: [
       { bad: 'Because it rained, so we stayed home.', good: 'Because it rained, we stayed home.', why: '英文一個複句只要一個連接詞；有了 Because 就不要再寫 so。' },
       { bad: 'Although he is tired, but he kept going.', good: 'Although he was tired, he kept going.', why: 'Although 與 but 不可並用，保留其中一個即可，且過去敘事時態須一致。' },
@@ -119,13 +93,6 @@ export const STAGE_CLINICS = {
   },
   s4: {
     stageId: 's4',
-    title: 'B1 突破微課：跨越中級高原，用英英思維與結構展開段落',
-    bottleneck: '多數學習者停在 B1 多年，因為「只讀短句不讀長文、只背孤立單字不記動詞搭配、口說總是第一句就結束」。',
-    levers: [
-      '將每日閱讀量拉升至 15–20 分鐘連續英文（目標累積 200,000 字），讓完成式、關係子句自然內化。',
-      '開口與寫作強制用「PRE 結構」：Point（立場）→ Reason（理由）→ Example（具體故事例子）。',
-      '開始系統消滅「假及物／多餘介系詞」錯誤（discuss about, marry with, explain me）。'
-    ],
     l1Fixes: [
       { bad: 'Let’s discuss about the new plan.', good: 'Let’s discuss the new plan.', why: 'discuss 本身就是及物動詞「討論某事」，後面直接接受詞，不可加 about。' },
       { bad: 'Can you explain me this rule?', good: 'Can you explain this rule to me?', why: 'explain 不能像 give 一樣接雙受詞，固定句型是 explain + 事物 + to + 人。' },
@@ -157,13 +124,6 @@ export const STAGE_CLINICS = {
   },
   s5: {
     stageId: 's5',
-    title: 'B2 突破微課：斷奶分級教材，迎戰真實美語語速與因果思辨',
-    bottleneck: '能看懂課本，卻聽不懂 CNN／NPR 正常語速連音、寫英文郵件與評論總是語氣過直或缺乏邏輯連接。',
-    levers: [
-      '用「盲聽三遍循環」攻克美式叢林連音（Flap-T、弱讀 schwa、子音連母音），不再依賴雙語字幕。',
-      '寫作與口說學會區分「事實數據」與「因果推測」（could have / suggests rather than proves）。',
-      '避開重複贅語（return back, in my opinion I think），改用精準搭配詞（collocations）拉升職場專業感。'
-    ],
     l1Fixes: [
       { bad: 'According to my opinion, the price is too expensive.', good: 'In my view, the price is too high.', why: '不說 according to my opinion（according to 只引述他人或來源）；價格是 high/low，物品才是 expensive/cheap。' },
       { bad: 'We need to consider about the budget.', good: 'We need to take the budget into account.', why: 'consider 是及物動詞不加 about；改用 take ... into account 更有 B2 職場流暢度。' },
@@ -195,18 +155,11 @@ export const STAGE_CLINICS = {
   },
   s6: {
     stageId: 's6',
-    title: 'C1 突破微課：從「流利」進階到「精準、分寸與美語推理」',
-    bottleneck: '能自在聊日常與工作，但一讀 The Economist / SAT / GRE / 法律合約就抓不到反諷、限定語、讓步架構與細膩近義詞差異。',
-    levers: [
-      '查字全面改用英英詞典＋搭配詞典，不再問「中文意思」，改問「語氣強弱、適用對象、常見搭配」。',
-      '精讀每篇長文前先畫「論證骨架」：主張（Claim）→ 證據（Evidence）→ 讓步（Concession）→ 限定邊界（Qualification）。',
-      '同步開啟美式經典修辭寫作（*Elements of Style* / *On Writing Well*）與 SAT／TOEFL 2026／IELTS 實戰。'
-    ],
     l1Fixes: [
       { bad: 'The author strongly opposes to this policy.', good: 'The author strongly opposes this policy.', why: 'oppose 是及物動詞直接接受詞（oppose X）；只有形容詞片語 be opposed to X 才加 to。' },
-      { bad: 'Having finished the report, the printer broke down.', good: 'Just as I finished the report, the printer broke down.', why: '懸垂修飾語（SAT 必考地雷！）：原句變成「印表機寫完報告」，分詞主詞必須與主句主詞一致。' },
+      { bad: 'Having finished the report, the printer broke down.', good: 'Just as I finished the report, the printer broke down.', why: '懸垂修飾語：原句變成「印表機寫完報告」，分詞主詞必須與主句主詞一致。' },
       { bad: 'The study proves that coffee is good for memory.', good: 'The study associates moderate coffee intake with improved recall in older adults.', why: '觀察性研究不等於「證明因果」；精準寫出 associates ... with 與適用對象才具 C1 學術嚴謹度。' },
-      { bad: 'As a matter of fact, there are many different kinds of reasons.', good: 'Three factors explain the shift.', why: '砍掉無資訊量的充字數片語（As a matter of fact / there are many different kinds of），句子力量瞬間翻倍。' }
+      { bad: 'As a matter of fact, there are many different kinds of reasons.', good: 'Three factors explain the shift.', why: '砍掉無資訊量的充字數片語（As a matter of fact / there are many different kinds of），句子更有力。' }
     ],
     checks: [
       {
@@ -233,13 +186,6 @@ export const STAGE_CLINICS = {
   },
   s7: {
     stageId: 's7',
-    title: 'C2 突破微課：操控語氣刻度、跨文本綜合與 GRE／GMAT 思辨',
-    bottleneck: '文法幾乎零錯誤，但文章讀起來仍像「翻譯出來的教科書」——不是說太滿（clearly / obviously），就是過度堆疊名詞讓句子僵硬沉重。',
-    levers: [
-      '落實 *Style: Lessons in Clarity and Grace* 核心法則：把動作從抽象名詞（implementation / utilization）還給有力動詞。',
-      '每份寫作強制「兩輪修稿」：初稿寫完隔天再讀，至少刪去 15% 空洞修飾詞與自我欣賞的句子。',
-      '透過 GRE Verbal（語意張力）、GMAT CR（商業歸因漏洞）與 Cambridge CPE（搭配與多文體）把精準度推到極致。'
-    ],
     l1Fixes: [
       { bad: 'The implementation of the new schedule led to an improvement in attendance.', good: 'Adopting the new schedule raised attendance.', why: '典型名詞化僵硬句（implementation / improvement）；改由具體動作動詞主導，從 12 字精簡為 6 字卻更清晰。' },
       { bad: 'This evidence clearly and obviously proves the theory is 100% true.', good: 'These findings support the model within urban districts, though rural data remain sparse.', why: 'C2 論述不用 clearly / obviously / 100% 虛張聲勢，而是具體標明證據邊界。' },
@@ -271,18 +217,9 @@ export const STAGE_CLINICS = {
   },
   s8: {
     stageId: 's8',
-    title: '近母語突破微課：文化語用、LSAT 嚴密邏輯與個人英語聲音',
-    bottleneck: '連 C2 檢定都過了，卻仍在美式脫口秀笑點、熟人即席鬥嘴、沉重時刻安慰與跨國語域微調時慢半拍。',
-    levers: [
-      '從「背規則」徹底轉向「聽語氣、讀潛台詞、看受眾」：能區分英美細微語用差（quite good / table it）並輕鬆確認。',
-      '用 LSAT Logical Reasoning 磨利對條件限定詞（only if / unless / most / some）的精準雷達。',
-      '大量沉浸真人高密度對話與經典散文，建立聽得出「是你本人」而非樣板 AI 或教科書的個人寫作與口語風格。'
-    ],
     l1Fixes: [
-      { bad: 'Cheer up! Everything happens for a reason, so don’t be sad.', good: 'I’m so sorry you’re going through this. I’ll bring dinner Thursday—no need to answer the door.', why: '英語深層慰問避開空洞說教（Cheer up / everything happens for a reason），以具體陪伴取代催促振作。' },
       { bad: 'Your joke is very funny! Now let us return to the serious agenda.', good: 'Fair shot—I’ll allow it. Now, before we lose the room, let’s look at Q3.', why: '幽默接話不需口頭宣布「你的笑話很好笑」，用輕巧回扣接住再自然轉場，才是近母語節奏。' },
-      { bad: 'Only if you finish early, you can leave. (= If you finish early, you can leave.)', good: 'You can leave only if you finish early. (= Leaving requires finishing early.)', why: 'LSAT／法律級邏輯關鍵：only if 引導的是「必要條件」，而非充分條件！提早做完不一定能走，但沒做完一定不能走。' },
-      { bad: 'In Taiwanese culture, people traditionally express care by asking about meals.', good: 'My grandmother never asked if I was happy; she asked if I had eaten, which meant the same thing.', why: '用具體人物與對話呈現文化肌理，遠比人類學教科書式的「在某某文化中……」更動人。' }
+      { bad: 'Only if you finish early, you can leave. (= If you finish early, you can leave.)', good: 'You can leave only if you finish early. (= Leaving requires finishing early.)', why: 'LSAT／法律級邏輯關鍵：only if 引導的是「必要條件」，而非充分條件！提早做完不一定能走，但沒做完一定不能走。' }
     ],
     checks: [
       {

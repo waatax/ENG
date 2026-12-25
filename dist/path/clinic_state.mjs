@@ -1,4 +1,4 @@
-// 深度教學補強進度紀錄：單元遷移檢核（40 題）、階段診所挑戰（16 題）、考制題感體驗（16 題）與已勾選學習資料。
+// 深度教學補強進度紀錄：單元遷移檢核（48 題）、階段診所挑戰（16 題）、考制題感體驗（16 題）與已勾選學習資料。
 // 獨立鍵值 eq_path_clinic_v1，與既有的 eq_path_v1 零衝突，並納入全站學習護照備份。
 export const CLINIC_KEY = 'eq_path_clinic_v1';
 export const CLINIC_VERSION = 1;
@@ -25,7 +25,7 @@ export function readClinic(storage = store()) {
   }
   const s = emptyClinic();
   for (const [id, r] of Object.entries(obj(v.unitChecks))) {
-    if (/^s[1-8]-u[1-5]$/.test(id) && Number.isInteger(r?.pick) && r.pick >= 0 && r.pick < 6) {
+    if (/^s[1-8]-u[1-6]$/.test(id) && Number.isInteger(r?.pick) && r.pick >= 0 && r.pick < 6) {
       s.unitChecks[id] = { pick: r.pick, ok: Boolean(r.ok), at: Number.isFinite(r.at) ? r.at : 0 };
     }
   }
@@ -56,7 +56,7 @@ export function updateClinic(fn, { storage = store(), now = Date.now() } = {}) {
 }
 
 export function recordUnitCheck(s, unitId, pick, now = Date.now()) {
-  if (!/^s[1-8]-u[1-5]$/.test(unitId) || !Number.isInteger(pick) || pick < 0 || pick > 2) return false;
+  if (!/^s[1-8]-u[1-6]$/.test(unitId) || !Number.isInteger(pick) || pick < 0 || pick > 2) return false;
   if (s.unitChecks[unitId]) return false;
   s.unitChecks[unitId] = { pick, ok: pick === 0, at: now };
   return true;

@@ -3,13 +3,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { STAGES, STEPS } from '../dist/path/stages.mjs';
-import { UNITS, UNIT_BY_ID, GATE_BY_ID, order, wordCount, cardOf, range, homeView, stageView, unitView, gateView, recallView, methodView } from '../dist/path/views.mjs';
-import { GATES } from '../dist/path/gates.mjs';
+import { UNITS, UNIT_BY_ID, GATE_BY_ID, gateForm, order, wordCount, cardOf, range, homeView, stageView, unitView, gateView, recallView, methodView } from '../dist/path/views.mjs';
+import { GATES as GATES_A } from '../dist/path/gates.mjs';
+import { GATES_B } from '../dist/path/gates_b.mjs';
 import { splitSpeaker, forSpeech, createAudio } from '../dist/path/audio.mjs';
-import { PATH_KEY, INTERVALS, emptyPath, readPath, updatePath, finishStep, saveDraft, unitIds, unitDone, dueCards, answerCard, recordGate, gateWait, addLog, currentTask, todayPlan, estimate, pathSummary, stageProgress, nextDayAt } from '../dist/path/state.mjs';
+import { PATH_KEY, INTERVALS, emptyPath, readPath, updatePath, finishStep, saveDraft, unitIds, unitDone, dueCards, answerCard, recordGate, gateWait, saveDictation, missedSteps, addLog, currentTask, todayPlan, estimate, pathSummary, stageProgress, nextDayAt } from '../dist/path/state.mjs';
 import { STORAGE_KEYS, exportFullSiteBackup, restoreFullSiteBackup, computeMasteryPassport } from '../dist/mastery_passport.mjs';
 import { renderHomeHero, renderPathStrip } from '../dist/home_experience.mjs';
 
+import { UNIT_LINKS } from '../dist/path/links.mjs';
+import { dictationLine, compare } from '../dist/path/dictation.mjs';
+const GATES = [...GATES_A, ...GATES_B];
 const dist = new URL('../dist/', import.meta.url), site = new URL('../site/dist/', import.meta.url);
 const T0 = new Date(2026, 11, 23, 9).getTime();
 const memory = () => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), m }; };
@@ -19,8 +23,8 @@ const good = { answers: [true, true, true, false], speak: [true, true, true], wr
 const questions = () => [...UNITS.flatMap(u => [u.gist, u.detail]), ...GATES.flatMap(g => [...g.listen.qs, ...g.read.qs])];
 const plain = text => text.map(r => splitSpeaker(Array.isArray(r) ? r[0] : r).text).join(' ');
 
-test('eight stages each have five complete units and one gate', () => {
-  assert.equal(STAGES.length, 8); assert.equal(UNITS.length, 40); assert.equal(UNIT_BY_ID.size, 40); assert.equal(GATE_BY_ID.size, 8);
+test('eight stages each have six complete units and one gate', () => {
+  assert.equal(STAGES.length, 8); assert.equal(UNITS.length, 48); assert.equal(UNIT_BY_ID.size, 48); assert.equal(GATE_BY_ID.size, 8);
   for (const s of STAGES) for (const id of unitIds(s.id)) {
     const u = UNIT_BY_ID.get(id); assert.equal(u.stage, s.id);
     for (const [e, z] of u.text) { assert.match(e, /[A-Za-z]/); assert.match(z, /[\u3400-\u9fff]/, `${id}: ${e}`); }
@@ -31,16 +35,16 @@ test('eight stages each have five complete units and one gate', () => {
   for (const g of GATES) assert.ok(wordCount(g.write.model) >= g.write.min, g.stage);
 });
 test('texts get longer by stage and gate texts are unseen', () => {
-  const mean = STAGES.map(s => unitIds(s.id).reduce((n, id) => n + wordCount(plain(UNIT_BY_ID.get(id).text)), 0) / 5);
+  const mean = STAGES.map(s => unitIds(s.id).reduce((n, id) => n + wordCount(plain(UNIT_BY_ID.get(id).text)), 0) / 6);
   for (let i = 1; i < 5; i++) assert.ok(mean[i] > mean[i - 1], `stage ${i + 1}: ${mean.map(Math.round)}`);
   const seen = UNITS.map(u => plain(u.text)).join(' ');
   for (const g of GATES) for (const line of [...g.listen.text, ...g.read.text]) { const t = splitSpeaker(line).text; if (wordCount(t) > 6) assert.ok(!seen.includes(t), t); }
 });
 test('questions have distinct options, explanations, and no length giveaway', () => {
-  const qs = questions(); assert.equal(qs.length, 112);
+  const qs = questions(); assert.equal(qs.length, 160);
   for (const q of qs) { assert.equal(new Set(q.o).size, 3, q.q); assert.ok(q.why.length >= 15, q.q); }
   const longest = qs.filter(q => q.o[0].length > Math.max(q.o[1].length, q.o[2].length)).length;
-  assert.ok(longest / qs.length < 0.4, `correct option is longest in ${longest}/112`);
+  assert.ok(longest / qs.length < 0.4, `correct option is longest in ${longest}/${qs.length}`);
   const slots = [0, 0, 0]; for (const q of qs) { const o = order(q); assert.deepEqual([...o].sort(), [0, 1, 2]); assert.deepEqual(o, order(q)); slots[o.indexOf(0)]++; }
   for (const n of slots) assert.ok(n > 20, `answer slots ${slots}`);
 });
@@ -72,10 +76,17 @@ test('gate needs input, speaking and writing together; passing moves on and neve
   recordGate(s, 's8', good, T0); assert.equal(s.stage, 's6');
   recordGate(s, 's5', { ...good, answers: [] }, T0 + 1); assert.ok(s.gates.s5.passedAt);
 });
+test('a retest uses new material, keeps the old writing, and starts with an empty draft', () => {
+  const s = emptyPath(); s.stage = 's5'; const a = GATES_A[4], b = GATES_B[4];
+  assert.equal(gateForm(s, 's5'), a); recordGate(s, 's5', { ...good, answers: [], text: 'My first try.' }, T0);
+  assert.equal(gateForm(s, 's5', true), a, 'result still shows the paper just taken'); assert.equal(gateForm(s, 's5'), b); assert.equal(s.gates.s5.draft, '');
+  const page = gateView(s, 's5', fresh(), nextDayAt(T0, 1)); assert.ok(page.includes(b.speak.task) && !page.includes(a.speak.task)); assert.match(page, /My first try\./);
+  for (const x of STAGES) { const t = emptyPath(); t.gates[x.id] = { passedAt: 0, last: {}, tries: 1, draft: '' }; const v = gateView(t, x.id, fresh(), T0); assert.ok(!v.includes('undefined') && !v.includes('示範') && !v.includes(splitSpeaker(GATES_B.find(g => g.stage === x.id).listen.text[0]).text.slice(0, 14)), x.id); }
+});
 test('current task walks steps, units, gate, then open-ended practice', () => {
   const s = emptyPath(); assert.equal(currentTask(s), null); s.stage = 's8';
   assert.equal(currentTask(s).href, '#unit/s8-u1/listen'); finishStep(s, 's8-u1', 'listen', {}, T0); assert.equal(currentTask(s).step, 'read');
-  doStage(s, 's8', T0); assert.ok(unitDone(s, 's8-u5')); assert.equal(currentTask(s).type, 'gate');
+  doStage(s, 's8', T0); assert.ok(unitDone(s, 's8-u6')); assert.equal(currentTask(s).type, 'gate');
   recordGate(s, 's8', good, T0); assert.equal(currentTask(s).type, 'free');
 });
 test('daily plan fits the chosen minutes for new, reviewing and gate-ready learners', () => {
@@ -133,6 +144,34 @@ test('a silent voice reports failure instead of waiting forever', t => {
   let done = null; const env = { SpeechSynthesisUtterance: class {}, speechSynthesis: { cancel() {}, getVoices: () => [{ lang: 'en-US' }], speak() {} } };
   createAudio(env).play(['Hi.'], { onDone: x => { done = x; } }); t.mock.timers.tick(14999); assert.equal(done, null); t.mock.timers.tick(1); assert.equal(done, false);
   done = null; env.speechSynthesis.speak = u => u.onstart(); createAudio(env).play(['Hi.', 'Bye.'], { onDone: x => { done = x; } }); t.mock.timers.tick(20000); t.mock.timers.tick(20000); assert.equal(done, true);
+});
+test('every deep-linkable lesson on the site belongs to a unit, and every link resolves', async () => {
+  const m = f => import(new URL(f, dist)), ids = (list, make) => list.map(x => make(x.id));
+  const [g, fl, ca, ws, se, kn, ad, ne, ma, dr, co] = await Promise.all(['grammar_content.mjs', 'fluency/curriculum.mjs', 'fluency/dispatch_cases.mjs', 'fluency/workshop_content.mjs', 'sentences/catalog.mjs', 'knowledge_content.mjs', 'advanced_content.mjs', 'immersion/news_data.mjs', 'immersion/magazine_data.mjs', 'immersion/drama_data.mjs', 'immersion/connect_data.mjs'].map(m));
+  const lessons = [...ids(g.grammarTopics, x => '#grammar/' + x), ...ids(fl.MISSIONS, x => `fluency/#mission/${x}/0`), ...ids(ca.CASES, x => 'fluency/#cases/' + x), ...ids(ws.WORKSHOPS, x => 'fluency/#workshop/' + x), ...ids(se.CONVERSATIONS, x => 'sentences/#conversation/' + x),
+    ...ids(ad.ADVANCED_UNITS, x => '#advanced/' + x), ...ids(ne.NEWS_REPORTS, x => 'immersion/#news/' + x), ...ids(ma.MAGAZINE_FEATURES, x => 'immersion/#magazine/' + x), ...ids(dr.DRAMA_SCENES, x => 'immersion/#drama/' + x), ...ids(co.SOCIAL_SCENARIOS, x => 'immersion/#connect/' + x)];
+  const points = ids(kn.points, x => '#knowledge/' + x), links = Object.values(UNIT_LINKS).flat(), used = new Set(links.map(l => l[0]));
+  assert.deepEqual(Object.keys(UNIT_LINKS), UNITS.map(u => u.id)); assert.equal(used.size, links.length, 'each lesson is placed once');
+  for (const h of lessons) assert.ok(used.has(h), 'not placed: ' + h);
+  const known = new Set([...lessons, ...points]);
+  for (const [h, t, w] of links) { assert.ok(t && w, h); const dir = h.split('#')[0]; if (dir) assert.ok(existsSync(new URL(dir + 'index.html', dist)), h); if (/^(#grammar|#knowledge|#advanced|fluency\/#(mission|cases|workshop)|sentences\/#conversation|immersion\/#(news|magazine|drama|connect))\//.test(h)) assert.ok(known.has(h), 'no such lesson: ' + h); }
+  const s = emptyPath(); s.stage = 's4'; s.minutes = 60; const boost = todayPlan(s, T0).find(p => p.kind === '補強'); assert.ok(UNIT_LINKS['s4-u1'].some(l => '../' + l[0] === boost.href), 'daily plan uses the current unit');
+});
+test('dictation picks a fair line and marks only the words that were missed', () => {
+  for (const u of UNITS) { const d = dictationLine(u), n = wordCount(d.text); assert.ok(n >= 3 && n <= 17, `${u.id}: ${d.text}`); assert.ok(compare(d.text, d.text).perfect, u.id); assert.ok(compare(d.text, d.text.toLowerCase().replace(/[.,!?;:]/g, '')).perfect, u.id); assert.equal(compare(d.text, '').right, 0); }
+  assert.ok(compare('I’m at the bank at seven.', 'i am at the bank at 7').perfect); assert.ok(compare('It can’t be right.', 'it cannot be right').perfect); assert.ok(!compare('It can’t be right.', 'it can be right').perfect);
+  assert.ok(compare('It’s ten dollars.', 'its ten dollars').perfect, 'punctuation does not count'); assert.ok(!compare('It’s on its side.', 'its on it is side').perfect);
+  const r = compare('Then add the cold rice.', 'then the cold rise'); assert.deepEqual(r.words.filter(w => !w.ok).map(w => w.w), ['add', 'rice.']); assert.equal(r.extra, 1); assert.ok(!compare('Hello there.', 'hello there there').perfect);
+  const st = memory(); updatePath(s => { s.stage = 's1'; saveDictation(s, 's1-u1', { right: 3, total: 4 }, T0); saveDictation(s, 's1-u1', { right: 1, total: 4 }, T0 + 1); }, { storage: st, now: T0 }); assert.deepEqual(readPath(st).state.units['s1-u1'].dict, { right: 3, total: 4, at: T0 });
+  const s = emptyPath(); s.stage = 's1'; assert.ok(!unitView(s, 's1-u6', 'listen', fresh()).includes('mp-dict'), 'after the gist question only');
+  const open = unitView(s, 's1-u6', 'listen', { ...fresh(), gist: 0 }); assert.ok(open.includes('data-dict-check') && !open.includes('ten dollars'), 'line stays hidden before checking');
+  assert.match(unitView(s, 's1-u6', 'listen', { ...fresh(), gist: 0, dictText: 'its ten dollar', dictDone: true }), /<mark>dollars\.<\/mark>/);
+});
+test('missed questions stay on the recall page until answered correctly', () => {
+  const s = emptyPath(); s.stage = 's2'; finishStep(s, 's2-u1', 'listen', { pick: 1, ok: false }, T0); finishStep(s, 's2-u1', 'read', { pick: 0, ok: true }, T0);
+  assert.deepEqual(missedSteps(s), [['s2-u1', 'listen']]); assert.match(recallView(s, fresh(), T0), /#unit\/s2-u1\/listen\/redo/);
+  finishStep(s, 's2-u1', 'listen', { pick: 2, ok: false }, T0 + 1); assert.equal(missedSteps(s).length, 1); finishStep(s, 's2-u1', 'listen', { pick: 0, ok: true }, T0 + 2);
+  assert.deepEqual(missedSteps(s), []); assert.equal(s.units['s2-u1'].steps.listen.pick, 1, 'first answer is kept');
 });
 test('homepage, navigation, passport and offline cache lead to the path', () => {
   const st = memory(); assert.match(renderHomeHero(), /primary" href="path\/"/);

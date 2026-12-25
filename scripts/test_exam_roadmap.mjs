@@ -1,17 +1,14 @@
-// 從小白到母語級英美考試全景（19 考制＋16 題型體驗＋Step-0 推理課）、八階段學習資料方案（62 項＋6 大 SOP）、
-// 40 單元語用升級與遷移檢核、以及 8 階段中式英文診所（32 組對照＋16 題診斷）完整自動化測試。
+// 考試對照（19 項、10 題體驗、4 個推理觀念）、站外素材（40 項）、單元自然說法（48 題）與階段直譯對照。
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { STAGES, STAGE_BY_ID } from '../dist/path/stages.mjs';
-import { UNITS } from '../dist/path/views.mjs';
+import { UNITS, UNIT_BY_ID } from '../dist/path/views.mjs';
 import {
-  ATLAS_CHECKED_AT, EXAM_AXES, GOAL_TRACKS, EXAM_ATLAS, EXAM_BY_ID,
-  EXAM_SAMPLERS, EXAM_MYTHS, BEYOND_EXAMS_CHECKLIST, NATIVE_REASONING_PLAYBOOK
+  ATLAS_CHECKED_AT, GOAL_TRACKS, EXAM_ATLAS, EXAM_BY_ID, EXAM_SAMPLERS, NATIVE_REASONING_PLAYBOOK
 } from '../dist/path/exams_data.mjs';
 import {
-  FOUR_STRANDS, BUDGET_TIERS, BLUEPRINT_GOALS, STAGE_MATERIALS, STAGE_MAT_BY_ID,
-  AMERICAN_WRITING_LADDER, AMERICAN_SPEECH_LADDER, EXAM_PREP_KITS, TRAINING_PLAYBOOKS, generateStudyBlueprint
+  STAGE_MATERIALS, STAGE_MAT_BY_ID, TRAINING_PLAYBOOKS
 } from '../dist/path/materials_data.mjs';
 import { UNIT_BOOSTERS } from '../dist/path/unit_boosters.mjs';
 import { STAGE_CLINICS } from '../dist/path/stage_clinics.mjs';
@@ -20,7 +17,7 @@ import {
   recordUnitCheck, recordStageCheck, recordSamplerAnswer, toggleResourceDone, clinicSummary
 } from '../dist/path/clinic_state.mjs';
 import {
-  examsView, materialsView, stageExamPreview, stageClinicSection, unitBoosterSection, samplerOrder, isSamplerCorrect
+  examsView, materialsView, resourceList, stageExamLine, stageClinicSection, unitBoosterSection, samplerOrder, isSamplerCorrect
 } from '../dist/path/exams_views.mjs';
 import { emptyPath } from '../dist/path/state.mjs';
 import { EXTRA_LADDER_ROWS, BENCH_EXAMS } from '../dist/exam_benchmark_data.mjs';
@@ -31,14 +28,12 @@ const dist = new URL('../dist/', import.meta.url);
 const site = new URL('../site/dist/', import.meta.url);
 const memory = () => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), m }; };
 
-test('19-exam zero-to-native atlas covers all three axes, verified facts, Step-0 playbook, and valid links', () => {
+test('19-exam zero-to-native atlas covers verified facts, reasoning ideas, and valid links', () => {
   assert.equal(ATLAS_CHECKED_AT, '2026-12-24');
-  assert.equal(EXAM_AXES.length, 3);
   assert.equal(GOAL_TRACKS.length, 5);
   assert.equal(EXAM_ATLAS.length, 19);
   assert.equal(EXAM_BY_ID.size, 19);
   assert.equal(NATIVE_REASONING_PLAYBOOK.steps.length, 4);
-  assert.equal(NATIVE_REASONING_PLAYBOOK.compare.length, 4);
 
   for (const id of ['yle', 'toefl_young', 'cap', 'gept', 'tve', 'gsat', 'toeic_lr', 'toeic_sw', 'det', 'toefl_ibt', 'ielts', 'cambridge_suite', 'sat', 'act', 'ap_lang', 'gre', 'gmat', 'lsat', 'actfl_opi']) {
     assert.ok(EXAM_BY_ID.has(id), `missing exam ${id}`);
@@ -51,7 +46,7 @@ test('19-exam zero-to-native atlas covers all three axes, verified facts, Step-0
     assert.equal(e.skills.length, 4, `${e.id} 4 skills array`);
     assert.ok(e.skills.every(v => v === 0 || v === 1));
     assert.match(e.officialUrl, /^https:\/\//, `${e.id} official https url`);
-    assert.ok(e.format.length > 20 && e.scoring.length > 15 && e.whyTake.length > 15 && e.blindSpot.length > 15, `${e.id} rich copy`);
+    assert.ok(e.format.length > 20 && e.scoring.length > 15 && e.blindSpot.length > 15, `${e.id} rich copy`);
     if (e.siteHref.startsWith('../')) {
       const target = e.siteHref.slice(3).split('#')[0];
       if (target) assert.ok(existsSync(new URL(target.endsWith('.html') ? target : target + 'index.html', dist)), `${e.id} link ${e.siteHref}`);
@@ -80,8 +75,8 @@ test('19-exam zero-to-native atlas covers all three axes, verified facts, Step-0
   assert.match(lsat.format, /移除 Logic Games/);
 });
 
-test('16 original exam samplers (+60%) have balanced option lengths, deterministic order, and full distractor reasons', () => {
-  assert.equal(EXAM_SAMPLERS.length, 16);
+test('10 original exam samplers have balanced option lengths, deterministic order, and full distractor reasons', () => {
+  assert.equal(EXAM_SAMPLERS.length, 10);
   const seen = new Set();
   let longestCount = 0;
   let singleCount = 0;
@@ -115,13 +110,13 @@ test('16 original exam samplers (+60%) have balanced option lengths, determinist
   assert.ok(longestCount / singleCount <= 0.4, `correct option is longest in ${longestCount}/${singleCount} single-choice samplers`);
 });
 
-test('all 40 units have deep pragmatic boosters, stiff→natural upgrades, bonus chunks (+25%), and transfer checks (+50%)', () => {
-  assert.equal(Object.keys(UNIT_BOOSTERS).length, 40);
+test('all 48 units have literal-to-natural upgrades, a bonus chunk, and a transfer check', () => {
+  assert.equal(Object.keys(UNIT_BOOSTERS).length, 48);
   let longest = 0;
   for (const u of UNITS) {
     const b = UNIT_BOOSTERS[u.id];
     assert.ok(b, `missing booster for ${u.id}`);
-    assert.ok(b.note.length >= 25, `${u.id} note`);
+    if (b.note) assert.ok(b.note.length >= 25, `${u.id} note`);
     assert.ok(b.upgrade.stiff.length >= 8 && b.upgrade.natural.length >= 8 && b.upgrade.why.length >= 15, `${u.id} upgrade`);
     assert.equal(b.bonusChunk.length, 2, `${u.id} bonusChunk`);
     assert.match(b.bonusChunk[0], /[A-Za-z]/);
@@ -133,18 +128,17 @@ test('all 40 units have deep pragmatic boosters, stiff→natural upgrades, bonus
     assert.ok(q.why.length >= 15, `${u.id} why`);
     if (q.o[0].length > Math.max(q.o[1].length, q.o[2].length)) longest++;
   }
-  assert.ok(longest / 40 <= 0.4, `unit booster correct option is longest in ${longest}/40`);
+  assert.ok(longest / 48 <= 0.4, `unit booster correct option is longest in ${longest}/48`);
 });
 
-test('all 8 stages have mastery clinics with 32 L1 interference fixes and 16 diagnostic questions', () => {
+test('all 8 stages have mastery clinics with 28 literal-translation fixes and 16 diagnostic questions', () => {
   assert.equal(Object.keys(STAGE_CLINICS).length, 8);
   let totalFixes = 0, totalChecks = 0, longest = 0;
   const checkIds = new Set();
   for (const st of STAGES) {
     const c = STAGE_CLINICS[st.id];
     assert.ok(c, `missing clinic for ${st.id}`);
-    assert.equal(c.levers.length, 3, `${st.id} 3 levers`);
-    assert.equal(c.l1Fixes.length, 4, `${st.id} 4 L1 fixes`);
+    assert.ok(c.l1Fixes.length >= 2 && c.l1Fixes.length <= 4, `${st.id} L1 fixes`);
     assert.equal(c.checks.length, 2, `${st.id} 2 checks`);
     for (const f of c.l1Fixes) {
       totalFixes++;
@@ -161,71 +155,22 @@ test('all 8 stages have mastery clinics with 32 L1 interference fixes and 16 dia
       if (q.o[0].length > Math.max(q.o[1].length, q.o[2].length)) longest++;
     }
   }
-  assert.equal(totalFixes, 32);
+  assert.equal(totalFixes, 28);
   assert.equal(totalChecks, 16);
   assert.ok(longest / totalChecks <= 0.4, `stage clinic correct option is longest in ${longest}/${totalChecks}`);
 });
 
-test('8-stage study materials (62 resources, +35%), 6 SLA training playbooks, ladders, and 11 exam prep kits are complete', () => {
-  assert.equal(FOUR_STRANDS.reduce((n, x) => n + x.pct, 0), 100);
-  assert.equal(STAGE_MATERIALS.length, 8);
-  assert.equal(STAGE_MAT_BY_ID.size, 8);
-  assert.equal(AMERICAN_WRITING_LADDER.length, 4);
-  assert.equal(AMERICAN_SPEECH_LADDER.length, 4);
-  assert.equal(EXAM_PREP_KITS.length, 11);
-  assert.equal(TRAINING_PLAYBOOKS.length, 6);
-  assert.equal(EXAM_MYTHS.length, 5);
-  assert.equal(BEYOND_EXAMS_CHECKLIST.length, 4);
-
-  const totalResources = STAGE_MATERIALS.reduce((n, m) => n + m.resources.length, 0);
-  assert.ok(totalResources >= 62, `expected >= 62 resources, got ${totalResources}`);
-
+test('each stage keeps five outside resources with stable keys and at least three free ones', () => {
+  assert.equal(STAGE_MATERIALS.length, 8); assert.equal(TRAINING_PLAYBOOKS.length, 3);
   for (const st of STAGES) {
-    const mat = STAGE_MAT_BY_ID.get(st.id);
-    assert.ok(mat, `missing materials for ${st.id}`);
-    assert.ok(mat.resources.length >= 7, `${st.id} has >=7 resources`);
-    assert.ok(mat.resources.some(r => r.tier === 'free'), `${st.id} has free resources`);
-    for (const r of mat.resources) {
-      assert.ok(['free', 'core', 'pro'].includes(r.tier), `${st.id} ${r.name}`);
-      if (r.url) assert.match(r.url, /^https:\/\//);
-    }
+    const { resources, corePrinciple, exams } = STAGE_MAT_BY_ID.get(st.id);
+    assert.equal(resources.length, 5, st.id); assert.equal(new Set(resources.map(r => r.n)).size, 5); assert.ok(corePrinciple.length > 15 && exams.length);
+    assert.ok(resources.filter(r => r.tier === 'free').length >= 3, st.id);
+    for (const r of resources) { assert.ok(['free', 'core', 'pro'].includes(r.tier) && r.how.length > 15, r.name); if (r.url) assert.match(r.url, /^https:\/\//); }
   }
-
-  for (const pb of TRAINING_PLAYBOOKS) {
-    assert.equal(pb.steps.length, 3, `${pb.id} 3 steps`);
-    assert.ok(pb.title.length >= 10 && pb.who.length >= 10);
-  }
-
-  for (const kit of EXAM_PREP_KITS) {
-    assert.ok(kit.officialFree.length >= 1 && kit.officialFree.every(o => /^https:\/\//.test(o.url)), `${kit.id} official`);
-    assert.ok(kit.books.length >= 2 && kit.avoid.length > 15, `${kit.id} books & avoid`);
-  }
-});
-
-test('blueprint generator adapts daily minutes, budget tiers, and target stages cleanly', () => {
-  for (const stage of ['s1', 's4', 's6', 's8']) {
-    for (const goal of BLUEPRINT_GOALS.map(g => g.id)) {
-      for (const budget of BUDGET_TIERS.map(b => b.id)) {
-        for (const minutes of [30, 60, 90, 120]) {
-          const bp = generateStudyBlueprint({ stage, goal, budget, minutes });
-          assert.equal(bp.dailySplit.reduce((n, x) => n + x.min, 0), minutes, `split sums to ${minutes}`);
-          assert.ok(bp.stagePlans.length >= 1);
-          assert.equal(bp.first30Days.length, 4);
-          assert.ok(bp.plainText.includes('English Quest'));
-          if (budget === 'free') {
-            for (const sp of bp.stagePlans) {
-              assert.ok(sp.resources.every(r => r.tier === 'free'), 'free budget filters paid tiers');
-            }
-          }
-          if (budget === 'core') {
-            for (const sp of bp.stagePlans) {
-              assert.ok(sp.resources.every(r => r.tier !== 'pro'), 'core budget excludes pro tier');
-            }
-          }
-        }
-      }
-    }
-  }
+  // 精簡前勾選過的項目，編號不變就還認得。
+  const c = emptyClinic(); toggleResourceDone(c, 's5:7'); assert.match(resourceList('s5', c), /data-res-toggle="s5:7" checked/);
+  for (const pb of TRAINING_PLAYBOOKS) assert.equal(pb.steps.length, 3, pb.id);
 });
 
 test('clinic state persists unit checks, stage checks, samplers, resources, survives corrupt data, and round-trips full-site backup', () => {
@@ -266,17 +211,16 @@ test('all new exam/materials/clinic/booster views render cleanly with zero simpl
   const ok = h => assert.doesNotMatch(h, /undefined|\[object|NaN|\bnull\b/);
 
   for (const t of GOAL_TRACKS) {
-    const html = examsView({ track: t.id, axis: 'all', samplerIdx: 0, smpAns: {}, smpPend: {} }, c);
+    const html = examsView({ track: t.id, samplerIdx: 0, smpAns: {}, smpPend: {} }, c);
     ok(html);
     assert.ok(html.includes(t.label));
   }
   ok(examsView({ track: 'all', axis: 'all', samplerIdx: 11, smpAns: { 'smp-gre-se': [0, 1] }, smpPend: {} }, c));
   ok(examsView({ track: 'all', axis: 'all', samplerIdx: 15, smpAns: { 'smp-opi': 1 }, smpPend: {} }, c));
 
-  ok(materialsView(s, { bpStage: 's1', bpGoal: 'native_c2', bpBudget: 'core', bpMinutes: 60, matSkill: 'all' }, c));
-  ok(materialsView(s, { bpStage: 's6', bpGoal: 'us_grad', bpBudget: 'free', bpMinutes: 90, matSkill: 'listen' }, c));
+  const map = materialsView(s, id => UNIT_BY_ID.get(id), c); ok(map); for (const u of UNITS) assert.ok(map.includes(`#unit/${u.id}"`), u.id);
   for (const st of STAGES) {
-    ok(stageExamPreview(st.id));
+    ok(stageExamLine(st.id)); ok(resourceList(st.id, c));
     ok(stageClinicSection(st.id, c));
   }
   for (const u of UNITS) {
@@ -284,8 +228,7 @@ test('all new exam/materials/clinic/booster views render cleanly with zero simpl
   }
 
   const corpus = JSON.stringify([
-    EXAM_AXES, GOAL_TRACKS, EXAM_ATLAS, EXAM_SAMPLERS, EXAM_MYTHS, BEYOND_EXAMS_CHECKLIST, NATIVE_REASONING_PLAYBOOK,
-    STAGE_MATERIALS, AMERICAN_WRITING_LADDER, AMERICAN_SPEECH_LADDER, EXAM_PREP_KITS, TRAINING_PLAYBOOKS,
+    GOAL_TRACKS, EXAM_ATLAS, EXAM_SAMPLERS, NATIVE_REASONING_PLAYBOOK, STAGE_MATERIALS, TRAINING_PLAYBOOKS,
     UNIT_BOOSTERS, STAGE_CLINICS
   ]);
   assert.doesNotMatch(corpus, /[这们说话时对问开关门见学习认识让应该没边]/u);
