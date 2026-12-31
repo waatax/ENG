@@ -1,7 +1,8 @@
 import { STEPS, STAGE_BY_ID } from './stages.mjs';
 import { createAudio } from './audio.mjs';
 import { readPath, updatePath, finishStep, saveDraft, saveGateDraft, answerCard, dueCards, saveDictation, recordGate, addLog, nextStep, MINUTES } from './state.mjs';
-import { UNIT_BY_ID, gateForm, homeView, stageView, unitView, gateView, gateReady, recallView, methodView, examsView, materialsView, cardOf, wordCount } from './views.mjs';
+import { UNIT_BY_ID, gateForm, homeView, stageView, unitView, gateView, gateReady, recallView, methodView, examsView, materialsView, cardOf, wordCount, esc } from './views.mjs';
+import { renderWritingCoach } from './writing_coach.mjs';
 import { EXAM_SAMPLERS } from './exams_data.mjs';
 import { dictationLine, compare } from './dictation.mjs';
 import { UNIT_BOOSTERS } from './unit_boosters.mjs';
@@ -160,6 +161,7 @@ const actions = {
   },
   said: () => { ui.said = true; render(); },
   wrote: () => { flush(); ui.wrote = true; render(); },
+  coachGate: () => { flush(); ui.coachGate = true; render(); },
   done: (v, r) => {
     flush();
     const info = v === 'say' ? { checks: three(ui.sayChecks) } : v === 'write' ? { checks: three(ui.writeChecks), words: wordCount($('#mp-draft').value) } : {};
@@ -233,8 +235,20 @@ main.addEventListener('input', e => {
   const r = resolve(), text = ui.draft = e.target.value;
   $('#mp-count').textContent = wordCount(text);
   $('#mp-saved').textContent = '';
-  if (r.page === 'unit') { const b = $('[data-wrote]'); if (b) b.disabled = wordCount(text) < STAGE_BY_ID.get(UNIT_BY_ID.get(r.id).stage).minWords; }
-  else { const ok = gateReady(gateForm(r.state, r.id), ui, text); $('[data-submit-gate]').disabled = !ok; $('#mp-need').hidden = ok; }
+  if (r.page === 'unit') {
+    const b = $('[data-wrote]');
+    if (b) b.disabled = wordCount(text) < STAGE_BY_ID.get(UNIT_BY_ID.get(r.id).stage).minWords;
+    const coach = $('#mp-coach-box');
+    if (coach) coach.innerHTML = renderWritingCoach(text, UNIT_BY_ID.get(r.id).stage, esc);
+  } else {
+    const ok = gateReady(gateForm(r.state, r.id), ui, text);
+    $('[data-submit-gate]').disabled = !ok;
+    $('#mp-need').hidden = ok;
+    const cb = $('[data-coach-gate]');
+    if (cb) cb.disabled = wordCount(text) === 0;
+    const coach = $('#mp-coach-box');
+    if (coach) coach.innerHTML = renderWritingCoach(text, r.id, esc);
+  }
   clearTimeout(timer);
   pendingSave = () => { const { saved } = commit(s => (r.page === 'unit' ? saveDraft : saveGateDraft)(s, r.id, text)), el = $('#mp-saved'); if (el) el.textContent = saved ? '草稿已保存' : '無法保存草稿'; };
   timer = setTimeout(flush, 400);

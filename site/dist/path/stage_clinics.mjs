@@ -1,11 +1,12 @@
-// 八階段的常見直譯對照：每階段 2–4 組對照（bad 是錯誤示範）與 2 題診斷。o[0] 為正解，wrong 說明各錯誤選項。
+// 八階段的常見直譯對照：每階段 3–5 組對照（bad 是錯誤示範）與 2 題診斷。o[0] 為正解，wrong 說明各錯誤選項。
 export const STAGE_CLINICS = {
   s1: {
     stageId: 's1',
     l1Fixes: [
       { bad: 'I happy today.', good: 'I’m happy today.', why: '中文「我很開心」不需動詞，但英文形容詞 happy 前面必須補 be 動詞 am。' },
       { bad: 'I very like apples.', good: 'I really like apples.', why: 'very 修飾形容詞／副詞（very good），修飾動詞 like 要用 really 或 a lot（放句尾）。' },
-      { bad: 'Open the light, please.', good: 'Turn on the light, please.', why: '電器開關英文用 turn on / turn off；open 用在門、窗、書本或盒子。' }
+      { bad: 'Open the light, please.', good: 'Turn on the light, please.', why: '電器開關英文用 turn on / turn off；open 用在門、窗、書本或盒子。' },
+      { bad: 'Today is very cold.', good: 'It’s really cold today.', why: '英文講天氣用 It 當虛主詞（It’s cold / It’s raining），不拿 Today 當主詞。' }
     ],
     checks: [
       {
@@ -35,7 +36,8 @@ export const STAGE_CLINICS = {
     l1Fixes: [
       { bad: 'Is she work at a bank?', good: 'Does she work at a bank?', why: '句中有一般動詞 work，問習慣要用助動詞 Does，不能拿 Is 來開頭。' },
       { bad: 'Yesterday I am very busy.', good: 'Yesterday I was very busy.', why: '時間詞是 yesterday（昨天），be 動詞 am 必須跟著變成過去式 was。' },
-      { bad: 'I don’t have many money.', good: 'I don’t have much money.', why: 'money 是不可數名詞，搭配 much 或 a lot of；many 只配可數複數名詞。' }
+      { bad: 'I don’t have many money.', good: 'I don’t have much money.', why: 'money 是不可數名詞，搭配 much 或 a lot of；many 只配可數複數名詞。' },
+      { bad: 'I will go back to home now.', good: 'I’m heading home now.', why: 'home 當副詞「回家」時前面不加 to（go home / head home），說現在要回去了用進行式最自然。' }
     ],
     checks: [
       {
@@ -66,7 +68,8 @@ export const STAGE_CLINICS = {
       { bad: 'Because it rained, so we stayed home.', good: 'Because it rained, we stayed home.', why: '英文一個複句只要一個連接詞；有了 Because 就不要再寫 so。' },
       { bad: 'Although he is tired, but he kept going.', good: 'Although he was tired, he kept going.', why: 'Although 與 but 不可並用，保留其中一個即可，且過去敘事時態須一致。' },
       { bad: 'I am very boring in this meeting.', good: 'I’m really bored in this meeting.', why: 'boring 是「讓人覺得無聊的」（說自己 boring 會變成「我很無趣」）；感到無聊用 bored。' },
-      { bad: 'I will call you when I will arrive.', good: 'I’ll call you when I arrive.', why: '時間與條件子句（when / if / before）談未來時用現在式 arrive，不放 will。' }
+      { bad: 'I will call you when I will arrive.', good: 'I’ll call you when I arrive.', why: '時間與條件子句（when / if / before）談未來時用現在式 arrive，不放 will。' },
+      { bad: 'I forgot my keys at home.', good: 'I left my keys at home.', why: '英文表達「把東西遺忘在某個地點」用 leave（過去式 left）；forgot 後通常不加地點。' }
     ],
     checks: [
       {
@@ -97,7 +100,8 @@ export const STAGE_CLINICS = {
       { bad: 'Let’s discuss about the new plan.', good: 'Let’s discuss the new plan.', why: 'discuss 本身就是及物動詞「討論某事」，後面直接接受詞，不可加 about。' },
       { bad: 'Can you explain me this rule?', good: 'Can you explain this rule to me?', why: 'explain 不能像 give 一樣接雙受詞，固定句型是 explain + 事物 + to + 人。' },
       { bad: 'I suggest you to take the early train.', good: 'I suggest taking the early train.', why: 'suggest 後面不接人＋to V；請用 suggest + V-ing 或 suggest that + 子句。' },
-      { bad: 'I have lived here since five years.', good: 'I’ve lived here for five years.', why: 'for 接「一段時間長度（five years）」；since 接「起始時間點（2021 / last May）」。' }
+      { bad: 'I have lived here since five years.', good: 'I’ve lived here for five years.', why: 'for 接「一段時間長度（five years）」；since 接「起始時間點（2021 / last May）」。' },
+      { bad: 'I’m looking forward to see you soon.', good: 'I’m looking forward to seeing you soon.', why: 'look forward to 裡的 to 是介系詞，後面必須接動名詞 V-ing（seeing / hearing），不可接原形。' }
     ],
     checks: [
       {
@@ -128,7 +132,8 @@ export const STAGE_CLINICS = {
       { bad: 'According to my opinion, the price is too expensive.', good: 'In my view, the price is too high.', why: '不說 according to my opinion（according to 只引述他人或來源）；價格是 high/low，物品才是 expensive/cheap。' },
       { bad: 'We need to consider about the budget.', good: 'We need to take the budget into account.', why: 'consider 是及物動詞不加 about；改用 take ... into account 更有 B2 職場流暢度。' },
       { bad: 'The new software can help us improve our efficiency very much.', good: 'The new software can significantly boost our efficiency.', why: '句尾接 very much 偏口語初中級；B2 專業寫作用副詞＋有力動詞（significantly boost）。' },
-      { bad: 'Despite it was raining heavily, the event succeeded.', good: 'Despite the heavy rain, the event went ahead smoothly.', why: 'Despite / In spite of 是介系詞，後面接名詞片語（the heavy rain），不可直接接完整子句。' }
+      { bad: 'Despite it was raining heavily, the event succeeded.', good: 'Despite the heavy rain, the event went ahead smoothly.', why: 'Despite / In spite of 是介系詞，後面接名詞片語（the heavy rain），不可直接接完整子句。' },
+      { bad: 'Could you give me some advices on my resume?', good: 'Could you give me some advice on my resume?', why: 'advice、information、equipment、feedback 都是不可數名詞，不可加 -s；要數數量時用 a piece of advice。' }
     ],
     checks: [
       {
@@ -159,7 +164,8 @@ export const STAGE_CLINICS = {
       { bad: 'The author strongly opposes to this policy.', good: 'The author strongly opposes this policy.', why: 'oppose 是及物動詞直接接受詞（oppose X）；只有形容詞片語 be opposed to X 才加 to。' },
       { bad: 'Having finished the report, the printer broke down.', good: 'Just as I finished the report, the printer broke down.', why: '懸垂修飾語：原句變成「印表機寫完報告」，分詞主詞必須與主句主詞一致。' },
       { bad: 'The study proves that coffee is good for memory.', good: 'The study associates moderate coffee intake with improved recall in older adults.', why: '觀察性研究不等於「證明因果」；精準寫出 associates ... with 與適用對象才具 C1 學術嚴謹度。' },
-      { bad: 'As a matter of fact, there are many different kinds of reasons.', good: 'Three factors explain the shift.', why: '砍掉無資訊量的充字數片語（As a matter of fact / there are many different kinds of），句子更有力。' }
+      { bad: 'As a matter of fact, there are many different kinds of reasons.', good: 'Three factors explain the shift.', why: '砍掉無資訊量的充字數片語（As a matter of fact / there are many different kinds of），句子更有力。' },
+      { bad: 'The main reason we delayed is because the vendor failed inspection.', good: 'The main reason we delayed is that the vendor failed inspection.', why: 'reason 與 because 語意重複；正式報告與學術寫作統一使用 The reason … is that …。' }
     ],
     checks: [
       {
@@ -190,7 +196,8 @@ export const STAGE_CLINICS = {
       { bad: 'The implementation of the new schedule led to an improvement in attendance.', good: 'Adopting the new schedule raised attendance.', why: '典型名詞化僵硬句（implementation / improvement）；改由具體動作動詞主導，從 12 字精簡為 6 字卻更清晰。' },
       { bad: 'This evidence clearly and obviously proves the theory is 100% true.', good: 'These findings support the model within urban districts, though rural data remain sparse.', why: 'C2 論述不用 clearly / obviously / 100% 虛張聲勢，而是具體標明證據邊界。' },
       { bad: 'The committee’s report didn’t give any light on the discrepancy.', good: 'The committee’s report failed to shed light on the discrepancy.', why: '固定慣用搭配是 shed / cast light on，不能中式直譯成 give light on。' },
-      { bad: 'Not only the budget was cut, but also two clinics closed.', good: 'Not only was the budget cut, but two clinics also closed.', why: '否定副詞片語 Not only 置於句首時，第一個子句必須主助動詞倒裝（was the budget cut）。' }
+      { bad: 'Not only the budget was cut, but also two clinics closed.', good: 'Not only was the budget cut, but two clinics also closed.', why: '否定副詞片語 Not only 置於句首時，第一個子句必須主助動詞倒裝（was the budget cut）。' },
+      { bad: 'This policy paper is definitely worth to read.', good: 'This policy paper is well worth reading.', why: 'worth 後接動名詞 V-ing 或名詞（worth reading / worth the effort），不接 to V；修飾 worth 常用 well。' }
     ],
     checks: [
       {
@@ -219,7 +226,8 @@ export const STAGE_CLINICS = {
     stageId: 's8',
     l1Fixes: [
       { bad: 'Your joke is very funny! Now let us return to the serious agenda.', good: 'Fair shot—I’ll allow it. Now, before we lose the room, let’s look at Q3.', why: '幽默接話不需口頭宣布「你的笑話很好笑」，用輕巧回扣接住再自然轉場，才是近母語節奏。' },
-      { bad: 'Only if you finish early, you can leave. (= If you finish early, you can leave.)', good: 'You can leave only if you finish early. (= Leaving requires finishing early.)', why: 'LSAT／法律級邏輯關鍵：only if 引導的是「必要條件」，而非充分條件！提早做完不一定能走，但沒做完一定不能走。' }
+      { bad: 'Only if you finish early, you can leave. (= If you finish early, you can leave.)', good: 'You can leave only if you finish early. (= Leaving requires finishing early.)', why: 'LSAT／法律級邏輯關鍵：only if 引導的是「必要條件」，而非充分條件！提早做完不一定能走，但沒做完一定不能走。' },
+      { bad: 'Sorry to bother you, I just have a tiny stupid question about Q3.', good: 'Quick question on the Q3 numbers—do you have two minutes?', why: '過度自貶（stupid question）反而削弱專業感；高階美式職場重視簡明直接、尊重對方時間的開場。' }
     ],
     checks: [
       {

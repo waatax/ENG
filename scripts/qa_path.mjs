@@ -49,7 +49,7 @@ try {
   if (!/^start.*end/.test(probe) || outcome !== '題目出現') problems.push('語音沒有完整播放');
   }
 
-  const pages = [['', heading], ['#benchmark', heading], ...['', '#exams', '#materials', '#stage/s5', '#unit/s5-u1/listen', '#unit/s5-u1/read', '#unit/s5-u1/sound', '#unit/s5-u1/say', '#unit/s5-u1/write', '#gate/s7', '#unit/s8-u6/read', '#recall', '#method'].map(h => ['path/' + h, heading])];
+  const pages = [['', heading], ['#benchmark', heading], ...['', '#exams', '#materials', '#stage/s5', '#unit/s5-u1/listen', '#unit/s5-u1/read', '#unit/s5-u1/sound', '#unit/s5-u1/say', '#unit/s5-u1/write', '#unit/s5-u7/write', '#gate/s7', '#unit/s8-u7/read', '#recall', '#method'].map(h => ['path/' + h, heading])];
   if (part === 'layout') for (const width of [320, 390, 768, 1280]) {
     await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 768 });
     for (const [url, ready] of pages) {
@@ -80,7 +80,10 @@ try {
     await check('全對，最好成績已保存', `return document.querySelector('.mp-dict').innerText.includes('全部正確')&&JSON.parse(localStorage.eq_path_v1).units['s1-u6'].dict.right===3`);
     await go('#gate/s2'); await check('重考換 B 卷，看得到上次寫的短文，草稿是空的', `const t=document.querySelector('main').textContent;return t.includes('邀請朋友週末')&&t.includes('My old answer.')&&document.querySelector('#mp-draft').value===''`);
     await go('#materials'); await run(`document.querySelector('[data-res-toggle]').click()`); await wait(100);
-    await check('教材地圖勾選已保存，48 個單元都在', `return document.querySelector('[data-res-toggle]').checked&&document.querySelectorAll('.mp-map a[href^="#unit/"]').length===48`);
+    await check('教材地圖勾選已保存，56 個單元都在', `return document.querySelector('[data-res-toggle]').checked&&document.querySelectorAll('.mp-map a[href^="#unit/"]').length===56`);
+    await go('#unit/s1-u7/write');
+    await run(`const ta=document.querySelector('#mp-draft');ta.value='Because it rained, so i very like my blue coat';ta.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('[data-wrote]').click()`); await wait(150);
+    await check('即時寫作預檢能抓出中式直譯並在修正後即時消除', `const has=document.querySelector('.mp-coach-list')?.innerText.includes('重複連接詞');const ta=document.querySelector('#mp-draft');ta.value='It is cold today. I really like my blue coat.';ta.dispatchEvent(new Event('input',{bubbles:true}));return has&&!!document.querySelector('.mp-coach-ok')`);
   }
   const links = [...new Set([...STAGES.flatMap(s => s.boosts.map(b => b[2])), ...Object.values(UNIT_LINKS).flat().map(l => l[0])])].filter((_, i) => i % Number(process.env.EQ_OF || 1) === Number(process.env.EQ_PART || 0));
   if (part === 'links') for (const l of links) { try { await open(l, `document.querySelector('h1,h2')&&!/載入中|正在開啟/.test(document.querySelector('main')?.innerText.slice(0,80)||'')`); await wait(250); console.log(l.padEnd(32), await run(`return [...document.querySelectorAll('main h1, main h2, h1')].map(h=>h.textContent.trim()).filter(Boolean)[0]+' | '+location.hash`)); } catch (e) { problems.push(l + ' ' + e.message); } }

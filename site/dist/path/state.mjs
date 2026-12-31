@@ -6,7 +6,7 @@ export const PATH_VERSION = 1;
 export const DAY = 86400000;
 export const INTERVALS = [1, 3, 7, 14, 30, 60];
 export const MINUTES = [15, 30, 60, 90];
-export const UNITS_PER_STAGE = 6;
+export const UNITS_PER_STAGE = 7;
 export const CARDS_PER_UNIT = 4;
 export const RETRY_DAYS = 1;
 export const unitIds = stage => Array.from({ length: UNITS_PER_STAGE }, (_, i) => `${stage}-u${i + 1}`);
@@ -31,12 +31,12 @@ export function readPath(storage = store()) {
   if (STAGE_BY_ID.has(v.stage)) s.stage = v.stage;
   if (MINUTES.includes(v.minutes)) s.minutes = v.minutes;
   for (const [id, u] of Object.entries(obj(v.units))) {
-    if (!/^s[1-8]-u[1-6]$/.test(id)) continue;
+    if (!/^s[1-8]-u[1-7]$/.test(id)) continue;
     const rec = obj(u);
     s.units[id] = { steps: Object.fromEntries(Object.entries(obj(rec.steps)).filter(([k, x]) => STEPS.some(t => t.id === k) && num(obj(x).at) > 0)), draft: typeof rec.draft === 'string' ? rec.draft.slice(0, 6000) : '' };
     const d = obj(rec.dict); if (num(d.total) > 0) s.units[id].dict = { right: Math.min(d.total, Math.max(0, num(d.right))), total: d.total, at: num(d.at) };
   }
-  for (const [id, c] of Object.entries(obj(v.cards))) if (/^s[1-8]-u[1-6]-[0-3]$/.test(id)) s.cards[id] = { box: Math.min(INTERVALS.length, Math.max(0, Math.floor(num(c?.box)))), due: num(c?.due), hits: Math.max(0, num(c?.hits)), misses: Math.max(0, num(c?.misses)) };
+  for (const [id, c] of Object.entries(obj(v.cards))) if (/^s[1-8]-u[1-7]-[0-3]$/.test(id)) s.cards[id] = { box: Math.min(INTERVALS.length, Math.max(0, Math.floor(num(c?.box)))), due: num(c?.due), hits: Math.max(0, num(c?.hits)), misses: Math.max(0, num(c?.misses)) };
   for (const [id, g] of Object.entries(obj(v.gates))) if (STAGE_BY_ID.has(id)) s.gates[id] = { passedAt: num(g?.passedAt), last: obj(g?.last), tries: Math.max(0, num(g?.tries)), draft: typeof g?.draft === 'string' ? g.draft.slice(0, 6000) : '' };
   s.log = (Array.isArray(v.log) ? v.log : []).filter(e => e && ['read', 'listen'].includes(e.kind) && num(e.amount) > 0 && STAGE_BY_ID.has(e.stage)).slice(-1000).map(e => ({ at: num(e.at), kind: e.kind, amount: e.amount, stage: e.stage, title: String(e.title || '').slice(0, 80) }));
   s.days = [...new Set((Array.isArray(v.days) ? v.days : []).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)))].sort().slice(-400);

@@ -218,7 +218,7 @@ export function examsView(ui = {}, clinic = emptyClinic()) {
 
 export function materialsView(state, unitOf, clinic = emptyClinic()) {
   const here = state.stage || 's1';
-  return `<section class="mp-hero"><h1>教材地圖</h1><p>文法、會話、任務、新聞、美劇和精進課，都排進了 48 個單元。照主線走，做完單元就會看到下一份該練的；想單獨練，也可以從這裡進去。</p></section>
+  return `<section class="mp-hero"><h1>教材地圖</h1><p>文法、會話、任務、新聞、美劇和精進課，都排進了 56 個單元。照主線走，做完單元就會看到下一份該練的；想單獨練，也可以從這裡進去。</p></section>
   <div class="mp-stage-plans">${STAGES.map(x => `<details class="mp-stage-plan" ${x.id === here ? 'open' : ''}><summary><span><strong>第 ${x.n} 階段　${x.cefr}　${esc(x.name)}</strong></span></summary><div class="mp-stage-plan-body">
     <h3>站內教材</h3><ol class="mp-map">${Object.keys(UNIT_LINKS).filter(id => id.startsWith(x.id + '-')).map(id => `<li><a href="#unit/${id}">第 ${id.slice(-1)} 單元　<span lang="en">${esc(unitOf(id).title)}</span></a>${linkList(id)}</li>`).join('')}</ol>
     <h3>站外素材</h3><p>${esc(STAGE_MAT_BY_ID.get(x.id).corePrinciple)}</p>${resourceList(x.id, clinic)}</div></details>`).join('')}</div>

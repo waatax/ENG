@@ -1,4 +1,4 @@
-// 48 個單元的自然說法：直譯與自然說法對照（upgrade）、一個延伸語塊（bonusChunk）、一題換情境檢核（check）。
+// 56 個單元的自然說法：直譯與自然說法對照（upgrade）、一個延伸語塊（bonusChunk）、一題換情境檢核（check）。
 // 句型提示沒講到的用法，才另加說明（note）。check.o[0] 為正解，wrong 說明各錯誤選項。
 
 export const UNIT_BOOSTERS = {
@@ -81,6 +81,19 @@ export const UNIT_BOOSTERS = {
       why: '遠的、兩個以上用 those，動詞跟著用 are。'
     }
   },
+  's1-u7': {
+    upgrade: { stiff: 'Today weather is very cold.', natural: 'It’s really cold today.', why: '英文說天氣固定用 It’s 開頭，不拿 Today 或 Weather 當主詞。' },
+    bonusChunk: ['Better bring a jacket.', '最好帶件外套。'],
+    check: {
+      q: '出門前想提醒朋友「外面風很大，記得帶外套」，哪一句最自然正確？',
+      o: ['It’s windy outside. Take a jacket.', 'Outside wind is very big. Take jacket.', 'Today is very windy weather outside here.'],
+      wrong: {
+        1: '英文不說「風很大（wind is big）」，要說 It’s windy；jacket 前也要加 a。',
+        2: '英文講天氣不用 Today is ... weather，直接用 It’s windy 最清楚。'
+      },
+      why: '形容天氣固定用 It’s ＋ 天氣形容詞（windy / sunny / cold / raining）。'
+    }
+  },
 
   // ───────────── 2 A1 ─────────────
   's2-u1': {
@@ -161,6 +174,19 @@ export const UNIT_BOOSTERS = {
       why: '否定的指示用 Don’t ＋ 原形動詞。'
     }
   },
+  's2-u7': {
+    upgrade: { stiff: 'I booked a room by name Lin.', natural: 'I have a reservation under Lin.', why: '訂房或訂位報姓名用 under，不用 by name。' },
+    bonusChunk: ['Could we get a late check-out?', '可以延後退房嗎？'],
+    check: {
+      q: '抵達飯店時房間還沒整理好，你想把行李暫放櫃檯，哪一句最禮貌自然？',
+      o: ['Can we leave our bags here until three?', 'Please keep our heavy bags at your desk until three right now.', 'We want to put all of our bags inside your front desk.'],
+      wrong: {
+        1: 'Please keep ... right now 語氣像命令，缺乏詢問的禮貌。',
+        2: 'inside your front desk 意思變成「塞進櫃檯裡面」，寄放行李用 leave ... here。'
+      },
+      why: '寄放行李的標準說法就是 Can we leave our bags here (until ...)?'
+    }
+  },
 
   // ───────────── 3 A2 ─────────────
   's3-u1': {
@@ -239,6 +265,19 @@ export const UNIT_BOOSTERS = {
         2: 'tell me what you want 像在質問，也沒說 Mia 為什麼不能接。'
       },
       why: 'I’m afraid … 先婉轉說明不能接，再主動問要不要留言。'
+    }
+  },
+  's3-u7': {
+    upgrade: { stiff: 'My computer cannot open today.', natural: 'My laptop won’t turn on today.', why: '電器開機用 turn on（open 用在檔案或視窗），「怎麼按都不動」用 won’t 最自然。' },
+    bonusChunk: ['It froze right in the middle of a call.', '通話到一半整個當機卡住。'],
+    check: {
+      q: '你想問同事「你試過把印表機重開機嗎？」，哪一句語法與意思最精準？',
+      o: ['Have you tried restarting the printer?', 'Have you tried to open the printer again?', 'Did you already trying restart the printer?'],
+      wrong: {
+        1: 'try to V 偏「費力嘗試」，排查步驟固定用 try + V-ing；且開關電器不用 open。',
+        2: 'Did 後面不能接 trying，且 try 後要接動名詞 restarting。'
+      },
+      why: '「試試看某個方法（看有沒有用）」固定用 try ＋ V-ing（try restarting / try unplugging）。'
     }
   },
 
@@ -323,6 +362,20 @@ export const UNIT_BOOSTERS = {
       why: '有明顯線索、幾乎確定時，用 must be 推論現在的狀況。'
     }
   },
+  's4-u7': {
+    note: '面試尾聲被問 “Do you have any questions for us?” 千萬別說 “No, I’m good.” 問一個關於「前九十天成功標準」或「團隊目前最大瓶頸」的問題，立刻把你和其他求職者拉開差距。',
+    upgrade: { stiff: 'I was responsible for helping customers and making it faster.', natural: 'I built a day-one checklist that cut client setup time from twelve days to four.', why: '把空泛的 responsible for 換成主動動詞（built / cut）加前後數據，面試官一聽就有畫面。' },
+    bonusChunk: ['Hit the ground running.', '一上任就能立刻進入狀況。'],
+    check: {
+      q: '面試官問你「你過去解決過什麼難題？」，哪一種回答最有說服力？',
+      o: ['先講原本耗時的原因，再說你做了什麼改動與量化成果', '從頭列出這份職位說明書上的十項日常例行工作與基本職責', '強調自己學習力非常強、非常認真負責，什麼雜事都能配合完成'],
+      wrong: {
+        1: '背職責清單聽不出你解決過什麼問題，也分不出你和別人差在哪。',
+        2: '空泛形容自己認真負責缺乏證據，面試官無法驗證你的實力。'
+      },
+      why: '具體問題 → 你的行動 → 可驗證的結果，是最能讓面試官記住的黃金結構。'
+    }
+  },
 
   // ───────────── 5 B2 ─────────────
   's5-u1': {
@@ -403,6 +456,20 @@ export const UNIT_BOOSTERS = {
         2: 'confess 是承認自己的過錯，這裡不合適，後半句也沒有來源。'
       },
       why: 'claim 標示出尚未證實，再直接說明目前無法確認，讀者就知道該保留幾分。'
+    }
+  },
+  's5-u7': {
+    note: '擋下臨時加塞（scope creep）時，不要讓自己變成「愛說不的人」。把選項排在桌上（準時上核心 vs. 延期含新功能），就能把衝突轉化成共同決策。',
+    upgrade: { stiff: 'No, we cannot add that button because we are too busy.', natural: 'We can add it, though doing so this week pushes launch to Wednesday—which trade-off works better?', why: '說 we are too busy 像抱怨；把具體排程代價攤開請對方選，專業度立刻不同。' },
+    bonusChunk: ['Let’s lock the scope for Friday.', '我們把週五上線的範圍定案下來。'],
+    check: {
+      q: '上線前兩天業務要求再加一個報表功能，哪一句回覆最專業又能守住品質？',
+      o: ['We can ship Friday as planned and put the report first next week, or move launch to Wednesday.', 'No way—Sales always promises impossible features at the last minute without asking engineers first.', 'Sure, we’ll just skip security testing this time so everyone can get everything by Friday evening.'],
+      wrong: {
+        1: '情緒化抱怨其他部門無助解決問題，還會破壞跨團隊信任。',
+        2: '跳過安全測試硬上線，出事的代價遠大於延後單一功能。'
+      },
+      why: '給出 A／B 兩種清楚的範圍與時程取捨，既尊重需求又保護交付品質。'
     }
   },
 
@@ -487,6 +554,20 @@ export const UNIT_BOOSTERS = {
       why: 'provided that 引出必要條件：可以隨時取消，前提是提前三十天告知。'
     }
   },
+  's6-u7': {
+    note: '有說服力的反駁不是把對手罵成傻瓜，而是先幫對手的合理關切加分（The diagnosis deserves to be taken seriously），再精準切斷對方的推論跳躍。',
+    upgrade: { stiff: 'The article is completely wrong about remote work and mentorship.', natural: 'The article identifies a real mentorship gap, yet mistakes physical presence for structured coaching.', why: '先認可對方抓到真問題，再指出解方背後的錯誤假設，讀者才會願意聽你講完。' },
+    bonusChunk: ['Where the argument overreaches…', '這個論點過度推論之處在於……'],
+    check: {
+      q: '想反駁「延長營業時間就能提升門市獲利」的說法，哪一句最符合 C1 論證層次？',
+      o: ['Longer hours may lift foot traffic, yet they assume extra sales will outpace staffing costs.', 'That idea is obviously absurd because every customer in the city prefers shopping online anyway.', 'Store hours are a complex topic with many different opinions, so managers should think carefully.'],
+      wrong: {
+        1: '用 obviously absurd 與 every customer 以偏概全，毫無證據支撐。',
+        2: '空泛打圓場，完全沒有指出原論點哪個前提站不住腳。'
+      },
+      why: '承認客流可能增加（讓步），但點出忽略人事成本的隱藏前提（反駁），切中要害。'
+    }
+  },
 
   // ───────────── 7 C2 ─────────────
   's7-u1': {
@@ -566,6 +647,20 @@ export const UNIT_BOOSTERS = {
         2: '五十個百分點要從例如 54% 降到 4%，和資料差太遠。'
       },
       why: '說 halved 並附上前後數字，相對變化和實際規模都交代了。'
+    }
+  },
+  's7-u7': {
+    note: '解碼美式職場委婉語（euphemisms）有兩大忌：一是照字面全信白忙一場，二是當眾戳破讓主管下不了台。心裡看懂、口頭問一個具體執行條件，才最拿得到真話。',
+    upgrade: { stiff: 'So you are rejecting my proposal and just being polite?', natural: 'Happy to park this—what metric would make it worth reopening next quarter?', why: '不拆穿對方的台階，改問重啟條件；有路就會得到答案，沒路也能從容收尾。' },
+    bonusChunk: ['Take it at face value.', '照字面意思全盤相信。'],
+    check: {
+      q: '你在美國會議提出新構想，副總裁笑著說 “Love the energy—let’s revisit this once priorities settle.” 哪個回應最老練？',
+      o: ['Happy to park it—before we do, what outcome would make it worth revisiting later?', 'Awesome! Since you love it, I’ll book a kickoff meeting with engineering tomorrow morning.', 'Why don’t you just tell me directly that you hate the proposal instead of hiding behind corporate jargon?'],
+      wrong: {
+        1: '照字面把 Love the energy 當成批准開工，會嚴重誤判政治與資源訊號。',
+        2: '當眾指責高層講官腔會立刻讓氣氛結冰，得不到支持還燒壞關係。'
+      },
+      why: '先優雅接住擱置訊號，再用一個平靜的條件問題探出真實空間，進退皆宜。'
     }
   },
 
@@ -648,6 +743,20 @@ export const UNIT_BOOSTERS = {
         2: '過度自責會讓大家得回頭安慰你，氣氛更尷尬。'
       },
       why: '輕輕自嘲一句，馬上換話題，讓所有人都有台階下。'
+    }
+  },
+  's8-u7': {
+    note: '高壓 Q&A 最容易失分的不是答不出細部數字，而是急著吞下對方帶刺的假設，或在台上臨時編造一個「大概吧」的估計。拆開前提、誠實承諾補寄時間，公信力反而上升。',
+    upgrade: { stiff: 'That’s not true, we didn’t fail, and I think the rural number is maybe around 15%.', natural: 'Two pieces there: six of eight clinics cut waits, and on the rural split I’d rather not guess—I’ll send the exact table by noon.', why: '先拆解前提避免情緒對撞，再拒絕現場瞎猜並給出明確交付時間，穩重度天差地別。' },
+    bonusChunk: ['Let me separate the premise from the question.', '讓我把前提和問題拆開來看。'],
+    check: {
+      q: '簡報 Q&A 被追問一個你手邊確實沒有的偏鄉細分數據，哪一句最能維持專業信任？',
+      o: ['I don’t have the rural split in front of me, and I’d rather not guess—I’ll send it by noon.', 'I’m fairly certain it’s somewhere between ten and forty percent, though don’t quote me on that.', 'That particular figure really isn’t relevant to my slides, so let’s move to the next question quickly.'],
+      wrong: {
+        1: '現場猜一個寬到無意義的區間（10%–40%），事後只要對不上就會重傷公信力。',
+        2: '直接否定提問重要性並急著跳下一題，會讓台下懷疑你在隱瞞壞消息。'
+      },
+      why: '坦白手邊沒有＋不瞎猜＋給出具體回信時間，是高階演說者守住信任的鐵律。'
     }
   }
 };

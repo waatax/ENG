@@ -220,3 +220,12 @@
 .mp-input{width:100%;min-height:48px;padding:.6rem .8rem;font:inherit;color:var(--wa-ink);background:var(--wa-card);border:1px solid var(--wa-line-strong);border-radius:.6rem;margin-bottom:.8rem}
 .mp-dict-out mark{background:none;color:var(--wa-akane-9);font-weight:700;text-decoration:underline;text-underline-offset:.25em}
 .mp-map{padding-left:0;list-style:none;display:grid;gap:1rem}
+.mp-coach{background:var(--wa-card);border:1px solid var(--wa-line-strong);border-left:4px solid var(--wa-asagi-5);border-radius:.75rem;padding:1rem 1.1rem;margin:1rem 0 1.4rem}
+.mp-coach-head h3{margin:.35rem 0 .4rem}
+.mp-coach-stats{font-size:.9rem;color:var(--wa-muted);margin-bottom:.75rem}
+.mp-coach-list{list-style:none;margin:0 0 .8rem;padding:0;display:grid;gap:.6rem}
+.mp-coach-list li{background:var(--wa-yamabuki-1);border:1px solid var(--wa-yamabuki-3);border-radius:.55rem;padding:.65rem .85rem}
+.mp-coach-list strong{color:var(--wa-yamabuki-9)}
+.mp-coach-list small{display:block;color:var(--wa-text);margin-top:.25rem}
+.mp-coach code{display:inline-block;margin-left:.35rem;padding:.05rem .4rem;border-radius:.3rem;background:var(--wa-card);border:1px solid var(--wa-line);color:var(--wa-akane-9);font-size:.86rem;word-break:break-word}
+.mp-coach-ok{background:var(--wa-wakatake-1);border:1px solid var(--wa-wakatake-3);color:var(--wa-wakatake-9);border-radius:.55rem;padding:.65rem .85rem;margin-bottom:.75rem}

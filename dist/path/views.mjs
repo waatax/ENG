@@ -3,7 +3,9 @@ import { UNITS_A } from './units_a.mjs';
 import { UNITS_B } from './units_b.mjs';
 import { UNITS_C } from './units_c.mjs';
 import { UNITS_D } from './units_d.mjs';
+import { UNITS_E } from './units_e.mjs';
 import { dictationLine, compare } from './dictation.mjs';
+import { renderWritingCoach } from './writing_coach.mjs';
 import { GATES } from './gates.mjs';
 import { GATES_B } from './gates_b.mjs';
 import { splitSpeaker } from './audio.mjs';
@@ -14,7 +16,7 @@ import { stageExamLine, stageClinicSection, unitBoosterSection, resourceList, li
 
 export { examsView, materialsView };
 
-export const UNITS = [...UNITS_A, ...UNITS_B, ...UNITS_C, ...UNITS_D].sort((a, b) => (a.id < b.id ? -1 : 1));
+export const UNITS = [...UNITS_A, ...UNITS_B, ...UNITS_C, ...UNITS_D, ...UNITS_E].sort((a, b) => (a.id < b.id ? -1 : 1));
 export const UNIT_BY_ID = new Map(UNITS.map(u => [u.id, u]));
 const FORMS = [GATES, GATES_B].map(list => new Map(list.map(g => [g.stage, g])));
 export const GATE_BY_ID = FORMS[0];
@@ -44,11 +46,12 @@ const isLatin = s => !/[\u3400-\u9fff]/.test(s) && /[A-Za-z]/.test(s);
 
 export function question(q, key, picked, { locked = false, reveal = true } = {}) {
   const done = picked != null, show = done && reveal;
+  const wrongWhy = show && picked !== 0 && q.wrong?.[picked] ? `<p class="mp-wrong-note">你選的這項為什麼不對：${esc(q.wrong[picked])}</p>` : '';
   return `<fieldset class="mp-q" ${locked ? 'disabled' : ''}><legend>${esc(q.q)}</legend>${order(q).map(i => {
     const cls = !done ? '' : reveal ? (i === 0 ? 'ok' : i === picked ? 'no' : '') : i === picked ? 'sel' : '';
     const mark = show && i === 0 ? '<b lang="zh-Hant">正解</b>' : show && i === picked ? '<b lang="zh-Hant">你的答案</b>' : '';
     return `<button type="button" class="mp-opt ${cls}" data-pick="${key}" data-i="${i}" ${show ? 'disabled' : ''} aria-pressed="${i === picked}"${isLatin(q.o[i]) ? ' lang="en"' : ''}><span>${esc(q.o[i])}</span>${mark}</button>`;
-  }).join('')}${show ? `<p class="mp-why" tabindex="-1">${esc(q.why)}</p>` : ''}</fieldset>`;
+  }).join('')}${wrongWhy}${show ? `<p class="mp-why" tabindex="-1">${esc(q.why)}</p>` : ''}</fieldset>`;
 }
 
 const span = m => m < 1 ? '不到 1 個月' : m < 18 ? `${Math.round(m)} 個月` : `${(m / 12).toFixed(1).replace('.0', '')} 年`;
@@ -69,7 +72,7 @@ function road(s) {
 
 export function homeView(s, now = Date.now()) {
   if (!s.stage) {
-    return `<section class="mp-hero"><h1>從零到近母語，一條路走完</h1><p>八個階段，48 個單元。每個單元用同一篇材料練聽、讀、說、寫，再接上站內對應的教材，隔天回想。每階段最後有四技升級檢核。</p></section>
+    return `<section class="mp-hero"><h1>從零到近母語，一條路走完</h1><p>八個階段，56 個單元。每個單元用同一篇材料練聽、讀、說、寫，再接上站內對應的教材，隔天回想。每階段最後有四技升級檢核。</p></section>
     <section><h2>選一個起點</h2><p>看看下面哪一項你還做不到，就從那裡開始。選得太簡單也沒關係，直接做升級檢核就能跳級。</p><div class="mp-pick">${STAGES.map(x => `<button type="button" data-start="${x.id}"><strong>${x.cefr}　${x.name}</strong><small>${esc(x.can.speak)}</small></button>`).join('')}</div><p><a href="../quest/#placement">不確定？先做程度檢測</a></p></section>`;
   }
   const stage = STAGE_BY_ID.get(s.stage), plan = todayPlan(s, now), est = estimate(s.stage, s.minutes), task = currentTask(s);
@@ -89,7 +92,7 @@ export function stageView(s, id, clinic = emptyClinic()) {
   return `<p><a href="#home">← 全程路線</a></p>
   <section class="mp-hero"><p class="mp-stage-tag">第 ${x.n} 階段　${x.cefr}</p><h1>${esc(x.name)}</h1><p>${esc(x.goal)}</p>${here ? '' : `<p><button type="button" class="mp-btn ghost" data-start="${id}">改從這個階段學</button></p>`}</section>
   <section><h2>完成後，你做得到</h2><dl class="mp-can">${Object.entries(x.can).map(([k, v]) => `<div><dt>${SKILLS[k]}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>
-  <section><h2>五個單元</h2><ol class="mp-units">${unitIds(id).map(uid => {
+  <section><h2>七個單元</h2><ol class="mp-units">${unitIds(id).map(uid => {
     const u = UNIT_BY_ID.get(uid), n = STEPS.filter(t => s.units[uid]?.steps[t.id]).length;
     return `<li><a href="#unit/${uid}"><span class="mp-num">${unitDone(s, uid) ? '✓' : uid.slice(-1)}</span><span><strong lang="en">${esc(u.title)}</strong><small>${esc(u.zh)}。${esc(u.can)}</small></span><span class="mp-road-p">${n}/5 步</span></a></li>`;
   }).join('')}</ol></section>
@@ -142,8 +145,9 @@ const stepViews = {
     ${ui.said || rec.steps.say ? `<h3>要點</h3>${checks(u.say.points, 'say', ui.sayChecks)}<div class="mp-model"><h3>示範說法</h3><p lang="en">${esc(u.say.model)}</p><button type="button" class="mp-btn ghost" data-play-model="say">▶ 聽示範</button></div>${status(ui)}<p>示範只是其中一種說法。挑一個要改的地方，再說一次。</p>${rec.steps.say ? next(u, 'say') : '<p><button type="button" class="mp-btn" data-done="say">第二次也說完了</button></p>'}` : '<p><button type="button" class="mp-btn" data-said>我說完了，看要點</button></p>'}`,
   write: (u, ui, rec, x) => {
     const text = ui.draft ?? rec.draft;
+    const revising = Boolean(ui.wrote || rec.steps.write);
     return `<h2>寫下來</h2><p class="mp-task">${esc(u.write.task)}</p>${editor(text, x.minWords, x.n > 4 ? 12 : 7)}
-    ${ui.wrote || rec.steps.write ? `<h3>用這三點修稿</h3>${checks(u.write.checks, 'write', ui.writeChecks)}<details class="mp-model"><summary>看示範</summary><p lang="en">${esc(u.write.model)}</p></details>${rec.steps.write ? `<section class="mp-after"><h3>接著練</h3>${linkList(u.id)}</section>${next(u, 'write')}` : '<p><button type="button" class="mp-btn" data-done="write">修好了</button></p>'}` : `<p><button type="button" class="mp-btn" data-wrote ${wordCount(text) >= x.minWords ? '' : 'disabled'}>寫完了，開始修稿</button></p>`}`;
+    ${revising ? `<div id="mp-coach-box">${renderWritingCoach(text, x.id, esc)}</div><h3>用這三點修稿</h3>${checks(u.write.checks, 'write', ui.writeChecks)}<details class="mp-model"><summary>看示範</summary><p lang="en">${esc(u.write.model)}</p></details>${rec.steps.write ? `<section class="mp-after"><h3>接著練</h3>${linkList(u.id)}</section>${next(u, 'write')}` : '<p><button type="button" class="mp-btn" data-done="write">修好了</button></p>'}` : `<p><button type="button" class="mp-btn" data-wrote ${wordCount(text) >= x.minWords ? '' : 'disabled'}>寫完了，開始修稿</button></p>`}`;
   }
 };
 export function unitView(s, id, step, ui, clinic = emptyClinic()) {
@@ -168,7 +172,7 @@ export function gateView(s, id, ui, now = Date.now()) {
   <section class="mp-body"><h2>一　聽</h2>${ui.text ? '<p class="mp-fine">改用閱讀，結果會註明沒有驗證聽力。</p>' : player(ui.rate)}${status(ui)}${r || ui.text ? lines(g.listen.text, { zh: false }) : textMode}${q(0)}${q(1)}</section>
   <section class="mp-body"><h2>二　讀</h2><div class="mp-read" lang="en">${g.read.text.map(t => `<p>${esc(t)}</p>`).join('')}</div>${q(2)}${q(3)}</section>
   <section class="mp-body"><h2>三　說</h2><p class="mp-task">${esc(g.speak.task)}</p>${recorder(ui)}${ui.said || r ? checks(g.speak.points, 'gspeak', ui.gs) : '<p><button type="button" class="mp-btn" data-said>我說完了，開始自評</button></p>'}${model('示範說法', g.speak.model)}</section>
-  <section class="mp-body"><h2>四　寫</h2><p class="mp-task">${esc(g.write.task)}</p>${editor(text, g.write.min, 10, Boolean(r))}${checks(g.write.points, 'gwrite', ui.gw)}${model('看示範', g.write.model)}</section>
+  <section class="mp-body"><h2>四　寫</h2><p class="mp-task">${esc(g.write.task)}</p>${editor(text, g.write.min, 10, Boolean(r))}${r || ui.coachGate ? `<div id="mp-coach-box">${renderWritingCoach(text, id, esc)}</div>` : `<p><button type="button" class="mp-btn ghost" data-coach-gate ${wordCount(text) > 0 ? '' : 'disabled'}>預檢草稿（直譯與句構）</button></p>`}${checks(g.write.points, 'gwrite', ui.gw)}${model('看示範', g.write.model)}</section>
   ${r ? '' : `<p><button type="button" class="mp-btn" data-submit-gate ${ready ? '' : 'disabled'}>交卷</button></p><p class="mp-fine" id="mp-need" ${ready ? 'hidden' : ''}>四題都作答、按下「我說完了」，並寫滿字數後才能交卷。</p>`}`;
 }
 export const gateReady = (g, ui, text) => [0, 1, 2, 3].every(i => ui.g[i] != null) && Boolean(ui.said) && wordCount(text) >= g.write.min;
@@ -191,6 +195,6 @@ export const methodView = () => `<h1>這條路怎麼設計</h1>
 <h2>「母語等級」是什麼意思</h2><p>CEFR 最高級是 C2，官方明說它不代表母語者。本站第 8 階段的目標是具體行為：接得住玩笑、語氣轉得過來、修稿不必靠別人。聽得懂、有自己的聲音，比口音重要。</p>
 <h2>為什麼一篇材料練四技</h2><p>先聽、再讀，同一批語塊接著拿來說和寫。輸入之後馬上使用，才會發現哪裡還不會。隔天起依 1、3、7、14、30、60 天回想，說不出來就從隔天重來。讀聽答錯的題目會留在回想頁，等你重做。</p>
 <h2>站內其他教材放在哪裡</h2><p>文法、短句、情境任務、新聞、美劇和精進課都排進了單元，做完「寫」之後會出現對應的兩三項。每日安排的補強也從同一份對應表挑。</p>
-<h2>為什麼還要大量閱聽</h2><p>48 個單元只給你骨架。Nation 估計，讀懂一般書面文字約需 8,000–9,000 個詞族，這個量要靠長期閱讀累積。每階段都列了份量目標和素材。</p>
+<h2>為什麼還要大量閱聽</h2><p>56 個單元只給你骨架。Nation 估計，讀懂一般書面文字約需 8,000–9,000 個詞族，這個量要靠長期閱讀累積。每階段都列了份量目標和素材。</p>
 <h2>限制</h2><ul><li>教材由 AI 原創編寫，經程式檢核，沒有經過教師或母語者審定。</li><li>分級與升級檢核是本站編排，不是正式認證。</li><li>說與寫採自評。能找到老師或語伴時，請對方看你的寫作、聽你的錄音。</li><li>語音來自你的裝置，自然度因裝置而異。請搭配站外真人錄音。</li></ul>
 <h2>依據</h2><ul>${[['https://support.cambridgeenglish.org/hc/en-gb/articles/202838506-Guided-learning-hours', '劍橋英語：指導學習時數'], ['https://rm.coe.int/16809ea0d4', '歐洲理事會：CEFR 2020 增補版'], ['https://www.wgtn.ac.nz/__data/assets/pdf_file/0018/1626120/2006-How-large-a-vocab.pdf', 'Nation（2006）：讀與聽需要多少字彙'], ['https://www.cambridge.org/core/product/6ABB8C1F32D88D53EA8D05A4565E76F6/core-reader', '高變異語音訓練的統合分析'], ['https://discovery.ucl.ac.uk/id/eprint/10128571', 'Tran 與 Saito（2021）：重複口說與準確度']].map(([h, t]) => `<li><a href="${h}" target="_blank" rel="noopener noreferrer">${t}</a></li>`).join('')}</ul>`;

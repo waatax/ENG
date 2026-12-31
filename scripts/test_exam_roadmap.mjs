@@ -1,4 +1,4 @@
-// 考試對照（19 項、10 題體驗、4 個推理觀念）、站外素材（40 項）、單元自然說法（48 題）與階段直譯對照。
+// 考試對照（19 項、10 題體驗、4 個推理觀念）、站外素材（40 項）、單元自然說法（56 題）與階段直譯對照（36 組）。
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -110,8 +110,8 @@ test('10 original exam samplers have balanced option lengths, deterministic orde
   assert.ok(longestCount / singleCount <= 0.4, `correct option is longest in ${longestCount}/${singleCount} single-choice samplers`);
 });
 
-test('all 48 units have literal-to-natural upgrades, a bonus chunk, and a transfer check', () => {
-  assert.equal(Object.keys(UNIT_BOOSTERS).length, 48);
+test('all 56 units have literal-to-natural upgrades, a bonus chunk, and a transfer check', () => {
+  assert.equal(Object.keys(UNIT_BOOSTERS).length, 56);
   let longest = 0;
   for (const u of UNITS) {
     const b = UNIT_BOOSTERS[u.id];
@@ -128,17 +128,17 @@ test('all 48 units have literal-to-natural upgrades, a bonus chunk, and a transf
     assert.ok(q.why.length >= 15, `${u.id} why`);
     if (q.o[0].length > Math.max(q.o[1].length, q.o[2].length)) longest++;
   }
-  assert.ok(longest / 48 <= 0.4, `unit booster correct option is longest in ${longest}/48`);
+  assert.ok(longest / 56 <= 0.4, `unit booster correct option is longest in ${longest}/56`);
 });
 
-test('all 8 stages have mastery clinics with 28 literal-translation fixes and 16 diagnostic questions', () => {
+test('all 8 stages have mastery clinics with 36 literal-translation fixes and 16 diagnostic questions', () => {
   assert.equal(Object.keys(STAGE_CLINICS).length, 8);
   let totalFixes = 0, totalChecks = 0, longest = 0;
   const checkIds = new Set();
   for (const st of STAGES) {
     const c = STAGE_CLINICS[st.id];
     assert.ok(c, `missing clinic for ${st.id}`);
-    assert.ok(c.l1Fixes.length >= 2 && c.l1Fixes.length <= 4, `${st.id} L1 fixes`);
+    assert.ok(c.l1Fixes.length >= 3 && c.l1Fixes.length <= 5, `${st.id} L1 fixes`);
     assert.equal(c.checks.length, 2, `${st.id} 2 checks`);
     for (const f of c.l1Fixes) {
       totalFixes++;
@@ -155,7 +155,7 @@ test('all 8 stages have mastery clinics with 28 literal-translation fixes and 16
       if (q.o[0].length > Math.max(q.o[1].length, q.o[2].length)) longest++;
     }
   }
-  assert.equal(totalFixes, 28);
+  assert.equal(totalFixes, 36);
   assert.equal(totalChecks, 16);
   assert.ok(longest / totalChecks <= 0.4, `stage clinic correct option is longest in ${longest}/${totalChecks}`);
 });
@@ -249,6 +249,7 @@ test('dist/ and site/dist/ maintain 100% byte parity for all updated roadmap, bo
     'home_experience.mjs', 'home_experience.css', 'learning_hub.mjs',
     'exam_benchmark.mjs', 'exam_benchmark_data.mjs',
     'path/index.html', 'path/path.css', 'path/app.mjs', 'path/views.mjs',
+    'path/state.mjs', 'path/links.mjs', 'path/units_e.mjs', 'path/writing_coach.mjs',
     'path/exams_data.mjs', 'path/materials_data.mjs', 'path/exams_views.mjs',
     'path/unit_boosters.mjs', 'path/stage_clinics.mjs', 'path/clinic_state.mjs'
   ];

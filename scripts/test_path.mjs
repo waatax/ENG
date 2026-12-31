@@ -13,6 +13,7 @@ import { renderHomeHero, renderPathStrip } from '../dist/home_experience.mjs';
 
 import { UNIT_LINKS } from '../dist/path/links.mjs';
 import { dictationLine, compare } from '../dist/path/dictation.mjs';
+import { diagnoseWriting, renderWritingCoach } from '../dist/path/writing_coach.mjs';
 const GATES = [...GATES_A, ...GATES_B];
 const dist = new URL('../dist/', import.meta.url), site = new URL('../site/dist/', import.meta.url);
 const T0 = new Date(2026, 11, 23, 9).getTime();
@@ -23,8 +24,8 @@ const good = { answers: [true, true, true, false], speak: [true, true, true], wr
 const questions = () => [...UNITS.flatMap(u => [u.gist, u.detail]), ...GATES.flatMap(g => [...g.listen.qs, ...g.read.qs])];
 const plain = text => text.map(r => splitSpeaker(Array.isArray(r) ? r[0] : r).text).join(' ');
 
-test('eight stages each have six complete units and one gate', () => {
-  assert.equal(STAGES.length, 8); assert.equal(UNITS.length, 48); assert.equal(UNIT_BY_ID.size, 48); assert.equal(GATE_BY_ID.size, 8);
+test('eight stages each have seven complete units and one gate', () => {
+  assert.equal(STAGES.length, 8); assert.equal(UNITS.length, 56); assert.equal(UNIT_BY_ID.size, 56); assert.equal(GATE_BY_ID.size, 8);
   for (const s of STAGES) for (const id of unitIds(s.id)) {
     const u = UNIT_BY_ID.get(id); assert.equal(u.stage, s.id);
     for (const [e, z] of u.text) { assert.match(e, /[A-Za-z]/); assert.match(z, /[\u3400-\u9fff]/, `${id}: ${e}`); }
@@ -35,13 +36,13 @@ test('eight stages each have six complete units and one gate', () => {
   for (const g of GATES) assert.ok(wordCount(g.write.model) >= g.write.min, g.stage);
 });
 test('texts get longer by stage and gate texts are unseen', () => {
-  const mean = STAGES.map(s => unitIds(s.id).reduce((n, id) => n + wordCount(plain(UNIT_BY_ID.get(id).text)), 0) / 6);
+  const mean = STAGES.map(s => unitIds(s.id).reduce((n, id) => n + wordCount(plain(UNIT_BY_ID.get(id).text)), 0) / 7);
   for (let i = 1; i < 5; i++) assert.ok(mean[i] > mean[i - 1], `stage ${i + 1}: ${mean.map(Math.round)}`);
   const seen = UNITS.map(u => plain(u.text)).join(' ');
   for (const g of GATES) for (const line of [...g.listen.text, ...g.read.text]) { const t = splitSpeaker(line).text; if (wordCount(t) > 6) assert.ok(!seen.includes(t), t); }
 });
 test('questions have distinct options, explanations, and no length giveaway', () => {
-  const qs = questions(); assert.equal(qs.length, 160);
+  const qs = questions(); assert.equal(qs.length, 176);
   for (const q of qs) { assert.equal(new Set(q.o).size, 3, q.q); assert.ok(q.why.length >= 15, q.q); }
   const longest = qs.filter(q => q.o[0].length > Math.max(q.o[1].length, q.o[2].length)).length;
   assert.ok(longest / qs.length < 0.4, `correct option is longest in ${longest}/${qs.length}`);
@@ -86,7 +87,7 @@ test('a retest uses new material, keeps the old writing, and starts with an empt
 test('current task walks steps, units, gate, then open-ended practice', () => {
   const s = emptyPath(); assert.equal(currentTask(s), null); s.stage = 's8';
   assert.equal(currentTask(s).href, '#unit/s8-u1/listen'); finishStep(s, 's8-u1', 'listen', {}, T0); assert.equal(currentTask(s).step, 'read');
-  doStage(s, 's8', T0); assert.ok(unitDone(s, 's8-u6')); assert.equal(currentTask(s).type, 'gate');
+  doStage(s, 's8', T0); assert.ok(unitDone(s, 's8-u7')); assert.equal(currentTask(s).type, 'gate');
   recordGate(s, 's8', good, T0); assert.equal(currentTask(s).type, 'free');
 });
 test('daily plan fits the chosen minutes for new, reviewing and gate-ready learners', () => {
@@ -172,6 +173,24 @@ test('missed questions stay on the recall page until answered correctly', () => 
   assert.deepEqual(missedSteps(s), [['s2-u1', 'listen']]); assert.match(recallView(s, fresh(), T0), /#unit\/s2-u1\/listen\/redo/);
   finishStep(s, 's2-u1', 'listen', { pick: 2, ok: false }, T0 + 1); assert.equal(missedSteps(s).length, 1); finishStep(s, 's2-u1', 'listen', { pick: 0, ok: true }, T0 + 2);
   assert.deepEqual(missedSteps(s), []); assert.equal(s.units['s2-u1'].steps.listen.pick, 1, 'first answer is kept');
+});
+test('writing coach catches high-frequency L1 traps, stays quiet on clean drafts, and integrates into write & gate views', () => {
+  const bad = diagnoseWriting('Because it rained, so i very like to discuss about the price is expensive', 's5');
+  const ids = new Set(bad.findings.map(f => f.id));
+  for (const id of ['double-because-so', 'lowercase-i', 'very-verb', 'transitive-extra-prep', 'price-expensive', 'missing-end-punct']) {
+    assert.ok(ids.has(id), `expected finding ${id}, got ${[...ids]}`);
+  }
+  const c1Bad = diagnoseWriting('Obviously, in today’s society, the main reason we delayed is because we oppose to the rule.', 's6');
+  const c1Ids = new Set(c1Bad.findings.map(f => f.id));
+  assert.ok(c1Ids.has('c1-overclaim-filler') && c1Ids.has('reason-is-because') && c1Ids.has('oppose-to'));
+  const clean = diagnoseWriting('The team shipped the core dashboard on Friday and scheduled the PDF export for next Tuesday.', 's5');
+  assert.equal(clean.findings.length, 0);
+  const s = emptyPath(); s.stage = 's5';
+  const html = unitView(s, 's5-u7', 'write', { ...fresh(), wrote: true, draft: 'Because it rained, so I suggest you to wait.' });
+  assert.match(html, /mp-coach/);
+  assert.match(html, /重複連接詞/);
+  assert.match(html, /suggest ＋ 人 ＋ to V/);
+  assert.doesNotMatch(renderWritingCoach(UNIT_BY_ID.get('s6-u7').write.model, 's6', x => x), /[这们说话时对问开关门见学习认识让应该没边]/u);
 });
 test('homepage, navigation, passport and offline cache lead to the path', () => {
   const st = memory(); assert.match(renderHomeHero(), /primary" href="path\/"/);
